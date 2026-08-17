@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56" aria-label="Nipponmboa Consulting">
+  <!-- Recreation (not a pixel copy) of the Nipponmboa Consulting bridge/circuit mark -->
+  <g stroke-linecap="round" fill="none">
+    <!-- base lines -->
+    <line x1="6" y1="34" x2="62" y2="34" stroke="#3f6b5e" stroke-width="1.4"/>
+    <line x1="98" y1="34" x2="154" y2="34" stroke="#3a3a3a" stroke-width="1.4"/>
+
+    <!-- left half (teal-green) -->
+    <path d="M10 34 C 26 34, 40 14, 62 12" stroke="#3f6b5e" stroke-width="1.6"/>
+    <line x1="18" y1="34" x2="18" y2="26" stroke="#3f6b5e" stroke-width="1.4"/><circle cx="18" cy="24" r="1.6" fill="#3f6b5e"/>
+    <line x1="26" y1="32" x2="26" y2="20" stroke="#3f6b5e" stroke-width="1.4"/><circle cx="26" cy="18" r="1.6" fill="#3f6b5e"/>
+    <line x1="34" y1="29" x2="34" y2="16" stroke="#3f6b5e" stroke-width="1.4"/><circle cx="34" cy="14" r="1.6" fill="#3f6b5e"/>
+    <line x1="42" y1="24" x2="42" y2="13" stroke="#c9a227" stroke-width="1.4"/><circle cx="42" cy="11" r="1.6" fill="#c9a227"/>
+    <line x1="50" y1="19" x2="50" y2="10" stroke="#c9a227" stroke-width="1.4"/><circle cx="50" cy="8" r="1.6" fill="#c9a227"/>
+    <line x1="58" y1="14" x2="58" y2="9" stroke="#c9a227" stroke-width="1.4"/><circle cx="58" cy="7" r="1.6" fill="#c9a227"/>
+
+    <!-- centre (gold/red transition) -->
+    <path d="M62 12 C 71 8, 89 8, 98 12" stroke="#b3502f" stroke-width="1.6"/>
+    <line x1="70" y1="10" x2="70" y2="16" stroke="#b3502f" stroke-width="1.3"/><circle cx="70" cy="17" r="1.4" fill="#b3502f"/>
+    <line x1="80" y1="8" x2="80" y2="17" stroke="#b3502f" stroke-width="1.3"/><circle cx="80" cy="19" r="1.4" fill="#b3502f"/>
+    <line x1="90" y1="10" x2="90" y2="16" stroke="#b3502f" stroke-width="1.3"/><circle cx="90" cy="17" r="1.4" fill="#b3502f"/>
+
+    <!-- right half (charcoal) -->
+    <path d="M98 12 C 120 14, 134 34, 150 34" stroke="#3a3a3a" stroke-width="1.6"/>
+    <line x1="102" y1="9" x2="102" y2="13" stroke="#b3502f" stroke-width="1.4"/><circle cx="102" cy="7" r="1.6" fill="#b3502f"/>
+    <line x1="110" y1="14" x2="110" y2="19" stroke="#3a3a3a" stroke-width="1.4"/><circle cx="110" cy="12" r="1.6" fill="#3a3a3a"/>
+    <line x1="118" y1="19" x2="118" y2="26" stroke="#3a3a3a" stroke-width="1.4"/><circle cx="118" cy="17" r="1.6" fill="#3a3a3a"/>
+    <line x1="126" y1="24" x2="126" y2="30" stroke="#3a3a3a" stroke-width="1.4"/><circle cx="126" cy="22" r="1.6" fill="#3a3a3a"/>
+    <line x1="134" y1="29" x2="134" y2="33" stroke="#3a3a3a" stroke-width="1.4"/><circle cx="134" cy="27" r="1.6" fill="#3a3a3a"/>
+    <line x1="142" y1="32" x2="142" y2="34" stroke="#3a3a3a" stroke-width="1.4"/><circle cx="142" cy="30" r="1.6" fill="#3a3a3a"/>
+  </g>
+  <text x="80" y="46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" letter-spacing="0.5">
+    <tspan fill="#333333">NIP</tspan><tspan fill="#c9a227">PON</tspan><tspan fill="#333333">MBOA</tspan>
+  </text>
+  <text x="80" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.2" letter-spacing="1.6" fill="#c9a227">CONSULTING</text>
+</svg>

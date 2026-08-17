@@ -1,0 +1,13 @@
+{
+  "name": "francais-approfondi",
+  "version": "1.0.0",
+  "description": "Offline-first advanced French learning app for Japanese speakers (intermediate to advanced level, PWA)",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/serve.js . 3001",
+    "build": "node scripts/build.js",
+    "preview": "node scripts/serve.js dist 3001"
+  },
+  "keywords": ["french", "japanese", "learning", "offline", "pwa", "intermediate", "advanced"],
+  "license": "MIT"
+}

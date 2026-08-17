@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Français Approfondi — フランス語上級</title>
+  <meta name="description" content="Application gratuite et hors-ligne pour apprendre le français, du niveau intermédiaire vers l'avancé, pour locuteurs japonais. Programme guidé de 8 semaines ou exploration libre.">
+  <meta name="theme-color" content="#0b1f4d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fr. Approfondi">
+
+  <meta property="og:title" content="Français Approfondi — フランス語上級">
+  <meta property="og:description" content="Apprenez le français, niveau intermédiaire vers avancé. Vocabulaire, grammaire, lecture, dictée. Programme guidé de 8 semaines ou exploration libre. Fonctionne hors-ligne.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/icon-512.svg">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand">
+        <div>
+          <h1 data-i18n="appTitle">Français Approfondi</h1>
+          <p data-i18n="appSubtitle">Du niveau intermédiaire vers l'avancé — pour apprenants japonais</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="user-bar" class="user-bar"></div>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="fr">Français</button>
+          <button class="lang-btn" data-lang="ja">日本語</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="feedback-banner" class="feedback-banner">
+    <p class="feedback-banner-text">
+      <span data-i18n="feedbackBannerText">Version bêta — merci de donner votre avis :</span>
+      <a href="https://forms.gle/ivWsy2XzJTHDWS9MA" target="_blank" rel="noopener noreferrer" data-i18n="feedbackBannerLink">Formulaire de feedback →</a>
+    </p>
+    <button id="feedback-banner-close" class="feedback-banner-close" aria-label="Fermer / 閉じる">✕</button>
+  </div>
+
+  <main id="app" class="app-main"></main>
+
+  <footer class="site-footer">
+    <img src="icons/nipponmboa-mark.svg" alt="Nipponmboa Consulting" class="footer-logo">
+    <p data-i18n="footerCopyright">© 2026 Nipponmboa Consulting — Tous droits réservés.</p>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="weekly-plan.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
