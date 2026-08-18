@@ -42,6 +42,20 @@ function jaSpan(jaText, cssClass) {
 }
 
 // --------------------------------------------------------
+// Bannière d'illustration thématique — repère visuel affiché en haut
+// des activités et de la carte "aujourd'hui". Purement décoratif :
+// renvoie une chaîne vide si aucune illustration n'est associée.
+// `idOrWeek` accepte un identifiant de semaine ("w17") ou de contenu
+// ("w17v2", "w17r1", "w17g3", "w17rr").
+// --------------------------------------------------------
+function illustrationBanner(idOrWeek) {
+  if (typeof ILLUSTRATIONS === 'undefined' || typeof illustrationCategory !== 'function') return '';
+  const category = illustrationCategory(idOrWeek);
+  if (!category || !ILLUSTRATIONS[category]) return '';
+  return `<div class="illus-banner">${ILLUSTRATIONS[category]}</div>`;
+}
+
+// --------------------------------------------------------
 // Bouton "Afficher/Masquer la traduction" — placé directement sur
 // l'interface de chaque activité/exercice (pas dans la barre de
 // navigation ni dans l'en-tête), pour que l'apprenant puisse
@@ -573,6 +587,7 @@ function navigate(path) {
 window.addEventListener('hashchange', render);
 
 function render() {
+  updateSessionFooter();
   if (!currentUser) return renderAuthScreen(authMode);
   const route = parseRoute();
 
@@ -698,6 +713,24 @@ function bindTopNav() {
 }
 
 // --------------------------------------------------------
+// Icônes de section (petites illustrations SVG) — un repère visuel
+// coloré pour chaque type d'activité, plus parlant qu'un simple texte.
+// --------------------------------------------------------
+function sectionIconSvg(kind) {
+  const icons = {
+    // Livre (vocabulaire)
+    vocab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h9a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></svg>',
+    // Stylo (grammaire)
+    grammar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+    // Document (lecture)
+    reading: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg>',
+    // Onde sonore / écoute (dictée)
+    dictation: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>'
+  };
+  return `<span class="breadcrumb-kind-icon">${icons[kind] || ''}</span>`;
+}
+
+// --------------------------------------------------------
 // En-tête d'activité — section (icône + nom) + contexte semaine/jour
 // --------------------------------------------------------
 function activityBreadcrumb(kind, entry, done, doneLabel) {
@@ -707,7 +740,8 @@ function activityBreadcrumb(kind, entry, done, doneLabel) {
     : '';
   return `
     <div class="activity-breadcrumb">
-      <div class="breadcrumb-kind-badge">
+      <div class="breadcrumb-kind-badge kind-${kind}">
+        ${sectionIconSvg(kind)}
         <span class="breadcrumb-kind-label">${t(meta.titleKey)}</span>
       </div>
       <div class="breadcrumb-stage-info">${weekLine}</div>
@@ -774,6 +808,7 @@ function renderSessionBar() {
 }
 
 function bindSessionBar() {
+  updateSessionFooter();
   if (!sessionState) return;
   const exitBtn = document.getElementById('session-exit-btn');
   if (exitBtn) exitBtn.addEventListener('click', () => { exitSession(); navigate('/dashboard'); });
@@ -799,6 +834,54 @@ function refreshSessionBar() {
   if (!container) return;
   container.outerHTML = renderSessionBar();
   bindSessionBar();
+  updateSessionFooter();
+}
+
+// --------------------------------------------------------
+// Barre "→ Suivant" collée en bas de l'écran — apparaît dès que
+// l'activité en cours d'une séance guidée est terminée, pour que
+// l'apprenant sache toujours quoi faire ensuite (un simple clic sur
+// la flèche l'emmène à l'étape suivante).
+// --------------------------------------------------------
+function updateSessionFooter() {
+  const footer = document.getElementById('session-footer');
+  if (!footer) return;
+
+  const clear = () => { footer.className = 'session-footer'; footer.innerHTML = ''; };
+
+  if (!sessionState) return clear();
+  const entry = WEEKLY_PLAN[sessionState.day];
+  if (!entry) return clear();
+
+  const currentKind = sessionState.tasks[sessionState.taskIndex];
+  if (!sectionDone(currentKind, entry)) return clear();
+
+  const isLast = sessionState.taskIndex === sessionState.tasks.length - 1;
+  const nextKind = isLast ? null : sessionState.tasks[sessionState.taskIndex + 1];
+  const nextMeta = nextKind ? ACTIVITY_KINDS.find(a => a.kind === nextKind) : null;
+  const btnLabel = isLast
+    ? t('finishSession')
+    : `${t('continueToNext')} · ${t(nextMeta.titleKey)}`;
+
+  footer.className = 'session-footer session-footer-visible';
+  footer.innerHTML = `
+    <div class="session-footer-inner">
+      <span class="session-footer-msg">✓ ${t('taskCompleteMsg')}</span>
+      <button class="session-next-btn" id="session-footer-next">
+        <span class="session-next-label">${btnLabel}</span>
+        <span class="session-next-arrow">→</span>
+      </button>
+    </div>`;
+
+  document.getElementById('session-footer-next').addEventListener('click', () => {
+    if (isLast) {
+      exitSession();
+      navigate('/dashboard');
+    } else {
+      sessionState.taskIndex++;
+      goToSessionTask();
+    }
+  });
 }
 
 function dayPager(dayIndex) {
@@ -890,6 +973,7 @@ function renderTodayCard(entry) {
         <h2>${t('todaySession')}</h2>
         <span class="day-pill">${t('dayLabel')} ${entry.day + 1} ${t('dayOf')} ${WEEKLY_PLAN.length}</span>
       </div>
+      ${illustrationBanner(entry.weekId)}
       <p class="week-context-line">${t('weekLabel')} ${entry.week} · ${dayTypeLabel(entry)}</p>
       <p class="today-stage-title">${entry.weekTitleFr}${jaSpan(entry.weekTitleJa, 'stage-title-ja')}</p>
       ${isTestDay ? `<p class="mission-banner">${entry.dayType === 'monthTest' ? t('monthTestIntro') : t('weekTestIntro')}</p>` : bilingualBlock(entry.missionFr, entry.missionJa, { cssClass: 'mission-banner' })}
@@ -1072,9 +1156,11 @@ function renderSecondaryBrowse(kind) {
       <h2>${t(titleKey)}</h2>
     </section>
     <button class="secondary-btn plan-back-today" id="back-dashboard-secondary">${t('backToDashboard')}</button>
+    ${translationToggleButtonHtml()}
     <div class="activity-row-list activity-row-list-full">${rowsHtml}</div>`;
 
   bindTopNav();
+  bindTranslationToggleButtons();
   document.getElementById('back-dashboard-secondary').addEventListener('click', () => navigate('/dashboard'));
   document.querySelectorAll('.activity-row[data-route]').forEach(btn => {
     btn.addEventListener('click', () => navigate(btn.dataset.route));
@@ -1124,12 +1210,14 @@ function renderExploreBrowse(kind) {
       <p class="section-subtitle">${t('browseIntro')}</p>
     </section>
     <button class="secondary-btn plan-back-today" id="back-dashboard-browse">${t('backToDashboard')}</button>
+    ${translationToggleButtonHtml()}
     <div class="activity-row-list activity-row-list-full">${coreHtml}</div>
     ${bonusHtml}
     ${meta.kind === 'dictation' ? `<button class="secondary-btn discrimination-link-btn" id="go-discrimination">${t('discriminationModeTab')}</button>` : ''}
   `;
 
   bindTopNav();
+  bindTranslationToggleButtons();
   document.getElementById('back-dashboard-browse').addEventListener('click', () => navigate('/dashboard'));
   document.querySelectorAll('.activity-row[data-route]').forEach(btn => {
     btn.addEventListener('click', () => { exitSession(); navigate(btn.dataset.route); });
@@ -1178,6 +1266,7 @@ function renderDashboard() {
         ${modeSwitchHtml}
       </header>
       ${allDone ? `<p class="feedback-correct all-caught-up-banner">${t('allCaughtUp')}</p>` : ''}
+      ${translationToggleButtonHtml()}
       ${renderTodayCard(todayEntry)}
     `;
   } else {
@@ -1195,6 +1284,7 @@ function renderDashboard() {
   app.innerHTML = `${topNav(undefined, 'dashboard')}${bodyHtml}`;
 
   bindTopNav();
+  bindTranslationToggleButtons();
   if (progress.mode === 'guided') bindTodayCard(WEEKLY_PLAN[getCurrentDayIndex()]);
   bindExploreCards();
   const switchBtn = document.getElementById('switch-mode-btn');
@@ -1263,10 +1353,12 @@ function renderProgramme() {
       <p class="section-subtitle">${t('programmeIntro')}</p>
     </section>
     <button class="secondary-btn plan-back-today" id="back-to-today">${t('backToToday')}</button>
+    ${translationToggleButtonHtml()}
     ${weeksHtml}
   `;
 
   bindTopNav();
+  bindTranslationToggleButtons();
   document.getElementById('back-to-today').addEventListener('click', () => navigate('/dashboard'));
   document.querySelectorAll('.plan-badge[data-route]').forEach(btn => {
     btn.addEventListener('click', () => { navigate(btn.dataset.route); });
@@ -1303,6 +1395,7 @@ function renderVocab(setId, day) {
     ${topNav(day, 'vocab')}
     ${renderSessionBar()}
     ${activityBreadcrumb('vocab', entry, allKnown, `${vp.known.length} / ${set.words.length} ${t('wordsLabel')}`)}
+    ${illustrationBanner(setId)}
     ${translationToggleButtonHtml()}
     ${speedSwitcherHtml()}
     <h3 class="content-title">${set.titleFr}${jaSpan(set.titleJa, 'content-title-ja')}</h3>
@@ -1532,6 +1625,7 @@ function renderGrammar(id, day) {
     ${topNav(day, 'grammar')}
     ${renderSessionBar()}
     ${activityBreadcrumb('grammar', entry, viewed)}
+    ${illustrationBanner(id)}
     ${translationToggleButtonHtml()}
     ${speedSwitcherHtml()}
     <div class="grammar-card">
@@ -1656,6 +1750,7 @@ function renderReading(id, day) {
     ${topNav(day, 'reading')}
     ${renderSessionBar()}
     ${activityBreadcrumb('reading', entry, !!priorScore, priorScore ? `${t('score')}: ${priorScore.correct} / ${priorScore.total}` : null)}
+    ${illustrationBanner(id)}
     ${translationToggleButtonHtml()}
     ${speedSwitcherHtml()}
     <div class="reading-card">
@@ -2102,7 +2197,7 @@ function renderWeakSpots() {
         <div class="activity-row weak-spot-row">
           <span class="activity-row-text">
             <span class="activity-row-fr">${e.passageTitle}</span>
-            <span class="activity-row-ja">${loc(e.question.questionFr, e.question.questionJa)}</span>
+            ${isTranslationVisible() ? `<span class="activity-row-ja">${loc(e.question.questionFr, e.question.questionJa)}</span>` : ''}
           </span>
           <button class="mini-btn" data-retry="/reading/${e.id}">${t('retryButton')}</button>
           <button class="icon-btn" data-dismiss-kind="reading" data-dismiss-key="${e.key}">✓</button>
@@ -2129,10 +2224,12 @@ function renderWeakSpots() {
       <p class="section-subtitle">${t('weakSpotsIntro')}</p>
     </section>
     <button class="secondary-btn plan-back-today" id="back-dashboard-ws">${t('backToDashboard')}</button>
+    ${isEmpty ? '' : translationToggleButtonHtml()}
     ${isEmpty ? `<p class="feedback-correct all-caught-up-banner">${t('weakSpotsEmptyMessage')}</p>` : vocabHtml + readingHtml + dictationHtml}
   `;
 
   bindTopNav();
+  bindTranslationToggleButtons();
   document.getElementById('back-dashboard-ws').addEventListener('click', () => navigate('/dashboard'));
   document.querySelectorAll('[data-retry]').forEach(btn => {
     btn.addEventListener('click', () => { exitSession(); navigate(btn.dataset.retry); });
@@ -2389,7 +2486,7 @@ function renderExternalLinks(weekId) {
             <a class="activity-row external-link-row" href="${l.url}" target="_blank" rel="noopener noreferrer">
               <span class="activity-row-text">
                 <span class="activity-row-fr">${loc(l.labelFr, l.labelJa)}</span>
-                <span class="activity-row-ja">${loc(l.noteFr, l.noteJa)}</span>
+                ${isTranslationVisible() ? `<span class="activity-row-ja">${loc(l.noteFr, l.noteJa)}</span>` : ''}
               </span>
               <span class="activity-row-badge">${t('openLinkLabel')}</span>
             </a>`).join('')}
@@ -2404,9 +2501,11 @@ function renderExternalLinks(weekId) {
       <p class="section-subtitle">${t('externalLinksIntro')}</p>
     </section>
     <button class="secondary-btn plan-back-today" id="back-dashboard-links">${t('backToDashboard')}</button>
+    ${translationToggleButtonHtml()}
     ${blocksHtml}`;
 
   bindTopNav();
+  bindTranslationToggleButtons();
   document.getElementById('back-dashboard-links').addEventListener('click', () => navigate('/dashboard'));
 }
 

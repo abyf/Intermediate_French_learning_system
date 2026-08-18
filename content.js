@@ -3645,6 +3645,522 @@ const READING_PASSAGES = {
       { questionFr: "Que l'entreprise avait-elle négligé pendant des années ?", questionJa: "会社が何年も怠っていたことは?", options: ["la maintenance du matériel", "la publicité", "les salaires", "les vacances"], correctAnswer: "la maintenance du matériel" },
       { questionFr: "Qu'est-ce que Sophie applique à sa propre vie professionnelle ?", questionJa: "ソフィーが自分の職業人生に当てはめる考えは?", options: ["la réflexion sur le conditionnel passé", "la météo", "le prix des billets", "la recette de cuisine"], correctAnswer: "la réflexion sur le conditionnel passé" }
     ]
+  },
+
+  // ---- Semaine 17 : Environnement et écologie ----
+  w17r1: {
+    titleFr: "La transition écologique en débat", titleJa: "議論される環境への移行",
+    textFr: "Bien que la transition écologique soit devenue une priorité affichée, sa mise en œuvre reste difficile. Quoique de nombreux citoyens soutiennent le principe, ils hésitent souvent dès qu'il s'agit de changer leurs habitudes. Une élue expliquait récemment que, tout en reconnaissant l'urgence climatique, sa commune devait aussi tenir compte des contraintes économiques. Malgré tout, des progrès réels ont été réalisés : transports en commun renforcés, rénovation des bâtiments, soutien aux énergies renouvelables. Le vrai défi consiste à trouver un compromis acceptable pour tous.",
+    textJa: "環境への移行が明示された優先事項になったにもかかわらず、その実施は依然として困難である。多くの市民がその原則を支持しているとはいえ、自分の習慣を変えるとなるとしばしば躊躇する。ある議員は最近、気候の緊急性を認めつつも、自分の自治体は経済的な制約も考慮しなければならないと説明した。それでも、実際の進展はあった:公共交通機関の強化、建物の改修、再生可能エネルギーへの支援である。本当の課題は、すべての人にとって受け入れ可能な妥協点を見つけることにある。",
+    questions: [
+      { questionFr: "Que font souvent les citoyens malgré leur soutien de principe ?", questionJa: "市民は原則的に支持していてもしばしばどうするか?", options: ["ils hésitent à changer leurs habitudes", "ils déménagent", "ils refusent tout", "ils votent contre"], correctAnswer: "ils hésitent à changer leurs habitudes" },
+      { questionFr: "Qu'est-ce que l'élue devait aussi prendre en compte ?", questionJa: "議員が考慮しなければならなかったものは?", options: ["les contraintes économiques", "la météo", "le tourisme", "les vacances scolaires"], correctAnswer: "les contraintes économiques" },
+      { questionFr: "En quoi consiste le vrai défi ?", questionJa: "本当の課題とは?", options: ["trouver un compromis acceptable pour tous", "interdire les voitures", "augmenter les impôts", "ne rien changer"], correctAnswer: "trouver un compromis acceptable pour tous" }
+    ]
+  },
+  w17r2: {
+    titleFr: "Les énergies renouvelables", titleJa: "再生可能エネルギー",
+    textFr: "Les énergies renouvelables connaissent un essor spectaculaire. Quoiqu'elles ne remplacent pas encore totalement les combustibles fossiles, leur part dans la production d'électricité augmente chaque année. Un ingénieur soulignait que, tout en installant davantage d'éoliennes et de panneaux solaires, il fallait aussi apprendre la sobriété énergétique. Bien que ces technologies aient un coût initial élevé, elles deviennent rentables sur le long terme. L'objectif de neutralité carbone semble ainsi plus réaliste qu'il y a dix ans.",
+    textJa: "再生可能エネルギーは目覚ましい発展を遂げている。まだ化石燃料を完全に置き換えてはいないとはいえ、発電に占める割合は年々増加している。あるエンジニアは、より多くの風力タービンや太陽光パネルを設置しながらも、エネルギー節約を学ぶ必要があると強調した。これらの技術は初期費用が高いにもかかわらず、長期的には採算が取れるようになる。こうしてカーボンニュートラルの目標は、10年前より現実的に思える。",
+    questions: [
+      { questionFr: "Que fait la part des renouvelables dans l'électricité ?", questionJa: "電力に占める再生可能エネルギーの割合は?", options: ["elle augmente chaque année", "elle disparaît", "elle reste nulle", "elle diminue"], correctAnswer: "elle augmente chaque année" },
+      { questionFr: "Que faut-il apprendre selon l'ingénieur ?", questionJa: "エンジニアによれば学ぶべきことは?", options: ["la sobriété énergétique", "à conduire vite", "à voyager plus", "à consommer plus"], correctAnswer: "la sobriété énergétique" },
+      { questionFr: "Quand ces technologies deviennent-elles rentables ?", questionJa: "これらの技術が採算が取れるのはいつか?", options: ["sur le long terme", "jamais", "immédiatement", "seulement l'hiver"], correctAnswer: "sur le long terme" }
+    ]
+  },
+  w17r3: {
+    titleFr: "Des gestes du quotidien", titleJa: "日常の行動",
+    textFr: "Camille pensait qu'un seul individu ne pouvait rien changer. Tout en gardant ce doute, elle a commencé à trier ses déchets, à limiter ses achats et à privilégier les transports en commun. Bien que ces gestes paraissent modestes, elle a constaté qu'ils modifiaient peu à peu son regard sur la consommation. Sa voisine, quoique sceptique au début, s'est laissée convaincre. Malgré tout, Camille reste lucide : les gestes individuels ne suffiront pas sans décisions politiques ambitieuses.",
+    textJa: "カミーユは、一人の個人では何も変えられないと思っていた。その疑いを抱きながらも、彼女はゴミの分別を始め、買い物を控え、公共交通機関を優先するようになった。これらの行動はささやかに見えるにもかかわらず、消費に対する自分の見方が少しずつ変わっていくのに気づいた。隣人は最初は懐疑的だったとはいえ、次第に納得した。それでも、カミーユは冷静である:個人の行動は、野心的な政治的決定なしには十分ではないだろう。",
+    questions: [
+      { questionFr: "Que pensait Camille au départ ?", questionJa: "カミーユは最初どう思っていたか?", options: ["qu'un individu ne pouvait rien changer", "qu'elle changerait le monde seule", "que rien n'était grave", "que tout allait bien"], correctAnswer: "qu'un individu ne pouvait rien changer" },
+      { questionFr: "Qu'ont modifié ses gestes peu à peu ?", questionJa: "彼女の行動が少しずつ変えたものは?", options: ["son regard sur la consommation", "son travail", "sa maison", "sa ville"], correctAnswer: "son regard sur la consommation" },
+      { questionFr: "Que reconnaît Camille malgré tout ?", questionJa: "それでもカミーユが認めていることは?", options: ["les gestes individuels ne suffiront pas seuls", "elle peut tout résoudre", "rien n'a d'importance", "les décisions politiques sont inutiles"], correctAnswer: "les gestes individuels ne suffiront pas seuls" }
+    ]
+  },
+  w17rr: {
+    titleFr: "Bilan de la semaine 17 : agir pour l'environnement", titleJa: "第17週の総まとめ:環境のために行動する",
+    textFr: "Cette semaine, un forum citoyen a réuni des habitants, des élus et des experts autour de la transition écologique. Bien que les points de vue aient été très différents, chacun a pu s'exprimer. Un scientifique a rappelé que, tout en restant vigilant sur les données, il fallait agir sans attendre une certitude totale. Une commerçante, quoique inquiète pour son activité, a reconnu que des changements étaient nécessaires. Malgré tout, un consensus a émergé : concilier écologie et économie exige des efforts partagés. À la fin, les participants ont admis que, bien que le chemin soit long, chaque décision comptait, et qu'un point de vue nuancé valait mieux qu'un refus catégorique.",
+    textJa: "今週、市民フォーラムが住民、議員、専門家を環境への移行というテーマのもとに集めた。意見は大きく異なっていたにもかかわらず、それぞれが発言することができた。ある科学者は、データについて警戒を保ちながらも、完全な確実性を待たずに行動する必要があると改めて述べた。ある商店主は、自分の事業を心配していたとはいえ、変化が必要であると認めた。それでも、一つの合意が生まれた:環境と経済を両立させるには、分かち合われた努力が必要である。最後に参加者たちは、道のりは長いにもかかわらず、一つ一つの決定が重要であり、ニュアンスのある視点は断固とした拒否よりも良いと認めた。",
+    questions: [
+      { questionFr: "Qui a participé au forum citoyen ?", questionJa: "市民フォーラムに参加したのは?", options: ["des habitants, des élus et des experts", "seulement des touristes", "seulement des enfants", "personne"], correctAnswer: "des habitants, des élus et des experts" },
+      { questionFr: "Que fallait-il faire selon le scientifique ?", questionJa: "科学者によればすべきことは?", options: ["agir sans attendre une certitude totale", "ne jamais agir", "attendre dix ans", "ignorer les données"], correctAnswer: "agir sans attendre une certitude totale" },
+      { questionFr: "Quel consensus a émergé ?", questionJa: "生まれた合意は?", options: ["concilier écologie et économie exige des efforts partagés", "il ne faut rien faire", "l'économie seule compte", "l'écologie est impossible"], correctAnswer: "concilier écologie et économie exige des efforts partagés" },
+      { questionFr: "Qu'ont admis les participants à la fin ?", questionJa: "最後に参加者が認めたことは?", options: ["chaque décision comptait malgré un long chemin", "rien ne comptait", "le refus était la meilleure option", "le forum était inutile"], correctAnswer: "chaque décision comptait malgré un long chemin" }
+    ]
+  },
+
+  // ---- Semaine 18 : Politique et institutions ----
+  w18r1: {
+    titleFr: "Comment fonctionnent les institutions", titleJa: "制度はどう機能するか",
+    textFr: "En France, une loi suit un long parcours avant d'être adoptée. Le gouvernement a expliqué qu'un projet de loi était d'abord examiné par l'Assemblée nationale, puis par le Sénat. Un professeur de droit a précisé que le principe de la séparation des pouvoirs garantissait l'équilibre entre les institutions. Il incombe au Parlement de voter le budget et de contrôler l'action du gouvernement. Le porte-parole a ajouté que ce processus, bien que lent, protégeait la démocratie.",
+    textJa: "フランスでは、法律は採択される前に長い道のりをたどる。政府は、法案がまず国民議会で、次に元老院で審議されると説明した。ある法学の教授は、権力分立の原則が制度間の均衡を保証すると明言した。予算を採決し、政府の活動を監視するのは議会の責務である。広報担当者は、この過程は遅いとはいえ、民主主義を守るものだと付け加えた。",
+    questions: [
+      { questionFr: "Par quelles institutions un projet de loi passe-t-il ?", questionJa: "法案はどの制度を通るか?", options: ["l'Assemblée nationale puis le Sénat", "seulement la mairie", "seulement le président", "aucune"], correctAnswer: "l'Assemblée nationale puis le Sénat" },
+      { questionFr: "Que garantit la séparation des pouvoirs ?", questionJa: "権力分立が保証するものは?", options: ["l'équilibre entre les institutions", "la rapidité des lois", "la fin des débats", "l'absence de contrôle"], correctAnswer: "l'équilibre entre les institutions" },
+      { questionFr: "Que protège ce processus, selon le porte-parole ?", questionJa: "広報担当者によれば、この過程が守るものは?", options: ["la démocratie", "les vacances", "le tourisme", "les entreprises"], correctAnswer: "la démocratie" }
+    ]
+  },
+  w18r2: {
+    titleFr: "Une déclaration rapportée", titleJa: "報告された発言",
+    textFr: "Lors d'une conférence de presse, la ministre a déclaré qu'elle maintiendrait la réforme. Le lendemain, les journaux ont rapporté qu'elle avait affirmé que le texte serait voté avant l'été. Un journaliste a expliqué qu'elle avait précisé que les négociations se poursuivraient malgré l'opposition. Selon les propos du porte-parole, le gouvernement ne reviendrait pas sur ses engagements. Cependant, l'opposition a démenti que le consensus soit proche.",
+    textJa: "記者会見で、大臣は改革を維持すると宣言した。翌日、新聞は、彼女が法文は夏前に採決されると断言したと報じた。ある記者は、彼女が反対派にもかかわらず交渉は続けられると明言したと説明した。広報担当者の発言によれば、政府は自らの約束を撤回しないとのことだった。しかし、反対派は合意が近いということを否定した。",
+    questions: [
+      { questionFr: "Qu'a déclaré la ministre ?", questionJa: "大臣が宣言したことは?", options: ["qu'elle maintiendrait la réforme", "qu'elle démissionnait", "qu'elle partait en vacances", "qu'elle annulait tout"], correctAnswer: "qu'elle maintiendrait la réforme" },
+      { questionFr: "Quand le texte serait-il voté selon les journaux ?", questionJa: "新聞によれば法文が採決されるのは?", options: ["avant l'été", "dans dix ans", "jamais", "hier"], correctAnswer: "avant l'été" },
+      { questionFr: "Qu'a démenti l'opposition ?", questionJa: "反対派が否定したことは?", options: ["que le consensus soit proche", "qu'il y ait un gouvernement", "qu'une loi existe", "qu'il y ait un débat"], correctAnswer: "que le consensus soit proche" }
+    ]
+  },
+  w18r3: {
+    titleFr: "Une polémique politique", titleJa: "政治的な論争",
+    textFr: "Une mesure gouvernementale a récemment déclenché une vive polémique. Le maire de la ville a affirmé qu'il n'avait pas été consulté avant l'annonce. Il a ajouté qu'il demanderait une réunion pour clarifier la situation. De son côté, un député de l'opposition a déclaré que cette mesure était prématurée. Le porte-parole du gouvernement, quant à lui, a répondu que la décision avait été prise dans l'intérêt général. Le débat, rapporté par tous les médias, a duré plusieurs jours.",
+    textJa: "ある政府の措置が最近、激しい論争を引き起こした。市長は、発表の前に相談を受けていなかったと断言した。彼は状況を明らかにするために会議を要求すると付け加えた。一方、反対派のある議員は、この措置は時期尚早だと宣言した。政府の広報担当者はというと、その決定は公共の利益のために下されたと答えた。すべてのメディアによって報じられたこの議論は、数日間続いた。",
+    questions: [
+      { questionFr: "Qu'a affirmé le maire ?", questionJa: "市長が断言したことは?", options: ["qu'il n'avait pas été consulté", "qu'il approuvait tout", "qu'il démissionnait", "qu'il partait"], correctAnswer: "qu'il n'avait pas été consulté" },
+      { questionFr: "Que pense le député de l'opposition de la mesure ?", questionJa: "反対派の議員はその措置をどう考えているか?", options: ["qu'elle est prématurée", "qu'elle est parfaite", "qu'elle est trop lente", "qu'elle n'existe pas"], correctAnswer: "qu'elle est prématurée" },
+      { questionFr: "Combien de temps le débat a-t-il duré ?", questionJa: "議論はどれくらい続いたか?", options: ["plusieurs jours", "une minute", "dix ans", "aucun jour"], correctAnswer: "plusieurs jours" }
+    ]
+  },
+  w18rr: {
+    titleFr: "Bilan de la semaine 18 : rapporter la vie politique", titleJa: "第18週の総まとめ:政治の動きを報告する",
+    textFr: "Un journaliste chargé de couvrir l'actualité politique racontait sa semaine. Lundi, le ministre avait déclaré que la réforme serait présentée au Parlement. Mardi, il avait rapporté que l'Assemblée nationale examinerait le texte avant le Sénat. Mercredi, une polémique avait éclaté : l'opposition affirmait que la mesure avait été décidée trop vite. Le journaliste expliquait qu'il devait toujours vérifier ses sources et distinguer ce qu'une personne avait réellement dit de ce qu'on lui prêtait. Il précisait que la concordance des temps était essentielle : quand il écrivait au passé, « je maintiendrai » devenait « il maintiendrait ». Grâce à cette rigueur, ses articles restaient fidèles aux propos rapportés, ce qui, selon lui, était la base même du métier.",
+    textJa: "政治のニュースを取材する記者が自分の一週間を語っていた。月曜日、大臣は改革が議会に提出されると宣言していた。火曜日、彼は国民議会が元老院より先に法文を審議すると報じていた。水曜日、論争が勃発した:反対派は、その措置があまりに早く決定されたと断言していた。記者は、常に自分の情報源を確認し、ある人が実際に言ったことと、その人に帰されたこととを区別しなければならないと説明していた。彼は時制の一致が不可欠だと明言した:過去について書くとき、「維持します」は「維持するだろう」になる。この厳密さのおかげで、彼の記事は報告された発言に忠実であり続けた。それは彼によれば、この職業の基礎そのものだった。",
+    questions: [
+      { questionFr: "Qu'avait déclaré le ministre lundi ?", questionJa: "月曜日に大臣が宣言したことは?", options: ["que la réforme serait présentée au Parlement", "qu'il partait en vacances", "qu'il démissionnait", "qu'il n'y avait rien à dire"], correctAnswer: "que la réforme serait présentée au Parlement" },
+      { questionFr: "Que devait toujours faire le journaliste ?", questionJa: "記者が常にすべきだったことは?", options: ["vérifier ses sources", "inventer des citations", "ignorer les faits", "écrire au futur"], correctAnswer: "vérifier ses sources" },
+      { questionFr: "En quoi « je maintiendrai » se transforme-t-il au passé ?", questionJa: "「維持します」は過去でどう変わるか?", options: ["il maintiendrait", "il a maintenu hier", "je maintiens", "il maintiendra"], correctAnswer: "il maintiendrait" },
+      { questionFr: "Qu'est-ce que le journaliste considère comme la base du métier ?", questionJa: "記者が職業の基礎と考えているものは?", options: ["rester fidèle aux propos rapportés", "écrire vite", "plaire au ministre", "raccourcir les articles"], correctAnswer: "rester fidèle aux propos rapportés" }
+    ]
+  },
+
+  // ---- Semaine 19 : Arts et culture ----
+  w19r1: {
+    titleFr: "Une exposition marquante", titleJa: "印象的な展覧会",
+    textFr: "L'exposition pour laquelle le musée avait travaillé pendant deux ans a enfin ouvert ses portes. Ce à quoi les visiteurs ne s'attendaient pas, c'était la place accordée à l'art contemporain. Une toile abstraite, devant laquelle beaucoup s'arrêtaient longuement, suscitait des interprétations très diverses. La conservatrice expliquait que ce dont l'artiste parlait, c'était de la fragilité de la mémoire. Les œuvres, parmi lesquelles figuraient plusieurs sculptures, dialoguaient entre elles avec subtilité.",
+    textJa: "美術館が2年間取り組んできた展覧会がついに開幕した。訪問者が予想していなかったのは、現代美術に与えられた位置だった。多くの人が長く足を止める一枚の抽象画は、非常に多様な解釈を引き起こしていた。学芸員は、その芸術家が語っていたのは記憶の脆弱さについてだと説明した。いくつかの彫刻も含まれる作品群は、繊細に互いに対話していた。",
+    questions: [
+      { questionFr: "Combien de temps le musée avait-il travaillé sur l'exposition ?", questionJa: "美術館は展覧会にどれくらい取り組んだか?", options: ["deux ans", "deux jours", "dix ans", "une semaine"], correctAnswer: "deux ans" },
+      { questionFr: "De quoi parlait l'artiste selon la conservatrice ?", questionJa: "学芸員によれば芸術家が語っていたことは?", options: ["de la fragilité de la mémoire", "de cuisine", "de sport", "de politique"], correctAnswer: "de la fragilité de la mémoire" },
+      { questionFr: "Qu'est-ce qui figurait parmi les œuvres ?", questionJa: "作品群の中にあったものは?", options: ["plusieurs sculptures", "des voitures", "des ordinateurs", "des livres de cuisine"], correctAnswer: "plusieurs sculptures" }
+    ]
+  },
+  w19r2: {
+    titleFr: "Du roman au cinéma", titleJa: "小説から映画へ",
+    textFr: "L'adaptation cinématographique du roman a divisé la critique. Le personnage principal, auquel le public s'était attaché, apparaissait très différent à l'écran. Le réalisateur, pour lequel ce projet représentait un rêve d'enfance, assumait ses choix. Ce sur quoi il insistait, c'était la fidélité à l'esprit du livre plutôt qu'à sa lettre. L'intrigue, dont la complexité faisait la richesse du roman, avait été simplifiée. Certains lecteurs ont regretté cette simplification ; d'autres ont apprécié la nouvelle mise en scène.",
+    textJa: "その小説の映画化は批評家の間で意見が分かれた。観客が愛着を抱いていた主人公は、スクリーンでは非常に異なって見えた。この企画が子供の頃の夢だった監督は、自らの選択に責任を持っていた。彼が強調していたのは、原作の文字よりもその精神への忠実さだった。その複雑さが小説の豊かさを作っていた筋は、簡略化されていた。一部の読者はこの簡略化を残念に思い、他の読者は新しい演出を評価した。",
+    questions: [
+      { questionFr: "Comment le personnage principal apparaissait-il à l'écran ?", questionJa: "主人公はスクリーンでどう見えたか?", options: ["très différent", "identique au roman", "invisible", "sans importance"], correctAnswer: "très différent" },
+      { questionFr: "Sur quoi le réalisateur insistait-il ?", questionJa: "監督が強調していたことは?", options: ["la fidélité à l'esprit du livre", "les effets spéciaux", "la durée du film", "le budget"], correctAnswer: "la fidélité à l'esprit du livre" },
+      { questionFr: "Qu'est-il arrivé à l'intrigue complexe du roman ?", questionJa: "小説の複雑な筋はどうなったか?", options: ["elle avait été simplifiée", "elle avait été rallongée", "elle avait disparu", "elle était inchangée"], correctAnswer: "elle avait été simplifiée" }
+    ]
+  },
+  w19r3: {
+    titleFr: "Commenter une œuvre", titleJa: "作品を論評する",
+    textFr: "En cours d'histoire de l'art, les étudiants apprenaient à commenter une œuvre avec précision. Le professeur montrait un tableau ce à quoi il fallait d'abord prêter attention : la composition, les couleurs, la lumière. Ce dont il fallait ensuite parler, c'était du contexte de création. Une étudiante a remarqué que la toile, à travers laquelle l'artiste exprimait sa solitude, avait une portée universelle. Le professeur a félicité cette interprétation nuancée, rappelant que chaque spectateur interprète une œuvre à sa manière.",
+    textJa: "美術史の授業で、学生たちは作品を正確に論評することを学んでいた。教授は一枚の絵を見せ、まず何に注意を払うべきかを示した:構図、色彩、光である。次に語るべきことは、制作の文脈だった。ある学生は、芸術家が孤独を表現しているその絵が、普遍的な意義を持つと指摘した。教授はこのニュアンスのある解釈を称賛し、それぞれの観客が作品を自分なりに解釈すると改めて述べた。",
+    questions: [
+      { questionFr: "À quoi fallait-il d'abord prêter attention ?", questionJa: "まず何に注意を払うべきだったか?", options: ["la composition, les couleurs, la lumière", "le prix", "le cadre", "la signature seule"], correctAnswer: "la composition, les couleurs, la lumière" },
+      { questionFr: "Qu'exprimait l'artiste à travers la toile ?", questionJa: "芸術家が絵を通して表現していたものは?", options: ["sa solitude", "sa richesse", "sa colère", "son ennui"], correctAnswer: "sa solitude" },
+      { questionFr: "Qu'a rappelé le professeur ?", questionJa: "教授が改めて述べたことは?", options: ["chaque spectateur interprète une œuvre à sa manière", "il n'y a qu'une interprétation", "l'art est inutile", "il ne faut pas commenter"], correctAnswer: "chaque spectateur interprète une œuvre à sa manière" }
+    ]
+  },
+  w19rr: {
+    titleFr: "Bilan de la semaine 19 : parler d'art", titleJa: "第19週の総まとめ:芸術について語る",
+    textFr: "Léa préparait une visite guidée pour un groupe d'amateurs d'art. Elle voulait leur présenter les œuvres parmi lesquelles se trouvaient ses préférées. Ce à quoi elle tenait le plus, c'était de montrer comment une toile pouvait susciter l'émotion. Devant un tableau abstrait, elle a expliqué que ce dont il était question, c'était moins le sujet représenté que les sensations éprouvées. Un visiteur, pour lequel l'art contemporain restait mystérieux, a posé de nombreuses questions. Léa lui a répondu avec patience, rappelant que l'œuvre à travers laquelle un artiste s'exprime garde toujours une part d'ouverture. À la fin de la visite, chacun avait sa propre interprétation, et c'était précisément, selon Léa, ce qui rendait l'art vivant.",
+    textJa: "レアは芸術愛好家のグループのためのガイドツアーを準備していた。彼女は、自分のお気に入りも含まれる作品群を紹介したいと思っていた。彼女が最も大切にしていたのは、一枚の絵がどのように感情を引き起こしうるかを示すことだった。ある抽象画の前で、彼女は、問題になっているのは描かれた主題よりも、感じられる感覚だと説明した。現代美術が依然として謎めいていたある訪問者は、多くの質問をした。レアは忍耐強く答え、芸術家が自らを表現する作品には常に開かれた部分が残ると改めて述べた。ツアーの終わりには、それぞれが自分自身の解釈を持っていた。レアによれば、それこそが芸術を生き生きとさせるものだった。",
+    questions: [
+      { questionFr: "À quoi Léa tenait-elle le plus ?", questionJa: "レアが最も大切にしていたことは?", options: ["montrer comment une toile suscite l'émotion", "vendre des tableaux", "aller vite", "parler d'elle-même"], correctAnswer: "montrer comment une toile suscite l'émotion" },
+      { questionFr: "Devant le tableau abstrait, de quoi était-il question ?", questionJa: "抽象画の前で、問題になっていたことは?", options: ["des sensations éprouvées", "du prix du tableau", "de la taille du cadre", "du nom du musée"], correctAnswer: "des sensations éprouvées" },
+      { questionFr: "Comment Léa a-t-elle répondu au visiteur ?", questionJa: "レアは訪問者にどう答えたか?", options: ["avec patience", "avec colère", "en ignorant ses questions", "en partant"], correctAnswer: "avec patience" },
+      { questionFr: "Qu'est-ce qui rend l'art vivant selon Léa ?", questionJa: "レアによれば芸術を生き生きとさせるものは?", options: ["chacun a sa propre interprétation", "une seule interprétation officielle", "l'absence de public", "le silence total"], correctAnswer: "chacun a sa propre interprétation" }
+    ]
+  },
+
+  // ---- Semaine 20 : Bilan trimestriel (mois 5) ----
+  w20r1: {
+    titleFr: "Concilier des priorités", titleJa: "優先事項を両立させる",
+    textFr: "Dans une petite ville, le conseil municipal devait décider de l'avenir d'un terrain. Bien que certains souhaitent y construire des logements, d'autres défendaient un parc écologique. Le maire, tout en reconnaissant les besoins en logement, insistait sur l'importance des espaces verts. Ce à quoi il tenait, c'était un compromis équilibré. Après plusieurs réunions, il a annoncé qu'un projet mixte serait retenu. Il a précisé que cette décision, quoique imparfaite, satisfaisait la majorité des habitants.",
+    textJa: "ある小さな町で、市議会はある土地の将来を決めなければならなかった。そこに住宅を建てたい人がいる一方で、環境公園を主張する人もいた。市長は住宅の必要性を認めつつも、緑地の重要性を強調した。彼が大切にしていたのは、バランスの取れた妥協だった。何度かの会議の後、彼は混合的な計画が採用されると発表した。彼はこの決定は不完全だとはいえ、住民の大多数を満足させると明言した。",
+    questions: [
+      { questionFr: "Que défendaient certains pour le terrain ?", questionJa: "一部の人が土地について主張したことは?", options: ["un parc écologique", "un parking géant", "une usine", "rien"], correctAnswer: "un parc écologique" },
+      { questionFr: "Sur quoi le maire insistait-il ?", questionJa: "市長が強調していたことは?", options: ["l'importance des espaces verts", "la vitesse des travaux", "le prix du terrain", "la publicité"], correctAnswer: "l'importance des espaces verts" },
+      { questionFr: "Quel projet a finalement été retenu ?", questionJa: "最終的に採用された計画は?", options: ["un projet mixte", "seulement des logements", "rien du tout", "une usine"], correctAnswer: "un projet mixte" }
+    ]
+  },
+  w20r2: {
+    titleFr: "Rapporter une décision", titleJa: "決定を報告する",
+    textFr: "À la sortie du conseil, une journaliste a interrogé les participants. Le maire a déclaré que le projet mixte serait lancé l'année suivante. Une conseillère a affirmé qu'elle avait toujours soutenu cette solution. Un opposant, quant à lui, a répondu qu'il aurait préféré une consultation citoyenne. La journaliste a rapporté que, selon les propos du maire, les travaux commenceraient au printemps. Elle a pris soin de citer chacun fidèlement, sans déformer ce qui avait été dit.",
+    textJa: "議会の後、ある記者が参加者に質問した。市長は、混合的な計画が翌年に始められると宣言した。ある議員は、自分は常にこの解決策を支持してきたと断言した。一方、ある反対者は、市民協議の方を望んでいたと答えた。記者は、市長の発言によれば工事は春に始まると報じた。彼女は、言われたことを歪めることなく、それぞれを忠実に引用するよう気を配った。",
+    questions: [
+      { questionFr: "Qu'a déclaré le maire à la journaliste ?", questionJa: "市長が記者に宣言したことは?", options: ["que le projet serait lancé l'année suivante", "qu'il démissionnait", "qu'il annulait le projet", "qu'il partait"], correctAnswer: "que le projet serait lancé l'année suivante" },
+      { questionFr: "Qu'aurait préféré l'opposant ?", questionJa: "反対者が望んでいたことは?", options: ["une consultation citoyenne", "aucun débat", "plus d'usines", "un parking"], correctAnswer: "une consultation citoyenne" },
+      { questionFr: "Comment la journaliste a-t-elle cité les participants ?", questionJa: "記者は参加者をどう引用したか?", options: ["fidèlement, sans déformer", "en inventant", "en se moquant", "en oubliant tout"], correctAnswer: "fidèlement, sans déformer" }
+    ]
+  },
+  w20r3: {
+    titleFr: "Ce dont on se souvient", titleJa: "覚えていること",
+    textFr: "Un an après, les habitants évoquaient le fameux débat sur le terrain. Ce dont ils se souvenaient surtout, c'étaient les longues discussions passionnées. Ce à quoi personne ne s'attendait, c'était de voir autant de citoyens participer. Le parc, autour duquel les familles se retrouvaient désormais, était devenu un lieu de rencontre. Bien que le projet ait suscité des tensions, il faisait aujourd'hui l'unité. Le maire, tout en restant modeste, se disait fier de ce résultat.",
+    textJa: "1年後、住民たちはあの有名な土地についての議論を思い起こしていた。彼らが特に覚えていたのは、長く情熱的な議論だった。誰も予想していなかったのは、これほど多くの市民が参加するのを見ることだった。今や家族が集まる公園は、出会いの場になっていた。その計画は緊張を引き起こしたにもかかわらず、今日では団結を生んでいた。市長は謙虚であり続けながらも、この結果を誇りに思うと言っていた。",
+    questions: [
+      { questionFr: "De quoi les habitants se souvenaient-ils surtout ?", questionJa: "住民が特に覚えていたことは?", options: ["les longues discussions passionnées", "la météo", "les prix", "rien"], correctAnswer: "les longues discussions passionnées" },
+      { questionFr: "Qu'est devenu le parc ?", questionJa: "公園はどうなったか?", options: ["un lieu de rencontre", "un parking", "une usine", "un terrain vague"], correctAnswer: "un lieu de rencontre" },
+      { questionFr: "Comment se sentait le maire ?", questionJa: "市長はどう感じていたか?", options: ["fier du résultat", "furieux", "indifférent", "déçu"], correctAnswer: "fier du résultat" }
+    ]
+  },
+  w20rr: {
+    titleFr: "Bilan du mois 5 : débattre, rapporter, nuancer", titleJa: "5ヶ月目の総まとめ:議論し、報告し、ニュアンスをつける",
+    textFr: "Ce mois-ci, une classe de langue avait organisé un grand débat sur l'aménagement d'un quartier. Bien que les avis aient été partagés, chacun devait défendre son point de vue avec des arguments nuancés. Une élève a soutenu que, tout en préservant le patrimoine, la ville pouvait se moderniser. Un autre a rapporté que l'architecte avait déclaré que le projet respecterait l'environnement. Ce à quoi le professeur tenait, c'était que les étudiants apprennent à rapporter fidèlement les propos des autres. À la fin, il a expliqué que le débat, quoique vif, avait montré la richesse des points de vue. Ce dont il était fier, c'était de voir ses élèves argumenter avec respect, sans jamais déformer ce que leurs camarades avaient dit.",
+    textJa: "今月、ある語学クラスがある地区の整備についての大きな議論を企画した。意見は分かれていたにもかかわらず、それぞれがニュアンスのある論拠で自分の視点を主張しなければならなかった。ある生徒は、遺産を保存しながらも、町は近代化できると主張した。別の生徒は、建築家が計画は環境を尊重すると宣言したと報告した。教授が大切にしていたのは、学生たちが他者の発言を忠実に報告することを学ぶことだった。最後に彼は、議論は激しかったとはいえ、視点の豊かさを示したと説明した。彼が誇りに思っていたのは、生徒たちが仲間の言ったことを決して歪めることなく、敬意をもって論じるのを見ることだった。",
+    questions: [
+      { questionFr: "Qu'a soutenu une élève ?", questionJa: "ある生徒が主張したことは?", options: ["la ville peut se moderniser tout en préservant le patrimoine", "il faut tout détruire", "il ne faut rien changer", "le débat est inutile"], correctAnswer: "la ville peut se moderniser tout en préservant le patrimoine" },
+      { questionFr: "Qu'avait déclaré l'architecte selon un autre élève ?", questionJa: "別の生徒によれば建築家が宣言したことは?", options: ["que le projet respecterait l'environnement", "qu'il abandonnait", "qu'il détruirait le quartier", "qu'il ne dirait rien"], correctAnswer: "que le projet respecterait l'environnement" },
+      { questionFr: "À quoi le professeur tenait-il ?", questionJa: "教授が大切にしていたことは?", options: ["rapporter fidèlement les propos des autres", "gagner le débat", "parler le plus fort", "finir vite"], correctAnswer: "rapporter fidèlement les propos des autres" },
+      { questionFr: "De quoi le professeur était-il fier ?", questionJa: "教授が誇りに思っていたことは?", options: ["voir ses élèves argumenter avec respect", "les longues pauses", "le silence", "l'absence de débat"], correctAnswer: "voir ses élèves argumenter avec respect" }
+    ]
+  },
+
+  // ---- Semaine 21 : Philosophie et pensée critique ----
+  w21r1: {
+    titleFr: "Une question de liberté", titleJa: "自由についての問い",
+    textFr: "En cours de philosophie, les élèves débattaient de la liberté. Le professeur doutait que la liberté soit totale : « Il n'est pas certain que nous soyons aussi libres que nous le croyons », disait-il. Une élève a répondu qu'elle doutait qu'on ait déjà résolu ce paradoxe. Un autre a soutenu qu'il était possible que nos choix soient influencés sans que nous en ayons conscience. Le professeur a félicité ces réflexions nuancées, rappelant que la libre pensée consiste justement à remettre ses certitudes en question.",
+    textJa: "哲学の授業で、生徒たちは自由について議論していた。教授は自由が完全であることを疑っていた:「私たちが思っているほど自由であるかどうかは確かではない」と彼は言った。ある生徒は、このパラドックスがすでに解決されたとは思えないと答えた。別の生徒は、私たちの選択が気づかないうちに影響を受けている可能性があると主張した。教授はこれらのニュアンスのある考察を称賛し、自由な思考とはまさに自分の確信を疑問視することだと改めて述べた。",
+    questions: [
+      { questionFr: "De quoi le professeur doutait-il ?", questionJa: "教授が疑っていたことは?", options: ["que la liberté soit totale", "que les élèves existent", "qu'il fasse jour", "que le cours ait lieu"], correctAnswer: "que la liberté soit totale" },
+      { questionFr: "Que soutenait un élève ?", questionJa: "ある生徒が主張したことは?", options: ["nos choix peuvent être influencés sans qu'on le sache", "tout est simple", "la liberté n'existe pas du tout", "rien n'a de sens"], correctAnswer: "nos choix peuvent être influencés sans qu'on le sache" },
+      { questionFr: "En quoi consiste la libre pensée ?", questionJa: "自由な思考とは?", options: ["remettre ses certitudes en question", "ne jamais douter", "suivre les autres", "refuser de penser"], correctAnswer: "remettre ses certitudes en question" }
+    ]
+  },
+  w21r2: {
+    titleFr: "Le doute méthodique", titleJa: "方法的懐疑",
+    textFr: "Un philosophe célèbre affirmait qu'il fallait douter de tout avant d'accepter une vérité. Il n'était pas certain que nos sens nous donnent une image fidèle du monde. Ses adversaires doutaient qu'une telle démarche soit utile. Pourtant, il est possible que ce doute ait ouvert la voie à la science moderne. Aujourd'hui encore, il n'est pas sûr que nous ayons tiré toutes les leçons de cette méthode. Ce qui est certain, en revanche, c'est que le doute reste un outil précieux pour penser librement.",
+    textJa: "ある有名な哲学者は、真実を受け入れる前にすべてを疑うべきだと断言した。私たちの感覚が世界の忠実な像を与えているかどうかは確かではなかった。彼の敵対者たちは、そのような取り組みが有用であることを疑った。しかし、この疑いが近代科学への道を開いた可能性がある。今日でも、私たちがこの方法からすべての教訓を得たかどうかは定かではない。一方で確かなのは、疑いが自由に考えるための貴重な道具であり続けているということである。",
+    questions: [
+      { questionFr: "Que fallait-il faire avant d'accepter une vérité ?", questionJa: "真実を受け入れる前にすべきことは?", options: ["douter de tout", "tout accepter", "ne rien lire", "oublier"], correctAnswer: "douter de tout" },
+      { questionFr: "À quoi ce doute a-t-il peut-être ouvert la voie ?", questionJa: "この疑いが道を開いたかもしれないものは?", options: ["la science moderne", "la fin de la pensée", "l'ignorance", "le silence"], correctAnswer: "la science moderne" },
+      { questionFr: "Qu'est-ce qui est certain, en revanche ?", questionJa: "一方で確かなことは?", options: ["le doute reste un outil précieux", "le doute est inutile", "rien n'est vrai", "il ne faut jamais douter"], correctAnswer: "le doute reste un outil précieux" }
+    ]
+  },
+  w21r3: {
+    titleFr: "Un dilemme moral", titleJa: "道徳的なジレンマ",
+    textFr: "Les étudiants ont étudié un dilemme moral classique. Il n'était pas évident que la bonne réponse existe vraiment. Certains pensaient qu'il fallait toujours dire la vérité ; d'autres doutaient qu'une règle absolue puisse s'appliquer à toutes les situations. Une étudiante a proposé une objection valable : peut-être fallait-il juger selon les conséquences. Le professeur a reconnu qu'il n'était pas certain qu'une seule théorie suffise. Il a conclu que réfléchir à ces questions, quoique inconfortable, aidait à mieux comprendre nos propres valeurs.",
+    textJa: "学生たちは古典的な道徳的ジレンマを研究した。正しい答えが本当に存在するかどうかは明らかではなかった。常に真実を言うべきだと考える者もいれば、絶対的な規則がすべての状況に適用できることを疑う者もいた。ある学生は妥当な異議を提起した:おそらく結果に応じて判断すべきだと。教授は、一つの理論だけで十分かどうかは確かではないと認めた。彼は、これらの問いについて考えることは、居心地が悪いとはいえ、私たち自身の価値観をよりよく理解する助けになると結論づけた。",
+    questions: [
+      { questionFr: "Que doutaient certains étudiants ?", questionJa: "一部の学生が疑ったことは?", options: ["qu'une règle absolue s'applique à tout", "que le cours existe", "que le professeur parle", "qu'il y ait des livres"], correctAnswer: "qu'une règle absolue s'applique à tout" },
+      { questionFr: "Quelle objection valable a proposé une étudiante ?", questionJa: "ある学生が提起した妥当な異議は?", options: ["juger selon les conséquences", "ne rien juger", "toujours mentir", "ignorer le problème"], correctAnswer: "juger selon les conséquences" },
+      { questionFr: "Qu'a conclu le professeur ?", questionJa: "教授が結論づけたことは?", options: ["réfléchir aide à comprendre nos valeurs", "il ne faut pas réfléchir", "tout est simple", "la morale n'existe pas"], correctAnswer: "réfléchir aide à comprendre nos valeurs" }
+    ]
+  },
+  w21rr: {
+    titleFr: "Bilan de la semaine 21 : penser par soi-même", titleJa: "第21週の総まとめ:自分で考える",
+    textFr: "À la fin du trimestre, la classe de philosophie a organisé un café-débat. Le sujet portait sur la place du doute dans la connaissance. Une étudiante a ouvert la discussion en affirmant qu'il n'était pas certain que la science apporte des réponses définitives. Un camarade a répondu qu'il doutait qu'on puisse tout remettre en question sans jamais rien construire. Le professeur, tout en écoutant, rappelait qu'il était possible que les deux positions soient complémentaires. Il a expliqué que douter n'empêche pas d'agir, à condition de rester rigoureux. Ce dont chacun est reparti convaincu, c'est qu'une pensée libre suppose à la fois du doute et du courage. Bien que le débat n'ait pas tranché la question, il avait, selon le professeur, atteint son but : apprendre à penser ensemble.",
+    textJa: "学期の終わりに、哲学クラスはカフェ討論会を開いた。テーマは知識における疑いの位置についてだった。ある学生は、科学が決定的な答えをもたらすかどうかは確かではないと断言して討論を始めた。ある仲間は、何も築くことなくすべてを疑うことができるかどうかは疑わしいと答えた。教授は聞きながら、2つの立場が補完的である可能性があると改めて述べた。彼は、疑うことは、厳密であり続ける限り、行動を妨げないと説明した。それぞれが確信して帰ったのは、自由な思考が疑いと勇気の両方を前提とするということだった。議論はその問いに決着をつけなかったにもかかわらず、教授によれば、その目的を達成した:共に考えることを学ぶことである。",
+    questions: [
+      { questionFr: "Qu'a affirmé l'étudiante qui a ouvert la discussion ?", questionJa: "討論を始めた学生が断言したことは?", options: ["il n'est pas certain que la science apporte des réponses définitives", "la science sait tout", "le doute est interdit", "rien n'existe"], correctAnswer: "il n'est pas certain que la science apporte des réponses définitives" },
+      { questionFr: "Que rappelait le professeur ?", questionJa: "教授が改めて述べたことは?", options: ["les deux positions pouvaient être complémentaires", "une seule position est juste", "il ne faut pas parler", "le débat est inutile"], correctAnswer: "les deux positions pouvaient être complémentaires" },
+      { questionFr: "À quelle condition le doute n'empêche-t-il pas d'agir ?", questionJa: "どんな条件で疑いは行動を妨げないか?", options: ["rester rigoureux", "ne jamais décider", "tout refuser", "oublier les faits"], correctAnswer: "rester rigoureux" },
+      { questionFr: "De quoi chacun est-il reparti convaincu ?", questionJa: "それぞれが確信して帰ったことは?", options: ["une pensée libre suppose doute et courage", "il ne faut jamais douter", "la philosophie est inutile", "personne n'avait raison"], correctAnswer: "une pensée libre suppose doute et courage" }
+    ]
+  },
+
+  // ---- Semaine 22 : Histoire et mémoire ----
+  w22r1: {
+    titleFr: "Un tournant historique", titleJa: "歴史的な転換点",
+    textFr: "Le manuel racontait un épisode décisif du dix-neuvième siècle. La révolution industrielle transforma profondément la société. Les villes grandirent, les campagnes se vidèrent, et de nouveaux métiers apparurent. Quand les usines s'installèrent, beaucoup de familles avaient déjà quitté leurs villages. Les historiens expliquent que ce bouleversement social eut des répercussions durables. Ce tournant historique, que l'on étudie encore aujourd'hui, marqua le début du monde moderne.",
+    textJa: "教科書は19世紀の決定的な出来事を語っていた。産業革命は社会を深く変えた。都市は大きくなり、田舎は空になり、新しい職業が現れた。工場が設置されたとき、多くの家族はすでに村を離れていた。歴史家たちは、この社会的激変が持続的な影響を及ぼしたと説明する。今日でも研究されるこの歴史的転換点は、近代世界の始まりを示した。",
+    questions: [
+      { questionFr: "Qu'a transformé la révolution industrielle ?", questionJa: "産業革命が変えたものは?", options: ["profondément la société", "seulement la cuisine", "rien", "le climat"], correctAnswer: "profondément la société" },
+      { questionFr: "Qu'avaient déjà fait beaucoup de familles quand les usines s'installèrent ?", questionJa: "工場が設置されたとき多くの家族がすでにしていたことは?", options: ["quitter leurs villages", "acheter des usines", "voyager en avion", "fonder des écoles"], correctAnswer: "quitter leurs villages" },
+      { questionFr: "Que marqua ce tournant historique ?", questionJa: "この歴史的転換点が示したものは?", options: ["le début du monde moderne", "la fin de l'histoire", "une simple mode", "rien d'important"], correctAnswer: "le début du monde moderne" }
+    ]
+  },
+  w22r2: {
+    titleFr: "Le devoir de mémoire", titleJa: "記憶の義務",
+    textFr: "Chaque année, une commémoration rassemble plusieurs générations. Les organisateurs rappellent que le devoir de mémoire permet de ne pas oublier les leçons du passé. Un ancien témoin racontait que, avant même que les livres n'existent, les récits se transmettaient oralement. Les historiens s'appuient aujourd'hui sur des archives que des chercheurs avaient patiemment rassemblées. Contextualiser un événement, expliquait une enseignante, est indispensable pour le comprendre. Tirer les leçons du passé, ajoutait-elle, aide à construire l'avenir.",
+    textJa: "毎年、追悼式が複数の世代を集める。主催者たちは、記憶の義務が過去の教訓を忘れないことを可能にすると改めて述べる。ある年老いた証人は、本が存在する前から、物語が口承で伝えられていたと語っていた。歴史家たちは今日、研究者たちが辛抱強く集めた資料に基づいている。出来事を文脈化することは、それを理解するために不可欠だとある教師は説明した。過去から教訓を得ることは、未来を築く助けになると彼女は付け加えた。",
+    questions: [
+      { questionFr: "Que permet le devoir de mémoire ?", questionJa: "記憶の義務が可能にすることは?", options: ["ne pas oublier les leçons du passé", "oublier plus vite", "ignorer l'histoire", "réécrire les faits"], correctAnswer: "ne pas oublier les leçons du passé" },
+      { questionFr: "Comment les récits se transmettaient-ils avant les livres ?", questionJa: "本の前、物語はどう伝えられたか?", options: ["oralement", "par internet", "par la télévision", "pas du tout"], correctAnswer: "oralement" },
+      { questionFr: "Qu'est-il indispensable de faire pour comprendre un événement ?", questionJa: "出来事を理解するために不可欠なことは?", options: ["le contextualiser", "l'oublier", "l'exagérer", "le cacher"], correctAnswer: "le contextualiser" }
+    ]
+  },
+  w22r3: {
+    titleFr: "Interpréter le passé", titleJa: "過去を解釈する",
+    textFr: "Deux historiens présentaient des interprétations différentes du même événement. L'un affirmait que la crise avait éclaté parce que les réformes avaient été trop lentes. L'autre soutenait qu'au contraire, elles avaient été trop rapides. Avec le bénéfice du recul, le public comprenait que la vérité était sans doute plus complexe. Une source fiable, rappelait le modérateur, ne suffit pas : encore faut-il l'interpréter avec prudence. Ce débat montrait que l'histoire n'est jamais figée, car chaque génération la relit à sa manière.",
+    textJa: "2人の歴史家が同じ出来事について異なる解釈を提示していた。一人は、改革があまりに遅かったために危機が勃発したと断言した。もう一人は逆に、改革があまりに速かったと主張した。後から振り返るという利点をもって、聴衆は真実がおそらくもっと複雑だと理解した。信頼できる資料は十分ではないと司会者は改めて述べた:さらにそれを慎重に解釈する必要がある。この議論は、歴史が決して固定されていないことを示していた。なぜなら、それぞれの世代が自分なりにそれを読み直すからである。",
+    questions: [
+      { questionFr: "Pourquoi la crise avait-elle éclaté, selon le premier historien ?", questionJa: "最初の歴史家によれば危機が勃発した理由は?", options: ["les réformes avaient été trop lentes", "il pleuvait", "personne ne travaillait", "les livres manquaient"], correctAnswer: "les réformes avaient été trop lentes" },
+      { questionFr: "Que comprenait le public avec le recul ?", questionJa: "後から振り返って聴衆が理解したことは?", options: ["la vérité était plus complexe", "tout était simple", "il n'y avait pas de crise", "l'histoire est inutile"], correctAnswer: "la vérité était plus complexe" },
+      { questionFr: "Pourquoi l'histoire n'est-elle jamais figée ?", questionJa: "歴史が決して固定されていない理由は?", options: ["chaque génération la relit à sa manière", "elle n'existe pas", "personne ne l'étudie", "elle est parfaite"], correctAnswer: "chaque génération la relit à sa manière" }
+    ]
+  },
+  w22rr: {
+    titleFr: "Bilan de la semaine 22 : histoire et mémoire", titleJa: "第22週の総まとめ:歴史と記憶",
+    textFr: "Pour clore le thème de l'histoire, la classe visita un musée régional. Le guide raconta comment la ville avait connu, au siècle précédent, un essor puis un déclin. Quand la grande usine ferma, la population avait déjà commencé à partir. Les habitants, qui avaient longtemps vécu de cette industrie, durent se reconvertir. Le guide expliqua que, avant que le musée n'ouvre, une association avait rassemblé des témoignages et des archives précieuses. Une élève remarqua que, avec le recul, on comprenait mieux les choix de l'époque. Le guide approuva : contextualiser les événements, dit-il, empêche de juger le passé trop vite. À la fin, chacun repartit convaincu que la mémoire collective, bien qu'imparfaite, reste essentielle pour tirer les leçons du passé.",
+    textJa: "歴史のテーマを締めくくるため、クラスは地方の博物館を訪れた。ガイドは、その町が前世紀に発展し、その後衰退したかを語った。大きな工場が閉鎖したとき、住民はすでに去り始めていた。長くこの産業で生計を立てていた住民たちは、転職を余儀なくされた。ガイドは、博物館が開館する前に、ある協会が証言と貴重な資料を集めていたと説明した。ある生徒は、後から振り返ると、当時の選択がよりよく理解できると指摘した。ガイドは同意した:出来事を文脈化することは、過去をあまりに早く判断することを防ぐと彼は言った。最後に、それぞれが、集団的記憶は不完全だとはいえ、過去から教訓を得るために不可欠であると確信して帰った。",
+    questions: [
+      { questionFr: "Qu'avait connu la ville au siècle précédent ?", questionJa: "その町が前世紀に経験したことは?", options: ["un essor puis un déclin", "seulement la paix", "aucun changement", "une guerre mondiale"], correctAnswer: "un essor puis un déclin" },
+      { questionFr: "Qu'avait fait une association avant l'ouverture du musée ?", questionJa: "博物館の開館前に協会がしたことは?", options: ["rassembler des témoignages et des archives", "démolir la ville", "fermer l'usine", "partir"], correctAnswer: "rassembler des témoignages et des archives" },
+      { questionFr: "Que permet de faire la contextualisation, selon le guide ?", questionJa: "ガイドによれば文脈化が可能にすることは?", options: ["ne pas juger le passé trop vite", "oublier l'histoire", "juger plus vite", "réécrire les faits"], correctAnswer: "ne pas juger le passé trop vite" },
+      { questionFr: "Pourquoi la mémoire collective reste-t-elle essentielle ?", questionJa: "集団的記憶が不可欠であり続ける理由は?", options: ["pour tirer les leçons du passé", "pour oublier", "pour s'ennuyer", "elle ne l'est pas"], correctAnswer: "pour tirer les leçons du passé" }
+    ]
+  },
+
+  // ---- Semaine 23 : Santé et bioéthique ----
+  w23r1: {
+    titleFr: "Un traitement prometteur", titleJa: "有望な治療",
+    textFr: "Un nouveau traitement expérimental suscite beaucoup d'espoir. Il ne fonctionne cependant que sur certains patients, et son efficacité reste à confirmer. Les médecins expliquent que, sauf avis contraire du comité d'éthique, l'essai clinique se poursuivra l'an prochain. Le traitement est prometteur, sauf qu'il coûte encore très cher. Les chercheurs préfèrent réserver leur jugement tant que les données ne sont pas complètes. Un diagnostic précoce, rappellent-ils, améliore toujours les chances de guérison.",
+    textJa: "新しい実験的な治療が大きな希望を引き起こしている。しかしそれは一部の患者にしか効かず、その効果はまだ確認が必要である。医師たちは、倫理委員会の反対の意見がない限り、臨床試験は来年も続けられると説明する。その治療は有望だが、まだ非常に高額であるという点を除いては。研究者たちは、データが完全になるまで判断を保留することを好んでいる。早期診断は常に治癒の可能性を高めると彼らは改めて述べる。",
+    questions: [
+      { questionFr: "Sur qui le traitement fonctionne-t-il ?", questionJa: "その治療は誰に効くか?", options: ["seulement certains patients", "tout le monde", "personne", "seulement les médecins"], correctAnswer: "seulement certains patients" },
+      { questionFr: "Quel est le principal défaut du traitement ?", questionJa: "その治療の主な欠点は?", options: ["il coûte encore très cher", "il est trop rapide", "il est trop simple", "il n'existe pas"], correctAnswer: "il coûte encore très cher" },
+      { questionFr: "Que préfèrent faire les chercheurs ?", questionJa: "研究者たちが好むことは?", options: ["réserver leur jugement", "tout annoncer", "arrêter la recherche", "ignorer les données"], correctAnswer: "réserver leur jugement" }
+    ]
+  },
+  w23r2: {
+    titleFr: "Une question bioéthique", titleJa: "生命倫理の問い",
+    textFr: "La manipulation génétique soulève de nombreuses questions éthiques. Un comité d'éthique a émis un avis réservé, estimant qu'il fallait avancer avec prudence. Les recherches peuvent continuer, à moins que de nouveaux risques ne soient découverts. Certains chercheurs refusent de franchir une certaine limite éthique, sauf dans des cas très encadrés. Le principe de précaution justifie, dans une certaine mesure, ces restrictions. Le débat, loin d'être clos, oppose ceux qui espèrent des avancées médicales à ceux qui craignent des dérives.",
+    textJa: "遺伝子操作は多くの倫理的問いを提起する。倫理委員会は、慎重に進む必要があると考え、慎重な意見を示した。新たなリスクが発見されない限り、研究は続けられる。一部の研究者は、非常に厳しく規制された場合を除いて、ある倫理的な限界を越えることを拒む。予防原則は、ある程度これらの制限を正当化する。決着には程遠いこの議論は、医学的進歩を期待する人々と、逸脱を恐れる人々を対立させている。",
+    questions: [
+      { questionFr: "Quel avis le comité d'éthique a-t-il émis ?", questionJa: "倫理委員会が示した意見は?", options: ["un avis réservé", "un avis enthousiaste", "aucun avis", "un refus total"], correctAnswer: "un avis réservé" },
+      { questionFr: "À quelle condition les recherches peuvent-elles continuer ?", questionJa: "どんな条件で研究は続けられるか?", options: ["à moins que de nouveaux risques ne soient découverts", "sans aucune règle", "jamais", "seulement l'été"], correctAnswer: "à moins que de nouveaux risques ne soient découverts" },
+      { questionFr: "Qu'est-ce qui justifie ces restrictions ?", questionJa: "これらの制限を正当化するものは?", options: ["le principe de précaution", "le hasard", "la mode", "l'argent"], correctAnswer: "le principe de précaution" }
+    ]
+  },
+  w23r3: {
+    titleFr: "Peser les décisions", titleJa: "決定を比較検討する",
+    textFr: "Un médecin expliquait comment il prenait ses décisions difficiles. Chaque choix médical, disait-il, exige de peser les risques et les bénéfices. Un traitement n'est proposé que lorsque ses avantages dépassent clairement ses dangers. Sauf urgence absolue, le patient doit donner son consentement éclairé. À moins que l'état du malade ne l'empêche, on lui explique toujours les options disponibles. Ce cas particulier, ajoutait le médecin, échappe parfois aux règles habituelles, mais l'éthique reste la même : respecter la personne avant tout.",
+    textJa: "ある医師が、難しい決定をどう下すかを説明していた。すべての医療的選択は、リスクと利益を比較検討することを要求すると彼は言った。治療は、その利点が危険を明らかに上回るときにのみ提案される。絶対的な緊急時を除いて、患者は十分な説明を受けた同意を与えなければならない。病人の状態がそれを妨げない限り、常に利用可能な選択肢が説明される。この特別な場合は、時に通常の規則から外れると医師は付け加えたが、倫理は同じである:何よりも人を尊重することである。",
+    questions: [
+      { questionFr: "Que faut-il peser pour chaque choix médical ?", questionJa: "すべての医療的選択で比較検討すべきものは?", options: ["les risques et les bénéfices", "le prix uniquement", "la météo", "l'heure"], correctAnswer: "les risques et les bénéfices" },
+      { questionFr: "Quand un traitement est-il proposé ?", questionJa: "治療が提案されるのはいつか?", options: ["quand ses avantages dépassent ses dangers", "jamais", "toujours", "au hasard"], correctAnswer: "quand ses avantages dépassent ses dangers" },
+      { questionFr: "Que reste-t-il au cœur de l'éthique médicale ?", questionJa: "医療倫理の中心にあり続けるものは?", options: ["respecter la personne avant tout", "aller vite", "économiser", "suivre la mode"], correctAnswer: "respecter la personne avant tout" }
+    ]
+  },
+  w23rr: {
+    titleFr: "Bilan de la semaine 23 : santé et éthique", titleJa: "第23週の総まとめ:健康と倫理",
+    textFr: "Un hôpital organisait une conférence sur l'éthique médicale. Une intervenante a rappelé que chaque décision devait peser les risques et les bénéfices. Un traitement expérimental, expliquait-elle, ne peut être proposé que sous certaines conditions strictes. À moins que le comité d'éthique n'y consente, aucune recherche sensible ne débute. Un médecin a ajouté que, sauf urgence, le consentement éclairé du patient reste indispensable. Une étudiante a demandé comment concilier progrès scientifique et respect de la personne. L'intervenante a répondu que, dans une certaine mesure, les deux étaient compatibles, à condition de garder des limites claires. Elle a conclu que l'éthique n'était pas un frein, mais une boussole : elle ne dit pas seulement ce que l'on peut faire, mais ce qu'il est juste de faire.",
+    textJa: "ある病院が医療倫理についての会議を開いた。ある登壇者は、すべての決定がリスクと利益を比較検討しなければならないと改めて述べた。実験的な治療は、厳しい一定の条件下でしか提案できないと彼女は説明した。倫理委員会が同意しない限り、いかなる慎重を要する研究も始まらない。ある医師は、緊急時を除いて、患者の十分な説明を受けた同意が不可欠であり続けると付け加えた。ある学生は、科学の進歩と人の尊重をどう両立させるかを尋ねた。登壇者は、明確な限界を保つという条件で、ある程度は両者が両立すると答えた。彼女は、倫理は歯止めではなく羅針盤であると結論づけた:それは何ができるかだけでなく、何をするのが正しいかを示すのである。",
+    questions: [
+      { questionFr: "Que doit peser chaque décision médicale ?", questionJa: "すべての医療的決定が比較検討すべきものは?", options: ["les risques et les bénéfices", "le temps", "la mode", "la météo"], correctAnswer: "les risques et les bénéfices" },
+      { questionFr: "À quelle condition une recherche sensible débute-t-elle ?", questionJa: "慎重を要する研究が始まる条件は?", options: ["si le comité d'éthique y consent", "sans aucune règle", "jamais", "au hasard"], correctAnswer: "si le comité d'éthique y consent" },
+      { questionFr: "Que reste-t-il indispensable sauf urgence ?", questionJa: "緊急時を除いて不可欠であり続けるものは?", options: ["le consentement éclairé du patient", "la publicité", "le silence", "l'argent"], correctAnswer: "le consentement éclairé du patient" },
+      { questionFr: "À quoi l'intervenante compare-t-elle l'éthique ?", questionJa: "登壇者は倫理を何にたとえているか?", options: ["à une boussole", "à un frein", "à un mur", "à une horloge"], correctAnswer: "à une boussole" }
+    ]
+  },
+
+  // ---- Semaine 24 : Bilan trimestriel (mois 6) ----
+  w24r1: {
+    titleFr: "Une réflexion approfondie", titleJa: "深い考察",
+    textFr: "Un chercheur revenait sur une découverte qui avait changé sa discipline. Il doutait, au début, que ses résultats aient une réelle importance. Avec le recul, il reconnaissait qu'il n'était pas certain d'avoir tout compris à l'époque. Ce qui est désormais un fait établi avait longtemps été contesté. Quand la revue publia son article, il avait déjà mené des années d'expériences. Cette remise en cause des théories anciennes, expliquait-il, était un enseignement du passé qu'il ne fallait pas oublier.",
+    textJa: "ある研究者が、自分の分野を変えた発見を振り返っていた。彼は最初、自分の結果が本当に重要かどうかを疑っていた。後から振り返って、彼は当時すべてを理解していたかどうか確かではないと認めた。今や確立された事実は、長い間議論されていた。学術誌が彼の論文を掲載したとき、彼はすでに何年もの実験を行っていた。古い理論のこの見直しは、忘れてはならない過去からの教えだと彼は説明した。",
+    questions: [
+      { questionFr: "De quoi le chercheur doutait-il au début ?", questionJa: "研究者が最初に疑っていたことは?", options: ["que ses résultats aient une réelle importance", "que le laboratoire existe", "qu'il fasse jour", "que la revue publie"], correctAnswer: "que ses résultats aient une réelle importance" },
+      { questionFr: "Qu'avait-il déjà fait quand la revue publia son article ?", questionJa: "学術誌が論文を掲載したとき彼がすでにしていたことは?", options: ["des années d'expériences", "un long voyage", "un autre métier", "rien"], correctAnswer: "des années d'expériences" },
+      { questionFr: "Comment décrit-il la remise en cause des anciennes théories ?", questionJa: "彼は古い理論の見直しをどう描写しているか?", options: ["un enseignement du passé", "une erreur", "une perte de temps", "une mode"], correctAnswer: "un enseignement du passé" }
+    ]
+  },
+  w24r2: {
+    titleFr: "Un cadre légal", titleJa: "法的枠組み",
+    textFr: "Une juriste expliquait comment la loi encadre la recherche médicale. Ce cadre légal, disait-elle, ne permet certaines expériences qu'à condition qu'un comité les autorise. À moins qu'une garantie juridique ne protège les patients, aucun essai ne peut commencer. La loi prévoit une exception encadrée pour des cas très précis. Un choix irréversible exige toujours une réflexion approfondie. Ce jugement récent, ajoutait-elle, a créé un précédent notable qui inspirera d'autres décisions.",
+    textJa: "ある法律家が、法律が医学研究をどう規制するかを説明していた。この法的枠組みは、委員会が許可するという条件でしか、ある種の実験を認めないと彼女は言った。法的な保障が患者を保護しない限り、いかなる試験も始められない。法律は、非常に特定の場合について規制された例外を規定している。取り消せない選択は、常に深い考察を要求する。この最近の判決は、他の決定に影響を与える注目すべき先例を作ったと彼女は付け加えた。",
+    questions: [
+      { questionFr: "À quelle condition certaines expériences sont-elles permises ?", questionJa: "ある種の実験が認められる条件は?", options: ["qu'un comité les autorise", "sans aucune règle", "jamais", "au hasard"], correctAnswer: "qu'un comité les autorise" },
+      { questionFr: "Qu'exige un choix irréversible ?", questionJa: "取り消せない選択が要求するものは?", options: ["une réflexion approfondie", "de la rapidité", "de l'argent", "du silence"], correctAnswer: "une réflexion approfondie" },
+      { questionFr: "Qu'a créé le jugement récent ?", questionJa: "最近の判決が作ったものは?", options: ["un précédent notable", "une loi ancienne", "une erreur", "rien"], correctAnswer: "un précédent notable" }
+    ]
+  },
+  w24r3: {
+    titleFr: "Envisager plusieurs scénarios", titleJa: "複数のシナリオを検討する",
+    textFr: "Un comité scientifique dressait un bilan mitigé d'une expérience. Quand bien même les résultats seraient partiels, l'étude restait utile. Les experts envisageaient plusieurs scénarios pour la suite. Ils reconnaissaient qu'une nuance essentielle changeait l'interprétation des données. Sans cette précaution, la crise se serait aggravée. Le rapport final proposait une synthèse rigoureuse, tout en admettant que certaines questions restaient ouvertes. Ce bilan, quoique nuancé, permettait d'avancer avec prudence.",
+    textJa: "ある科学委員会が、ある実験についてはっきりしない総括を示していた。たとえ結果が部分的であっても、その研究は有用であり続けた。専門家たちは今後のために複数のシナリオを検討していた。彼らは、重要なニュアンスがデータの解釈を変えると認めていた。この予防措置がなければ、危機は悪化していただろう。最終報告書は厳密な総括を提示し、同時にいくつかの問いが未解決のままであると認めていた。この総括は、ニュアンスがあるとはいえ、慎重に前進することを可能にした。",
+    questions: [
+      { questionFr: "L'étude restait utile même si les résultats étaient... ?", questionJa: "結果が…でも研究は有用だった?", options: ["partiels", "parfaits", "faux", "inexistants"], correctAnswer: "partiels" },
+      { questionFr: "Que changeait une nuance essentielle ?", questionJa: "重要なニュアンスが変えたものは?", options: ["l'interprétation des données", "la météo", "le budget", "rien"], correctAnswer: "l'interprétation des données" },
+      { questionFr: "Que proposait le rapport final ?", questionJa: "最終報告書が提示したものは?", options: ["une synthèse rigoureuse", "aucune conclusion", "une fiction", "une publicité"], correctAnswer: "une synthèse rigoureuse" }
+    ]
+  },
+  w24rr: {
+    titleFr: "Bilan du mois 6 : douter, comprendre, décider", titleJa: "6ヶ月目の総まとめ:疑い、理解し、決定する",
+    textFr: "En fin de mois, un colloque réunissait philosophes, historiens et médecins autour d'une même question : comment décider en situation d'incertitude ? Une philosophe rappela qu'il n'était pas certain qu'une seule vérité existe, et qu'il fallait souvent douter avant d'agir. Un historien ajouta que, avec le recul, on comprenait mieux des décisions que l'on avait longtemps jugées incompréhensibles. Une médecin expliqua que, sauf urgence, chaque choix devait peser les risques et les bénéfices, à moins qu'une garantie éthique ne l'impose autrement. Quand bien même les avis divergeaient, tous s'accordaient sur un point : décider suppose à la fois du doute et du courage. Le modérateur conclut que ce colloque, quoique dense, avait montré qu'une réflexion nuancée valait mieux que des certitudes hâtives.",
+    textJa: "月末に、あるシンポジウムが哲学者、歴史家、医師を同じ問いのもとに集めた:不確実な状況でどう決定するか?ある哲学者は、唯一の真実が存在するかどうかは確かではなく、しばしば行動する前に疑う必要があると改めて述べた。ある歴史家は、後から振り返ると、長い間理解できないと判断していた決定がよりよく理解できると付け加えた。ある医師は、緊急時を除いて、倫理的な保障が別の形を課さない限り、すべての選択はリスクと利益を比較検討しなければならないと説明した。たとえ意見が分かれても、全員が一点で一致した:決定は疑いと勇気の両方を前提とする。司会者は、このシンポジウムは濃密だとはいえ、ニュアンスのある考察が性急な確信よりも良いことを示したと結論づけた。",
+    questions: [
+      { questionFr: "Quelle était la question centrale du colloque ?", questionJa: "シンポジウムの中心的な問いは?", options: ["comment décider en situation d'incertitude", "quel temps fera-t-il", "quel est le prix", "où déjeuner"], correctAnswer: "comment décider en situation d'incertitude" },
+      { questionFr: "Que comprenait mieux l'historien avec le recul ?", questionJa: "歴史家が後から振り返ってよりよく理解したことは?", options: ["des décisions jugées longtemps incompréhensibles", "la météo", "les prix", "rien"], correctAnswer: "des décisions jugées longtemps incompréhensibles" },
+      { questionFr: "Sur quel point tous s'accordaient-ils ?", questionJa: "全員が一致した点は?", options: ["décider suppose du doute et du courage", "il ne faut jamais décider", "tout est certain", "rien n'a d'importance"], correctAnswer: "décider suppose du doute et du courage" },
+      { questionFr: "Qu'a conclu le modérateur ?", questionJa: "司会者が結論づけたことは?", options: ["une réflexion nuancée vaut mieux que des certitudes hâtives", "les certitudes hâtives sont préférables", "le colloque était inutile", "personne n'avait raison"], correctAnswer: "une réflexion nuancée vaut mieux que des certitudes hâtives" }
+    ]
+  },
+
+  // ---- Semaine 25 : Voyage et interculturalité ----
+  w25r1: {
+    titleFr: "Un dépaysement total", titleJa: "完全な異国情緒",
+    textFr: "À travers ce voyage, Nadia a vécu un dépaysement total. Au sein d'une communauté qu'elle ne connaissait pas, elle a appris à observer avant de juger. En dépit des difficultés de langue, elle s'est vite adaptée à ce nouvel environnement. Elle raconte qu'un choc culturel, loin de la décourager, a élargi ses horizons. Son attitude à l'égard des habitants a changé au fil des semaines. Ce séjour prolongé lui a permis de comprendre une autre façon de vivre.",
+    textJa: "この旅を通して、ナディアは完全な異国情緒を体験した。知らない共同体の中で、彼女は判断する前に観察することを学んだ。言葉の困難にもかかわらず、彼女はすぐにこの新しい環境に適応した。彼女は、文化的な衝撃が、彼女を落胆させるどころか、視野を広げたと語る。住民に対する彼女の態度は、数週間のうちに変わった。この長期滞在は、彼女に別の生き方を理解させてくれた。",
+    questions: [
+      { questionFr: "Qu'a appris Nadia au sein de la communauté ?", questionJa: "ナディアが共同体の中で学んだことは?", options: ["observer avant de juger", "juger vite", "ne parler à personne", "partir aussitôt"], correctAnswer: "observer avant de juger" },
+      { questionFr: "Qu'a fait le choc culturel, loin de la décourager ?", questionJa: "文化的衝撃は、落胆させるどころか何をしたか?", options: ["élargir ses horizons", "la faire fuir", "la rendre triste", "rien"], correctAnswer: "élargir ses horizons" },
+      { questionFr: "Que lui a permis ce séjour prolongé ?", questionJa: "この長期滞在が彼女に可能にしたことは?", options: ["comprendre une autre façon de vivre", "gagner de l'argent", "oublier sa langue", "rester seule"], correctAnswer: "comprendre une autre façon de vivre" }
+    ]
+  },
+  w25r2: {
+    titleFr: "Comprendre l'autre", titleJa: "他者を理解する",
+    textFr: "Lors d'un échange interculturel, un étudiant a raconté un malentendu qu'il avait vécu. À l'égard des coutumes locales, il avait d'abord réagi avec surprise. En dépit de sa bonne volonté, il avait commis quelques maladresses. Au sein du groupe, on lui a expliqué avec patience le sens de certains gestes. À travers cette expérience, il a appris à faire preuve d'ouverture et à dépasser ses préjugés. Il a compris qu'un malentendu culturel se dissipe souvent dès qu'on prend le temps d'écouter.",
+    textJa: "ある異文化交流の際、ある学生が自分が経験した誤解を語った。現地の習慣に対して、彼は最初驚きをもって反応した。善意にもかかわらず、彼はいくつかの不手際を犯した。グループの中で、人々は忍耐強くいくつかの仕草の意味を彼に説明した。この経験を通して、彼はオープンさを示し、自分の偏見を克服することを学んだ。彼は、文化的な誤解が、耳を傾ける時間を取ればしばしば解消されると理解した。",
+    questions: [
+      { questionFr: "Comment l'étudiant a-t-il d'abord réagi aux coutumes ?", questionJa: "学生は習慣に最初どう反応したか?", options: ["avec surprise", "avec indifférence", "avec colère", "en partant"], correctAnswer: "avec surprise" },
+      { questionFr: "Qu'a-t-il appris à travers cette expérience ?", questionJa: "この経験を通して彼が学んだことは?", options: ["faire preuve d'ouverture", "juger plus vite", "éviter les gens", "se taire"], correctAnswer: "faire preuve d'ouverture" },
+      { questionFr: "Quand un malentendu culturel se dissipe-t-il souvent ?", questionJa: "文化的な誤解がしばしば解消されるのはいつか?", options: ["quand on prend le temps d'écouter", "jamais", "en criant", "en partant"], correctAnswer: "quand on prend le temps d'écouter" }
+    ]
+  },
+  w25r3: {
+    titleFr: "Un souvenir marquant", titleJa: "印象的な思い出",
+    textFr: "De retour chez elle, Amélie repensait à une rencontre inattendue. À travers une simple conversation avec une inconnue, elle avait pris du recul sur sa propre vie quotidienne. En dépit de la barrière de la langue, elles s'étaient comprises. Ce souvenir marquant, disait-elle, valait tous les monuments visités. Au sein de sa famille, elle raconte désormais ce voyage avec émotion. Elle garde un œil critique, mais reconnaît que l'expérience l'a profondément transformée.",
+    textJa: "帰宅して、アメリはある予期せぬ出会いを思い返していた。見知らぬ人との単純な会話を通して、彼女は自分自身の日常生活について距離を置いて考えた。言葉の壁にもかかわらず、彼女たちは理解し合った。この印象的な思い出は、訪れたすべての建造物に値すると彼女は言った。今や家族の中で、彼女は感動をもってこの旅を語る。彼女は批判的な視点を保っているが、その経験が自分を深く変えたと認めている。",
+    questions: [
+      { questionFr: "Sur quoi Amélie a-t-elle pris du recul ?", questionJa: "アメリが距離を置いて考えたことは?", options: ["sa propre vie quotidienne", "son travail seulement", "la météo", "rien"], correctAnswer: "sa propre vie quotidienne" },
+      { questionFr: "Malgré quoi les deux femmes se sont-elles comprises ?", questionJa: "何にもかかわらず2人は理解し合ったか?", options: ["la barrière de la langue", "leur âge", "la distance", "le bruit"], correctAnswer: "la barrière de la langue" },
+      { questionFr: "Comment l'expérience l'a-t-elle transformée ?", questionJa: "その経験は彼女をどう変えたか?", options: ["profondément", "pas du tout", "négativement", "à peine"], correctAnswer: "profondément" }
+    ]
+  },
+  w25rr: {
+    titleFr: "Bilan de la semaine 25 : voyager et comprendre", titleJa: "第25週の総まとめ:旅し、理解する",
+    textFr: "Pour clore le thème du voyage, un club a invité plusieurs personnes à partager leurs expériences interculturelles. À travers leurs récits, on comprenait que voyager ne se résume pas à visiter des lieux. Au sein de cultures très différentes, chacun avait dû, en dépit des malentendus, apprendre à écouter et à s'adapter. Une intervenante a raconté qu'à l'égard des étrangers, son regard avait complètement changé après un long séjour. Un autre a expliqué que, en dépit de la barrière de la langue, l'essentiel passait souvent par les gestes et le respect. Tous s'accordaient : garder un esprit ouvert, tout en gardant un œil critique, permet d'élargir vraiment ses horizons. Ce dont ils étaient le plus fiers, c'était d'avoir dépassé leurs préjugés grâce à ces rencontres.",
+    textJa: "旅のテーマを締めくくるため、あるクラブが数人を招いて異文化での経験を分かち合ってもらった。彼らの語りを通して、旅は場所を訪れることに尽きるものではないと理解できた。非常に異なる文化の中で、それぞれが誤解にもかかわらず、耳を傾け、適応することを学ばなければならなかった。ある登壇者は、外国人に対する自分の見方が長期滞在の後に完全に変わったと語った。別の人は、言葉の壁にもかかわらず、本質はしばしば仕草と敬意を通じて伝わると説明した。全員が一致した:開かれた心を保ちながら、同時に批判的な視点を保つことが、本当に視野を広げることを可能にする。彼らが最も誇りに思っていたのは、これらの出会いのおかげで自分の偏見を克服したことだった。",
+    questions: [
+      { questionFr: "À quoi voyager ne se résume-t-il pas ?", questionJa: "旅は何に尽きないか?", options: ["visiter des lieux", "manger", "dormir", "acheter"], correctAnswer: "visiter des lieux" },
+      { questionFr: "Qu'avait changé un long séjour pour une intervenante ?", questionJa: "長期滞在がある登壇者にとって変えたものは?", options: ["son regard à l'égard des étrangers", "sa langue maternelle", "son adresse", "son métier"], correctAnswer: "son regard à l'égard des étrangers" },
+      { questionFr: "Par quoi passait souvent l'essentiel malgré la langue ?", questionJa: "言葉にもかかわらず本質はしばしば何を通じて伝わったか?", options: ["les gestes et le respect", "l'argent", "les cartes", "le silence total"], correctAnswer: "les gestes et le respect" },
+      { questionFr: "De quoi étaient-ils le plus fiers ?", questionJa: "彼らが最も誇りに思っていたことは?", options: ["avoir dépassé leurs préjugés", "être rentrés vite", "avoir tout acheté", "n'avoir parlé à personne"], correctAnswer: "avoir dépassé leurs préjugés" }
+    ]
+  },
+
+  // ---- Semaine 26 : Médias et désinformation ----
+  w26r1: {
+    titleFr: "Vérifier ses sources", titleJa: "情報源を確認する",
+    textFr: "Un professeur d'éducation aux médias apprenait à ses élèves à vérifier une information. La publication d'une nouvelle, expliquait-il, ne garantit pas sa véracité. Avant tout partage, il faut identifier la source d'information et confronter plusieurs articles de presse. Une rédaction sérieuse ne diffuse un fait qu'après vérification. L'esprit critique, insistait le professeur, est la meilleure protection contre la désinformation. Il rappelait qu'une fausse nouvelle se répand souvent plus vite qu'un fait vérifié.",
+    textJa: "あるメディア教育の教師が、生徒たちに情報を確認することを教えていた。ニュースの掲載は、その真実性を保証するものではないと彼は説明した。共有する前に、情報源を特定し、複数の報道記事を照らし合わせる必要がある。まじめな編集部は、確認の後にしか事実を流さない。批判的思考は、偽情報に対する最良の保護であると教師は強調した。彼は、偽ニュースがしばしば確認された事実より速く広まると改めて述べた。",
+    questions: [
+      { questionFr: "Que ne garantit pas la publication d'une nouvelle ?", questionJa: "ニュースの掲載が保証しないものは?", options: ["sa véracité", "sa longueur", "sa langue", "son titre"], correctAnswer: "sa véracité" },
+      { questionFr: "Que faut-il faire avant tout partage ?", questionJa: "共有する前にすべきことは?", options: ["identifier la source et confronter plusieurs articles", "partager aussitôt", "ignorer la source", "supprimer l'article"], correctAnswer: "identifier la source et confronter plusieurs articles" },
+      { questionFr: "Quelle est la meilleure protection contre la désinformation ?", questionJa: "偽情報に対する最良の保護は?", options: ["l'esprit critique", "la vitesse", "le silence", "la colère"], correctAnswer: "l'esprit critique" }
+    ]
+  },
+  w26r2: {
+    titleFr: "Le style des titres", titleJa: "見出しの文体",
+    textFr: "La nominalisation est très fréquente dans les titres de presse. Au lieu d'écrire « Le gouvernement a annoncé une réforme », un journal titrera « Annonce d'une réforme par le gouvernement ». Ce procédé permet de condenser l'information en peu de mots. Cependant, un titre accrocheur ne reflète pas toujours fidèlement le contenu de l'article. Selon plusieurs sources, cette tendance s'accentue avec la rapidité de diffusion. Un lecteur attentif compare donc toujours le titre au corps du texte.",
+    textJa: "名詞化は報道の見出しで非常に頻繁である。「政府が改革を発表した」と書く代わりに、新聞は「政府による改革の発表」と見出しをつけるだろう。この手法は情報を少ない言葉で簡潔にすることを可能にする。しかし、目を引く見出しは、必ずしも記事の内容を忠実に反映するとは限らない。複数の情報源によれば、この傾向は拡散の速さとともに強まっている。注意深い読者はそれゆえ、常に見出しを本文と比較する。",
+    questions: [
+      { questionFr: "Que permet la nominalisation dans un titre ?", questionJa: "見出しにおける名詞化が可能にすることは?", options: ["condenser l'information", "rallonger le texte", "cacher le sujet", "changer la langue"], correctAnswer: "condenser l'information" },
+      { questionFr: "Que ne reflète pas toujours un titre accrocheur ?", questionJa: "目を引く見出しが必ずしも反映しないものは?", options: ["le contenu de l'article", "la date", "l'auteur", "le journal"], correctAnswer: "le contenu de l'article" },
+      { questionFr: "Que fait un lecteur attentif ?", questionJa: "注意深い読者がすることは?", options: ["comparer le titre au corps du texte", "ne lire que le titre", "ignorer l'article", "partager sans lire"], correctAnswer: "comparer le titre au corps du texte" }
+    ]
+  },
+  w26r3: {
+    titleFr: "Face à une rumeur", titleJa: "噂に直面して",
+    textFr: "Une rumeur infondée avait circulé sur les réseaux sociaux. Il semblerait qu'aucune source fiable ne l'ait jamais confirmée. Certains sites, sous prétexte d'informer, propageaient en réalité une théorie du complot. Les autorités ont fini par démentir cette information. Selon toute vraisemblance, la rumeur était née d'une simple confusion. Cet épisode a rappelé à chacun l'importance de vérifier une allégation avant de la relayer.",
+    textJa: "根拠のない噂がソーシャルネットワーク上で広まっていた。信頼できる情報源がそれを確認したことは一度もないようだ。一部のサイトは、情報を伝えるという口実で、実際には陰謀論を広めていた。当局は最終的にこの情報を否定した。おそらく、その噂は単純な混同から生まれた。この出来事は、主張を広める前に確認することの重要性を各人に改めて思い起こさせた。",
+    questions: [
+      { questionFr: "Qu'est-ce qu'aucune source fiable n'avait fait ?", questionJa: "信頼できる情報源がしなかったことは?", options: ["confirmer la rumeur", "publier un livre", "voyager", "se taire"], correctAnswer: "confirmer la rumeur" },
+      { questionFr: "Que propageaient certains sites sous prétexte d'informer ?", questionJa: "一部のサイトが情報を伝えるという口実で広めていたものは?", options: ["une théorie du complot", "des recettes", "des poèmes", "des cartes"], correctAnswer: "une théorie du complot" },
+      { questionFr: "Qu'a rappelé cet épisode ?", questionJa: "この出来事が思い起こさせたことは?", options: ["vérifier une allégation avant de la relayer", "partager plus vite", "croire tout", "ignorer les faits"], correctAnswer: "vérifier une allégation avant de la relayer" }
+    ]
+  },
+  w26rr: {
+    titleFr: "Bilan de la semaine 26 : s'informer avec discernement", titleJa: "第26週の総まとめ:分別をもって情報を得る",
+    textFr: "Une rédaction scolaire avait organisé un atelier sur la fiabilité de l'information. Les élèves devaient analyser plusieurs articles portant sur un même événement. Ils ont constaté que la publication rapide d'une nouvelle n'en garantissait pas l'exactitude. Selon plusieurs sources, un titre accrocheur, construit par nominalisation, simplifiait parfois trop le contenu. Il semblerait, notaient-ils, que certaines informations n'aient jamais été vérifiées avant leur diffusion. Un élève a proposé une méthode : identifier la source, confronter les versions, et distinguer un fait vérifié d'une simple rumeur. Le professeur a conclu que l'esprit critique, tout en restant ouvert, était la meilleure défense contre la désinformation, à condition de l'exercer avec rigueur et sans céder à la précipitation.",
+    textJa: "ある学校の編集チームが、情報の信頼性についてのワークショップを開いた。生徒たちは同じ出来事についての複数の記事を分析しなければならなかった。彼らは、ニュースの迅速な掲載がその正確さを保証しないことを確認した。複数の情報源によれば、名詞化によって作られた目を引く見出しは、時に内容を単純化しすぎていた。彼らは、一部の情報が拡散の前に一度も確認されなかったようだと記した。ある生徒は方法を提案した:情報源を特定し、複数のバージョンを照らし合わせ、確認された事実を単なる噂と区別することである。教授は、批判的思考は、開かれたままでありながらも、偽情報に対する最良の防御であると結論づけた。ただし、それを厳密に、性急さに屈することなく行使するという条件で。",
+    questions: [
+      { questionFr: "Que ne garantit pas la publication rapide d'une nouvelle ?", questionJa: "ニュースの迅速な掲載が保証しないものは?", options: ["son exactitude", "sa longueur", "son titre", "sa langue"], correctAnswer: "son exactitude" },
+      { questionFr: "Que simplifiait parfois trop un titre construit par nominalisation ?", questionJa: "名詞化で作られた見出しが時に単純化しすぎたものは?", options: ["le contenu", "la date", "le nom du journal", "la photo"], correctAnswer: "le contenu" },
+      { questionFr: "Quelle méthode un élève a-t-il proposée ?", questionJa: "ある生徒が提案した方法は?", options: ["identifier la source et confronter les versions", "tout croire", "ne rien lire", "partager sans lire"], correctAnswer: "identifier la source et confronter les versions" },
+      { questionFr: "À quelle condition l'esprit critique est-il la meilleure défense ?", questionJa: "批判的思考が最良の防御である条件は?", options: ["l'exercer avec rigueur sans précipitation", "l'oublier", "aller vite", "suivre la foule"], correctAnswer: "l'exercer avec rigueur sans précipitation" }
+    ]
+  },
+
+  // ---- Semaine 27 : Littérature et style ----
+  w27r1: {
+    titleFr: "Les figures de style", titleJa: "文体技法",
+    textFr: "En cours de littérature, les élèves analysaient un poème riche en figures de style. L'auteur y employait une métaphore audacieuse pour décrire la ville comme un océan de lumières. Une antithèse opposait l'agitation du jour au silence de la nuit. Le professeur a montré qu'une litote, en disant moins, suggérait souvent davantage. Il a expliqué que chaque procédé stylistique renforçait une émotion précise. Loin d'être de simples ornements, ces figures donnaient au texte toute sa profondeur.",
+    textJa: "文学の授業で、生徒たちは文体技法に富んだ詩を分析していた。作者はそこで、都市を光の大海として描写するために大胆な隠喩を用いていた。ある対比法は、昼の喧騒と夜の静寂を対立させていた。教授は、緩叙法が、より少なく言うことで、しばしばより多くを示唆することを示した。彼は、それぞれの文体的手法が特定の感情を強めると説明した。単なる装飾どころか、これらの技法は文章にその深みのすべてを与えていた。",
+    questions: [
+      { questionFr: "Comment l'auteur décrivait-il la ville ?", questionJa: "作者は都市をどう描写していたか?", options: ["comme un océan de lumières", "comme un désert", "comme une usine", "comme une prison"], correctAnswer: "comme un océan de lumières" },
+      { questionFr: "Que suggère souvent une litote en disant moins ?", questionJa: "緩叙法がより少なく言うことでしばしば示唆するものは?", options: ["davantage", "rien", "le contraire exact", "une erreur"], correctAnswer: "davantage" },
+      { questionFr: "Que donnaient ces figures au texte ?", questionJa: "これらの技法が文章に与えていたものは?", options: ["toute sa profondeur", "de la confusion", "de la longueur", "rien"], correctAnswer: "toute sa profondeur" }
+    ]
+  },
+  w27r2: {
+    titleFr: "L'ironie en littérature", titleJa: "文学における皮肉",
+    textFr: "Un roman satirique jouait constamment sur l'ironie. Le narrateur affirmait admirer un personnage ridicule, mais le lecteur comprenait le contraire. Cette remarque devait donc être lue au second degré. L'ironie reposait sur un décalage entre le sens des mots et le ton employé. Sous une apparence légère, le texte cachait une critique voilée de la société. Pour saisir cette ironie, il fallait prendre du recul par rapport au texte et rester attentif au contexte.",
+    textJa: "ある風刺小説は絶えず皮肉に基づいていた。語り手はある滑稽な登場人物を称賛すると断言したが、読者は逆のことを理解した。それゆえこの発言は裏の意味で読まれるべきだった。皮肉は、言葉の意味と使われる口調とのずれに基づいていた。軽い外見の下に、この文章は社会の隠された批判を秘めていた。この皮肉を捉えるには、文章に対して距離を置き、文脈に注意を払い続ける必要があった。",
+    questions: [
+      { questionFr: "Comment devait être lue la remarque du narrateur ?", questionJa: "語り手の発言はどう読まれるべきだったか?", options: ["au second degré", "au premier degré seulement", "à voix haute", "en silence"], correctAnswer: "au second degré" },
+      { questionFr: "Sur quoi reposait l'ironie ?", questionJa: "皮肉は何に基づいていたか?", options: ["un décalage entre le sens et le ton", "la longueur du texte", "le titre", "la couverture"], correctAnswer: "un décalage entre le sens et le ton" },
+      { questionFr: "Que cachait le texte sous une apparence légère ?", questionJa: "軽い外見の下に文章が秘めていたものは?", options: ["une critique voilée de la société", "une recette", "une carte", "un poème d'amour"], correctAnswer: "une critique voilée de la société" }
+    ]
+  },
+  w27r3: {
+    titleFr: "Analyser un style", titleJa: "文体を分析する",
+    textFr: "Deux romans, très différents, illustraient deux styles opposés. Le premier, d'une plume singulière, multipliait les métaphores et les phrases longues. Le second privilégiait un style dépouillé, presque sec. Ce choix stylistique délibéré, expliquait la critique, renforçait l'atmosphère de chaque récit. Un procédé stylistique n'a de valeur que par l'effet qu'il produit sur le lecteur. La portée symbolique d'un texte, ajoutait-elle, dépasse souvent son intrigue apparente. Rédiger un commentaire de texte consiste précisément à mettre au jour ces effets.",
+    textJa: "非常に異なる2つの小説が、対照的な2つの文体を示していた。1つ目は、独特な筆致で、隠喩と長い文を多用していた。2つ目は、簡素な、ほとんど無味乾燥な文体を好んでいた。この意図的な文体上の選択は、それぞれの物語の雰囲気を強めていると批評家は説明した。文体的手法は、読者に生み出す効果によってしか価値を持たない。文章の象徴的な意義は、しばしばその表面的な筋を超えると彼女は付け加えた。文章解説を書くことは、まさにこれらの効果を明らかにすることにある。",
+    questions: [
+      { questionFr: "Comment était le style du premier roman ?", questionJa: "1つ目の小説の文体はどうだったか?", options: ["une plume singulière avec des métaphores", "un style dépouillé", "sans aucun mot", "identique au second"], correctAnswer: "une plume singulière avec des métaphores" },
+      { questionFr: "Par quoi un procédé stylistique a-t-il de la valeur ?", questionJa: "文体的手法は何によって価値を持つか?", options: ["l'effet qu'il produit sur le lecteur", "sa longueur", "son prix", "sa rareté"], correctAnswer: "l'effet qu'il produit sur le lecteur" },
+      { questionFr: "En quoi consiste un commentaire de texte ?", questionJa: "文章解説とは何をすることか?", options: ["mettre au jour ces effets", "résumer vite", "recopier le texte", "changer la fin"], correctAnswer: "mettre au jour ces effets" }
+    ]
+  },
+  w27rr: {
+    titleFr: "Bilan de la semaine 27 : lire entre les lignes", titleJa: "第27週の総まとめ:行間を読む",
+    textFr: "Pour clore le thème de la littérature, un atelier d'écriture proposa d'analyser puis d'imiter un style. Les participants étudièrent d'abord un extrait riche en figures de style : métaphores, antithèses et une ironie mordante. Bien que l'auteur semble faire l'éloge de son personnage, ce dont il parlait en réalité, c'était de sa propre nostalgie. Une participante remarqua qu'il fallait lire ce passage au second degré pour en saisir la critique voilée. L'animateur expliqua que chaque procédé stylistique produisait un effet précis, et que la portée symbolique d'un texte dépassait souvent son sens littéral. Tout en reconnaissant la difficulté de l'exercice, chacun tenta d'écrire un court texte à double lecture. À la fin, ils comprirent qu'analyser un style, c'est aussi apprendre à lire entre les lignes.",
+    textJa: "文学のテーマを締めくくるため、ある執筆ワークショップが、ある文体を分析してから模倣することを提案した。参加者たちはまず、文体技法に富んだ一節を研究した:隠喩、対比法、そして鋭い皮肉である。作者は自分の登場人物を称賛しているように見えるにもかかわらず、彼が実際に語っていたのは、自分自身の郷愁についてだった。ある参加者は、その隠された批判を捉えるには、この一節を裏の意味で読む必要があると指摘した。進行役は、それぞれの文体的手法が特定の効果を生み出し、文章の象徴的な意義はしばしばその文字通りの意味を超えると説明した。この練習の難しさを認めつつも、それぞれが二重の読み方ができる短い文章を書こうと試みた。最後に彼らは、文体を分析することは、行間を読むことを学ぶことでもあると理解した。",
+    questions: [
+      { questionFr: "De quoi l'auteur parlait-il en réalité ?", questionJa: "作者が実際に語っていたことは?", options: ["de sa propre nostalgie", "de cuisine", "de sport", "de politique locale"], correctAnswer: "de sa propre nostalgie" },
+      { questionFr: "Comment fallait-il lire ce passage ?", questionJa: "この一節はどう読むべきだったか?", options: ["au second degré", "au premier degré", "à l'envers", "sans le lire"], correctAnswer: "au second degré" },
+      { questionFr: "Que dépassait souvent la portée symbolique d'un texte ?", questionJa: "文章の象徴的な意義がしばしば超えたものは?", options: ["son sens littéral", "sa longueur", "son titre", "sa date"], correctAnswer: "son sens littéral" },
+      { questionFr: "Qu'ont-ils compris à la fin de l'atelier ?", questionJa: "ワークショップの最後に彼らが理解したことは?", options: ["analyser un style, c'est lire entre les lignes", "la littérature est inutile", "il ne faut pas analyser", "les styles sont identiques"], correctAnswer: "analyser un style, c'est lire entre les lignes" }
+    ]
+  },
+
+  // ---- Semaine 28 : Bilan final ----
+  w28r1: {
+    titleFr: "Un regard extérieur", titleJa: "外部からの視点",
+    textFr: "De retour d'un long séjour à l'étranger, Yuki portait un regard extérieur sur sa propre culture. En dépit de son attachement à ses habitudes, elle remarquait désormais des détails qui lui échappaient avant. À travers ses voyages, elle avait appris à éviter tout jugement hâtif. Au sein de chaque pays visité, elle avait cherché à comprendre plutôt qu'à comparer. Elle expliquait qu'un esprit ouvert, tout en gardant un œil critique, change durablement notre perception du monde.",
+    textJa: "長い海外滞在から戻って、ユキは自分自身の文化に対して外部からの視点を持っていた。自分の習慣への愛着にもかかわらず、彼女は今や以前は見逃していた細部に気づいていた。旅を通して、彼女はあらゆる早急な判断を避けることを学んでいた。訪れたそれぞれの国の中で、彼女は比較するよりも理解しようとしていた。彼女は、開かれた心が、批判的な視点を保ちながらも、世界の見方を持続的に変えると説明した。",
+    questions: [
+      { questionFr: "Que remarquait désormais Yuki sur sa culture ?", questionJa: "ユキが今や自分の文化について気づいていたことは?", options: ["des détails qui lui échappaient avant", "rien de nouveau", "seulement des défauts", "le prix des choses"], correctAnswer: "des détails qui lui échappaient avant" },
+      { questionFr: "Qu'avait-elle appris à éviter à travers ses voyages ?", questionJa: "旅を通して彼女が避けることを学んだものは?", options: ["tout jugement hâtif", "toute rencontre", "toute lecture", "tout repas"], correctAnswer: "tout jugement hâtif" },
+      { questionFr: "Que change un esprit ouvert selon elle ?", questionJa: "彼女によれば開かれた心が変えるものは?", options: ["notre perception du monde", "la météo", "les prix", "rien"], correctAnswer: "notre perception du monde" }
+    ]
+  },
+  w28r2: {
+    titleFr: "Information et littérature", titleJa: "情報と文学",
+    textFr: "Un journaliste devenu romancier comparait ses deux métiers. Dans la presse, la nominalisation et la concision permettaient de transmettre vite une information vérifiée. En littérature, au contraire, il pouvait prendre le temps de suggérer, grâce aux figures de style. Selon lui, les deux exercices exigeaient de la rigueur, quoique de manière différente. La publication d'un article demandait des faits fiables ; celle d'un roman, une vérité plus intérieure. Tout en reconnaissant ces différences, il affirmait que, dans les deux cas, le respect du lecteur restait essentiel.",
+    textJa: "小説家になった元記者が、自分の2つの職業を比較していた。報道では、名詞化と簡潔さが、確認された情報を素早く伝えることを可能にした。逆に文学では、彼は文体技法のおかげで、示唆するために時間をかけることができた。彼によれば、2つの営みは、異なるやり方ではあるが、厳密さを要求した。記事の掲載は信頼できる事実を必要とし、小説のそれはより内的な真実を必要とした。これらの違いを認めつつも、彼は、どちらの場合も読者への敬意が不可欠であり続けると断言した。",
+    questions: [
+      { questionFr: "Que permettaient la nominalisation et la concision dans la presse ?", questionJa: "報道で名詞化と簡潔さが可能にしたことは?", options: ["transmettre vite une information vérifiée", "allonger les textes", "cacher les faits", "changer de langue"], correctAnswer: "transmettre vite une information vérifiée" },
+      { questionFr: "Que pouvait-il faire en littérature ?", questionJa: "文学で彼ができたことは?", options: ["prendre le temps de suggérer", "aller plus vite", "ignorer le style", "copier la presse"], correctAnswer: "prendre le temps de suggérer" },
+      { questionFr: "Qu'est-ce qui reste essentiel dans les deux cas ?", questionJa: "どちらの場合も不可欠であり続けるものは?", options: ["le respect du lecteur", "la vitesse", "le nombre de mots", "la publicité"], correctAnswer: "le respect du lecteur" }
+    ]
+  },
+  w28r3: {
+    titleFr: "Un parcours accompli", titleJa: "成し遂げた道のり",
+    textFr: "Au terme de plusieurs mois d'étude, Kenji mesurait le chemin parcouru. En dépit des moments de doute, il avait progressé de manière notable. Ce dont il était le plus fier, c'était d'avoir consolidé ses acquis semaine après semaine. À travers les lectures, les dictées et les débats, il avait atteint un niveau avancé. Tout en reconnaissant qu'il lui restait beaucoup à apprendre, il comptait poursuivre son apprentissage. Ce parcours, disait-il, lui avait donné le goût de comprendre le français dans toutes ses nuances.",
+    textJa: "数ヶ月の学習の終わりに、ケンジは歩んできた道のりを振り返っていた。疑いの瞬間にもかかわらず、彼は著しく進歩していた。彼が最も誇りに思っていたのは、週を追うごとに習得したことを定着させたことだった。読解、ディクテ、議論を通して、彼は上級レベルに達していた。まだ学ぶべきことがたくさん残っていると認めつつも、彼は学習を続けるつもりだった。この道のりは、フランス語をそのすべてのニュアンスにおいて理解する楽しみを与えてくれたと彼は言った。",
+    questions: [
+      { questionFr: "De quoi Kenji était-il le plus fier ?", questionJa: "ケンジが最も誇りに思っていたことは?", options: ["avoir consolidé ses acquis semaine après semaine", "avoir tout oublié", "être allé vite", "n'avoir rien fait"], correctAnswer: "avoir consolidé ses acquis semaine après semaine" },
+      { questionFr: "Quel niveau avait-il atteint ?", questionJa: "彼が達した水準は?", options: ["un niveau avancé", "un niveau débutant", "aucun niveau", "un niveau moyen"], correctAnswer: "un niveau avancé" },
+      { questionFr: "Que comptait-il faire ?", questionJa: "彼がするつもりだったことは?", options: ["poursuivre son apprentissage", "tout arrêter", "recommencer à zéro", "changer de langue"], correctAnswer: "poursuivre son apprentissage" }
+    ]
+  },
+  w28rr: {
+    titleFr: "Bilan final : le chemin parcouru", titleJa: "最終総まとめ:歩んできた道のり",
+    textFr: "Au terme du programme, un petit groupe d'apprenants se réunit pour partager son expérience. Chacun mesurait, avec le recul, le chemin accompli depuis les premières semaines. Une participante rappela que, tout en gardant un esprit critique, elle avait appris à s'exprimer avec nuance sur des sujets variés : environnement, politique, arts, sciences ou philosophie. Un autre expliqua qu'il n'était plus certain d'avoir eu raison de douter de lui au début, tant ses progrès étaient notables. En dépit des difficultés, tous avaient consolidé leurs acquis grâce à un travail régulier. À travers les lectures, les dictées, les débats et les bilans mensuels, ils avaient atteint un niveau avancé. Bien que le programme s'achève, chacun comptait poursuivre son apprentissage, convaincu qu'apprendre une langue, c'est aussi apprendre à voir le monde autrement.",
+    textJa: "プログラムの終わりに、学習者の小さなグループが集まって経験を分かち合った。それぞれが、後から振り返って、最初の数週間から成し遂げた道のりを振り返った。ある参加者は、批判的な精神を保ちながらも、環境、政治、芸術、科学、哲学といった様々なテーマについてニュアンスをもって表現することを学んだと改めて述べた。別の人は、進歩が著しかったので、最初に自分を疑ったことが正しかったかどうかもはや確かではないと説明した。困難にもかかわらず、全員が地道な取り組みのおかげで習得したことを定着させていた。読解、ディクテ、議論、そして月間総まとめを通して、彼らは上級レベルに達していた。プログラムは終わるにもかかわらず、それぞれが学習を続けるつもりだった。言語を学ぶことは、世界を別の形で見ることを学ぶことでもあると確信して。",
+    questions: [
+      { questionFr: "Qu'avait appris une participante tout en gardant un esprit critique ?", questionJa: "ある参加者が批判的精神を保ちながら学んだことは?", options: ["s'exprimer avec nuance sur des sujets variés", "parler très vite", "éviter tout sujet", "se taire"], correctAnswer: "s'exprimer avec nuance sur des sujets variés" },
+      { questionFr: "Grâce à quoi tous avaient-ils consolidé leurs acquis ?", questionJa: "全員が習得を定着させたのは何のおかげか?", options: ["un travail régulier", "la chance", "un seul jour d'étude", "l'absence d'efforts"], correctAnswer: "un travail régulier" },
+      { questionFr: "Quel niveau avaient-ils atteint à la fin ?", questionJa: "最後に彼らが達した水準は?", options: ["un niveau avancé", "un niveau débutant", "aucun", "un niveau moyen"], correctAnswer: "un niveau avancé" },
+      { questionFr: "De quoi chacun était-il convaincu ?", questionJa: "それぞれが確信していたことは?", options: ["apprendre une langue, c'est voir le monde autrement", "il faut tout arrêter", "les langues sont inutiles", "rien n'a changé"], correctAnswer: "apprendre une langue, c'est voir le monde autrement" }
+    ]
   }
 };
 
@@ -4238,6 +4754,36 @@ const DELF_TASKS = {
     guidanceJa: "アイデアを構成するために原因・結果の表現(étant donné que, si bien que)を、そして起こり得た別のシナリオを述べるために条件法過去を使いましょう。",
     modelAnswerFr: "La communication de l'information complexe auprès du grand public soulève plusieurs défis majeurs.\n\nPremièrement, le langage scientifique et économique utilise un registre technique souvent éloigné du registre courant. Étant donné que la plupart des citoyens ne maîtrisent pas ce vocabulaire spécialisé, les médias doivent constamment reformuler l'information, si bien qu'une part de précision est parfois perdue dans ce processus de simplification.\n\nDeuxièmement, la rapidité de diffusion sur les réseaux sociaux complique la vérification des faits avant publication. Si les rédactions avaient systématiquement pris le temps de valider chaque donnée, de nombreuses controverses auraient probablement été évitées.\n\nEnfin, la confiance du public envers les institutions scientifiques et économiques varie selon les registres utilisés : un discours perçu comme trop soutenu ou trop technique peut créer une distance, tandis qu'un registre trop familier risque de nuire à la crédibilité du message.\n\nCes trois défis sont liés : ils appellent à un équilibre entre rigueur, accessibilité et rapidité, condition nécessaire à une communication publique responsable de l'information complexe.",
     modelAnswerJa: "複雑な情報を一般大衆に伝えることは、いくつかの重要な課題を提起している。\n\n第一に、科学的・経済的な言葉遣いは、標準的なレジスターからかけ離れた専門的なレジスターを使う。ほとんどの市民がこの専門語彙を習得していないことを考えると、メディアは常に情報を言い換えなければならず、その結果、この簡略化の過程で精密さの一部が失われることがある。\n\n第二に、ソーシャルネットワーク上の拡散の速さは、掲載前の事実確認を複雑にしている。編集部が体系的に各データを検証する時間を取っていたら、多くの論争はおそらく避けられただろう。\n\n最後に、科学的・経済的な機関への大衆の信頼は使われるレジスターによって異なる:あまりに格式ある、あるいはあまりに専門的だと感じられる話し方は距離を生み出す可能性があり、一方であまりにくだけたレジスターはメッセージの信頼性を損なうリスクがある。\n\nこれら3つの課題は結びついている:それらは、複雑な情報についての責任ある公的なコミュニケーションに必要な条件である、厳密さ、分かりやすさ、速さの間のバランスを求めている。"
+  },
+  month5: {
+    titleFr: "Épreuve DALF C1 — Essai argumenté (concession et discours rapporté)", titleJa: "DALF C1試験 — 論説文(譲歩と間接話法)",
+    levelFr: "Niveau visé : DALF C1 — Production écrite", levelJa: "対象レベル:DALF C1 — 作文",
+    instructionsFr: "En vous appuyant sur les thèmes du mois (environnement, politique, arts), rédigez un essai argumenté (220-250 mots) répondant à la question : « Les décisions collectives doivent-elles toujours rechercher le consensus ? » Défendez un point de vue nuancé.",
+    instructionsJa: "今月のテーマ(環境、政治、芸術)を踏まえ、「集団的な決定は常に合意を目指すべきか?」という問いに答える論説文(220〜250語)を書いてください。ニュアンスのある立場を主張してください。",
+    guidanceFr: "Utilisez la concession (bien que, quoique + subjonctif ; tout en + participe présent) pour reconnaître les arguments adverses, et le discours rapporté pour citer des positions ou des études.",
+    guidanceJa: "反対の論拠を認めるために譲歩(bien que, quoique + 接続法;tout en + 現在分詞)を、立場や研究を引用するために間接話法を使いましょう。",
+    modelAnswerFr: "La recherche du consensus est souvent présentée comme un idéal démocratique. Pourtant, faut-il toujours la privilégier ?\n\nBien que le consensus favorise l'adhésion de tous, il peut aussi conduire à des compromis timides. Certains responsables ont déclaré que les décisions les plus courageuses avaient rarement fait l'unanimité au départ. Tout en reconnaissant l'importance du dialogue, on doit admettre qu'un accord obtenu à tout prix risque de vider une réforme de sa substance.\n\nQuoique l'opposition systématique soit stérile, la confrontation des idées reste nécessaire. Un débat vif, dès lors qu'il respecte chacun, éclaire souvent mieux les enjeux qu'un consensus prématuré.\n\nEn définitive, le consensus me semble un objectif souhaitable mais non absolu : il vaut mieux une décision claire, assumée et discutée qu'un accord mou qui ne satisfait personne. La démocratie suppose autant l'écoute que le courage de trancher.",
+    modelAnswerJa: "合意の追求はしばしば民主主義の理想として提示される。しかし、常にそれを優先すべきだろうか?\n\n合意は全員の賛同を促すとはいえ、臆病な妥協につながることもある。一部の責任者は、最も勇気ある決定が最初から全会一致だったことはまれだと述べた。対話の重要性を認めつつも、あらゆる犠牲を払って得られた合意は、改革をその実質から空にするリスクがあると認めなければならない。\n\n体系的な反対は不毛であるとはいえ、意見の対立は依然として必要である。激しい議論は、それぞれを尊重する限り、性急な合意よりもしばしば争点をよりよく照らし出す。\n\n結局のところ、合意は望ましいが絶対的ではない目標であるように私には思える:誰も満足させない生ぬるい合意よりも、明確で、責任を持って引き受けられ、議論された決定の方が良い。民主主義は、傾聴と同じくらい、決断する勇気を前提とする。"
+  },
+  month6: {
+    titleFr: "Épreuve DALF C1 — Essai argumenté (doute, histoire, éthique)", titleJa: "DALF C1試験 — 論説文(疑い、歴史、倫理)",
+    levelFr: "Niveau visé : DALF C1 — Production écrite", levelJa: "対象レベル:DALF C1 — 作文",
+    instructionsFr: "En vous appuyant sur les thèmes du mois (philosophie, histoire, santé et bioéthique), rédigez un essai argumenté (220-250 mots) répondant à la question : « Le progrès scientifique doit-il connaître des limites ? » Nuancez votre position.",
+    instructionsJa: "今月のテーマ(哲学、歴史、健康と生命倫理)を踏まえ、「科学の進歩には限界があるべきか?」という問いに答える論説文(220〜250語)を書いてください。立場にニュアンスをつけてください。",
+    guidanceFr: "Utilisez le subjonctif du doute (il n'est pas certain que, je doute que) et la restriction/exception (ne... que, à moins que, sauf que) pour nuancer un raisonnement éthique.",
+    guidanceJa: "倫理的な論理にニュアンスをつけるために、疑いの接続法(il n'est pas certain que, je doute que)と制限・例外(ne...que, à moins que, sauf que)を使いましょう。",
+    modelAnswerFr: "Le progrès scientifique a transformé nos vies, mais doit-il tout se permettre ?\n\nIl n'est pas certain que chaque avancée soit un bien en soi. L'histoire montre que des découvertes majeures, tout en apportant d'immenses bienfaits, ont parfois eu des conséquences imprévues. Je doute qu'un progrès sans aucune limite éthique soit réellement souhaitable.\n\nCertes, la recherche ne doit pas être bridée par excès de prudence. Elle ne devrait rencontrer de limites que lorsque la dignité humaine est en jeu. À moins qu'un cadre éthique clair ne l'encadre, la manipulation du vivant peut ouvrir des dérives difficiles à maîtriser.\n\nEn définitive, le progrès et l'éthique ne s'opposent pas : ils se complètent. Sauf à renoncer à toute responsabilité, la science gagne à se donner des repères. Ces limites ne sont pas un frein, mais la condition d'un progrès véritablement au service de l'humain.",
+    modelAnswerJa: "科学の進歩は私たちの生活を変えたが、すべてを自らに許してよいのだろうか?\n\nそれぞれの進歩がそれ自体で善であるかどうかは確かではない。歴史は、大きな発見が、計り知れない恩恵をもたらしながらも、時に予期せぬ結果を招いたことを示している。いかなる倫理的限界もない進歩が本当に望ましいとは私には思えない。\n\nたしかに、研究は過度の慎重さによって抑制されるべきではない。人間の尊厳が問われるときにのみ、限界に出会うべきである。明確な倫理的枠組みがそれを規制しない限り、生命の操作は制御の難しい逸脱を開く可能性がある。\n\n結局のところ、進歩と倫理は対立しない:それらは補い合う。あらゆる責任を放棄するのでない限り、科学は自らに指標を与えることで得をする。これらの限界は歯止めではなく、真に人間に奉仕する進歩の条件である。"
+  },
+  month7: {
+    titleFr: "Épreuve DALF C1 — Essai de synthèse final (voyage, médias, littérature)", titleJa: "DALF C1試験 — 最終総合論説文(旅行、メディア、文学)",
+    levelFr: "Niveau visé : DALF C1 — Production écrite", levelJa: "対象レベル:DALF C1 — 作文",
+    instructionsFr: "Pour clore le programme, rédigez un essai de synthèse (250-280 mots) répondant à la question : « En quoi apprendre une langue étrangère change-t-il notre regard sur le monde ? » Mobilisez les structures avancées étudiées durant l'ensemble du parcours.",
+    instructionsJa: "プログラムを締めくくるため、「外国語を学ぶことは、世界に対する私たちの見方をどのように変えるか?」という問いに答える総合論説文(250〜280語)を書いてください。この課程全体で学んだ高度な構造を動員してください。",
+    guidanceFr: "Combinez concession, discours rapporté, subjonctif, restriction et locutions prépositives (au sein de, à travers, en dépit de). Soignez le style : nominalisation pour condenser, figures de style pour nuancer.",
+    guidanceJa: "譲歩、間接話法、接続法、制限、そして前置詞的表現(au sein de, à travers, en dépit de)を組み合わせましょう。文体に気を配ること:簡潔にするための名詞化、ニュアンスをつけるための文体技法。",
+    modelAnswerFr: "Apprendre une langue étrangère ne se réduit pas à mémoriser des mots : c'est une véritable ouverture sur le monde.\n\nÀ travers l'apprentissage du français, on découvre une autre manière de penser et de nommer les choses. Bien que la grammaire paraisse parfois difficile, chaque nuance révèle une vision particulière de la réalité. Tout en gardant sa langue maternelle comme repère, l'apprenant apprend à percevoir des subtilités qui lui échappaient.\n\nDe nombreux voyageurs ont déclaré qu'au sein d'une culture étrangère, leur regard sur leur propre pays avait changé. En dépit des malentendus, la rencontre de l'autre nourrit l'esprit critique et dissipe bien des préjugés. Il n'est pas certain qu'on puisse vraiment comprendre une culture sans en approcher la langue.\n\nApprendre à lire entre les lignes, à saisir l'ironie ou la nuance d'un texte, développe aussi une pensée plus fine. Une langue ne s'apprend pleinement qu'à condition d'en accepter la complexité.\n\nEn définitive, maîtriser une langue étrangère, c'est acquérir un second regard : non pour renoncer au sien, mais pour voir le monde avec plus de profondeur et d'humilité.",
+    modelAnswerJa: "外国語を学ぶことは、単語を暗記することに尽きるものではない:それは世界への真の開かれである。\n\nフランス語の学習を通して、人は物事を考え、名づける別のやり方を発見する。文法は時に難しく見えるにもかかわらず、それぞれのニュアンスは現実についての特別な見方を明らかにする。母語を指標として保ちながらも、学習者は、自分が見逃していた微妙な差異を感じ取ることを学ぶ。\n\n多くの旅行者が、異文化の中で、自分の国に対する見方が変わったと述べた。誤解にもかかわらず、他者との出会いは批判的精神を育て、多くの偏見を払拭する。その言語に近づかずに、ある文化を本当に理解できるかどうかは確かではない。\n\n行間を読み、皮肉や文章のニュアンスを捉えることを学ぶことは、より繊細な思考をも育てる。言語は、その複雑さを受け入れるという条件でしか、十分には学べない。\n\n結局のところ、外国語を習得することは、第二の視点を得ることである:自分の視点を放棄するためではなく、より深く、より謙虚に世界を見るためである。"
   }
 };
 

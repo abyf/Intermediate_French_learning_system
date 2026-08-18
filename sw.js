@@ -2,12 +2,13 @@
 // Service Worker — offline-first, network-first strategy.
 // Increment CACHE_VERSION on every deploy to force a clean cache.
 // ============================================================
-const CACHE_VERSION = 'lfa-v5';
+const CACHE_VERSION = 'lfa-v8';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './content.js',
+  './illustrations.js',
   './weekly-plan.js',
   './i18n.js',
   './auth.js',

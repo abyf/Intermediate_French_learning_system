@@ -15,6 +15,7 @@ const FILES = [
   'index.html',
   'styles.css',
   'content.js',
+  'illustrations.js',
   'weekly-plan.js',
   'i18n.js',
   'auth.js',
