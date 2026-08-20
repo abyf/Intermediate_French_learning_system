@@ -2,7 +2,7 @@
 // Service Worker — offline-first, network-first strategy.
 // Increment CACHE_VERSION on every deploy to force a clean cache.
 // ============================================================
-const CACHE_VERSION = 'lfa-v8';
+const CACHE_VERSION = 'lfa-v21';
 const ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,8 @@ const ASSETS = [
   './manifest.json',
   './icons/icon-192.svg',
   './icons/icon-512.svg',
-  './icons/nipponmboa-mark.svg'
+  './icons/nipponmboa-mark.svg',
+  './icons/culture-pattern.svg'
 ];
 
 self.addEventListener('install', (event) => {

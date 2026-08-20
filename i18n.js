@@ -49,6 +49,15 @@ const UI_STRINGS = {
     weekLabel: "Semaine",
     dayLabel: "Jour",
     monthLabel: "Mois",
+    // Gamification (XP, niveaux, célébrations)
+    levelLabel: "Niveau",
+    xpShort: "XP",
+    xpLabel: "Points d'expérience",
+    levelUpTitle: "Niveau atteint :",
+    dayCompleteTitle: "Journée terminée !",
+    weekCompleteTitle: "Semaine terminée !",
+    monthCompleteTitle: "Mois terminé — bravo !",
+    celebrationContinue: "Continuer",
     missionLabel: "Mission de la semaine",
     objectivesLabel: "Objectifs",
     grammarFocusLabel: "Point de grammaire central",
@@ -87,6 +96,7 @@ const UI_STRINGS = {
     testQuizTitle: "Quiz de bilan — tout le vocabulaire de la semaine",
     monthTestQuizTitle: "Quiz de bilan mensuel — tout le vocabulaire du mois",
     quizQuestionFr: "Que veut dire ce mot ?",
+    vocabClozePrompt: "Complétez la phrase avec le bon mot :",
     nextQuestion: "Suivant",
     restartQuiz: "Recommencer",
     correct: "Bonne réponse !",
@@ -117,6 +127,9 @@ const UI_STRINGS = {
     checkDictation: "Vérifier ma dictée",
     perfect: "Parfait !",
     almostCorrect: "Presque ! Voici la différence :",
+    dictationCorrectLabel: "Réponse correcte :",
+    dictationValidateButton: "J'ai vérifié — valider et continuer",
+    dictationValidatedMsg: "Validé ✓ — vous pouvez continuer",
     hintLabel: "Indice",
     dictationTestIntro: "Confirmez que vous avez bien complété les dictées de la semaine.",
     dictationMonthTestIntro: "Confirmez que vous avez bien complété toutes les dictées du mois.",
@@ -275,6 +288,30 @@ const UI_STRINGS = {
     badgesTitle: "Badges obtenus",
     badgeWeekDone: "Semaine terminée",
     badgeMonthDone: "Bilan mensuel réussi",
+    badgeUnlockedTitle: "Succès débloqué !",
+    badgeFirstSteps: "Premiers pas",
+    badgeStreak7: "Série de 7 jours",
+    badgeStreak30: "Série de 30 jours",
+    badgeStreak100: "Série de 100 jours",
+    badgePerfectReading: "Lecture sans faute",
+    badgePerfect10: "10 lectures sans faute",
+    badgeMasteryVocab: "Vocabulaire maîtrisé",
+    badgeMasteryGrammar: "Grammaire maîtrisée",
+    badgeMasteryReading: "Lectures maîtrisées",
+    badgeMasteryDictation: "Dictées maîtrisées",
+    dailyGoalTitle: "Objectif du jour",
+    dailyGoalReached: "Objectif atteint — excellent rythme !",
+    streakCalendarTitle: "Votre régularité",
+    calendarLess: "Moins",
+    calendarMore: "Plus",
+    mascotWelcome: "Bonjour ! Prêt(e) pour un peu de français aujourd'hui ?",
+    mascotKeepGoing: "Beau début ! Continuez, vous êtes sur la bonne voie.",
+    mascotStreak: "{n} jours d'affilée — quelle régularité, bravo !",
+    mascotGoalDone: "Objectif du jour atteint ! Je suis fier de vous.",
+    soundOn: "Son",
+    soundOff: "Son coupé",
+    themeDark: "Mode sombre",
+    themeLight: "Mode clair",
     noBadgesYet: "Aucun badge pour le moment. Terminez un bilan de semaine pour en obtenir un !",
 
     // Vitesse audio
@@ -346,6 +383,15 @@ const UI_STRINGS = {
     weekLabel: "第",
     dayLabel: "Day",
     monthLabel: "月",
+    // ゲーミフィケーション(XP、レベル、お祝い)
+    levelLabel: "レベル",
+    xpShort: "XP",
+    xpLabel: "経験値",
+    levelUpTitle: "レベル達成:",
+    dayCompleteTitle: "今日の学習が完了しました!",
+    weekCompleteTitle: "今週が完了しました!",
+    monthCompleteTitle: "今月が完了しました — お見事!",
+    celebrationContinue: "続ける",
     missionLabel: "今週のミッション",
     objectivesLabel: "目標",
     grammarFocusLabel: "中心となる文法項目",
@@ -383,6 +429,7 @@ const UI_STRINGS = {
     testQuizTitle: "総まとめクイズ — 今週の語彙すべて",
     monthTestQuizTitle: "月間総まとめクイズ — 今月の語彙すべて",
     quizQuestionFr: "この単語の意味は?",
+    vocabClozePrompt: "正しい語で文を完成させてください:",
     nextQuestion: "次へ",
     restartQuiz: "やり直す",
     correct: "正解!",
@@ -410,6 +457,9 @@ const UI_STRINGS = {
     checkDictation: "答えを確認する",
     perfect: "完璧です!",
     almostCorrect: "もう少し!違いはこちらです:",
+    dictationCorrectLabel: "正しい答え:",
+    dictationValidateButton: "確認しました — 完了にして次へ",
+    dictationValidatedMsg: "完了 ✓ — 次に進めます",
     hintLabel: "ヒント",
     dictationTestIntro: "今週のディクテをすべて完了したか確認してください。",
     dictationMonthTestIntro: "今月のディクテをすべて完了したか確認してください。",
@@ -563,6 +613,30 @@ const UI_STRINGS = {
     badgesTitle: "獲得したバッジ",
     badgeWeekDone: "週の完了",
     badgeMonthDone: "月間総まとめ達成",
+    badgeUnlockedTitle: "実績を解除しました!",
+    badgeFirstSteps: "はじめの一歩",
+    badgeStreak7: "7日連続",
+    badgeStreak30: "30日連続",
+    badgeStreak100: "100日連続",
+    badgePerfectReading: "読解ノーミス",
+    badgePerfect10: "読解ノーミス10回",
+    badgeMasteryVocab: "語彙マスター",
+    badgeMasteryGrammar: "文法マスター",
+    badgeMasteryReading: "読解マスター",
+    badgeMasteryDictation: "ディクテマスター",
+    dailyGoalTitle: "今日の目標",
+    dailyGoalReached: "目標達成 — 素晴らしいペースです!",
+    streakCalendarTitle: "学習の記録",
+    calendarLess: "少",
+    calendarMore: "多",
+    mascotWelcome: "こんにちは!今日も少しフランス語を学びましょう。",
+    mascotKeepGoing: "いい調子です!その調子で続けましょう。",
+    mascotStreak: "{n}日連続 — 素晴らしい継続力です!",
+    mascotGoalDone: "今日の目標を達成しました!よくできました。",
+    soundOn: "サウンド",
+    soundOff: "サウンド オフ",
+    themeDark: "ダークモード",
+    themeLight: "ライトモード",
     noBadgesYet: "まだバッジはありません。週の総まとめを完了してバッジを獲得しましょう!",
 
     // 音声速度
@@ -660,6 +734,26 @@ function getAudioSpeed() {
 
 function setAudioSpeed(speed) {
   localStorage.setItem('lfa-audio-speed', speed === 'slow' ? 'slow' : 'normal');
+}
+
+// Effets sonores de gamification (activés par défaut, coupables).
+function isSoundEnabled() {
+  return localStorage.getItem('lfa-sound-on') !== 'false';
+}
+
+function setSoundEnabled(on) {
+  localStorage.setItem('lfa-sound-on', on ? 'true' : 'false');
+}
+
+// Thème clair / sombre. Par défaut : préférence système, sinon clair.
+function getTheme() {
+  const saved = localStorage.getItem('lfa-theme');
+  if (saved === 'dark' || saved === 'light') return saved;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+
+function setTheme(theme) {
+  localStorage.setItem('lfa-theme', theme === 'dark' ? 'dark' : 'light');
 }
 
 // --------------------------------------------------------

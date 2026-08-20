@@ -60,6 +60,22 @@ const ILLUSTRATIONS = {
   book: `<svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="160" height="90" rx="12" fill="#e3e8f5"/><path d="M80 30c-12-8-28-8-40-4v40c12-4 28-4 40 4z" fill="#2f4a8c"/><path d="M80 30c12-8 28-8 40-4v40c-12-4-28-4-40 4z" fill="#0b1f4d"/><g stroke="#e3e8f5" stroke-width="2"><path d="M50 38h20M50 46h20M50 54h16"/><path d="M90 38h20M90 46h20M90 54h16"/></g><rect x="78" y="28" width="4" height="46" fill="#b8860b"/></svg>`
 };
 
+// ============================================================
+// Mascotte — une chouette accueillante « Pico », en SVG, avec
+// quelques poses (salut, encouragement, fête). Purement décorative,
+// elle donne de la personnalité et encourage l'apprenant.
+// ============================================================
+const MASCOT = {
+  // Salut — une aile levée (accueil, par défaut)
+  wave: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><ellipse cx="50" cy="58" rx="30" ry="32" fill="#0b1f4d"/><path d="M28 30l6 12-11-3zM72 30l-6 12 11-3z" fill="#2f4a8c"/><ellipse cx="50" cy="64" rx="18" ry="20" fill="#eef1f8"/><circle cx="40" cy="46" r="12" fill="#fff"/><circle cx="60" cy="46" r="12" fill="#fff"/><circle cx="40" cy="47" r="5" fill="#0b1f4d"/><circle cx="60" cy="47" r="5" fill="#0b1f4d"/><circle cx="42" cy="45" r="1.6" fill="#fff"/><circle cx="62" cy="45" r="1.6" fill="#fff"/><path d="M46 56l4 5 4-5z" fill="#b8860b"/><path d="M24 54c-6-2-10 2-11 8 5 1 9-1 12-4z" fill="#2f4a8c"/><path d="M78 62c5 3 6 8 4 13-4-2-6-6-7-10z" fill="#2f4a8c"/><path d="M40 88l-4 8M60 88l4 8" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/></svg>`,
+
+  // Encouragement — tête légèrement penchée
+  think: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><ellipse cx="50" cy="58" rx="30" ry="32" fill="#0b1f4d"/><path d="M28 30l6 12-11-3zM72 30l-6 12 11-3z" fill="#2f4a8c"/><ellipse cx="50" cy="64" rx="18" ry="20" fill="#eef1f8"/><circle cx="40" cy="46" r="12" fill="#fff"/><circle cx="60" cy="46" r="12" fill="#fff"/><circle cx="42" cy="48" r="5" fill="#0b1f4d"/><circle cx="62" cy="48" r="5" fill="#0b1f4d"/><circle cx="44" cy="46" r="1.6" fill="#fff"/><circle cx="64" cy="46" r="1.6" fill="#fff"/><path d="M46 56l4 5 4-5z" fill="#b8860b"/><path d="M22 60c-6 0-9 4-9 10 5 0 9-3 11-7z" fill="#2f4a8c"/><path d="M78 60c6 0 9 4 9 10-5 0-9-3-11-7z" fill="#2f4a8c"/><path d="M40 88l-4 8M60 88l4 8" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/></svg>`,
+
+  // Fête — les deux ailes levées (célébrations)
+  cheer: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><ellipse cx="50" cy="60" rx="30" ry="32" fill="#0b1f4d"/><path d="M28 32l6 12-11-3zM72 32l-6 12 11-3z" fill="#2f4a8c"/><ellipse cx="50" cy="66" rx="18" ry="20" fill="#eef1f8"/><circle cx="40" cy="48" r="12" fill="#fff"/><circle cx="60" cy="48" r="12" fill="#fff"/><circle cx="40" cy="48" r="5" fill="#0b1f4d"/><circle cx="60" cy="48" r="5" fill="#0b1f4d"/><circle cx="42" cy="46" r="1.6" fill="#fff"/><circle cx="62" cy="46" r="1.6" fill="#fff"/><path d="M46 58l4 5 4-5z" fill="#b8860b"/><path d="M24 52c-5-5-5-11-2-16 4 3 6 8 6 13z" fill="#2f4a8c"/><path d="M76 52c5-5 5-11 2-16-4 3-6 8-6 13z" fill="#2f4a8c"/><g fill="#b8860b"><path d="M18 22l2 5 2-5-2-5zM82 22l2 5 2-5-2-5z"/></g><path d="M40 90l-4 8M60 90l4 8" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/></svg>`
+};
+
 // Association semaine → catégorie d'illustration (selon le thème).
 const ILLUSTRATION_BY_WEEK = {
   w1: 'work', w2: 'debate', w3: 'travel', w4: 'recap',

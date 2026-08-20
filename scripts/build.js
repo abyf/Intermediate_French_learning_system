@@ -24,7 +24,8 @@ const FILES = [
   'manifest.json',
   'icons/icon-192.svg',
   'icons/icon-512.svg',
-  'icons/nipponmboa-mark.svg'
+  'icons/nipponmboa-mark.svg',
+  'icons/culture-pattern.svg'
 ];
 
 if (fs.existsSync(DIST)) {

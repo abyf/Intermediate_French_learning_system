@@ -26,7 +26,109 @@
   --reading-tint: #e6f4ec;
   --dictation-accent: #b8860b;
   --dictation-tint: #faf3e0;
+
+  --surface: #ffffff;
+  --border: #e5e9f5;
+  --track: #e5e9f5;
+  --pattern-color: #b9c6ea;
+  --pattern-opacity: 0.45;
 }
+
+/* ============================================================
+   Thème sombre — surcharge des variables + des surfaces claires
+   codées en dur. Appliqué via <html data-theme="dark">.
+   ============================================================ */
+[data-theme="dark"] {
+  --blue: #6d8bff;
+  --blue-light: #8aa2ff;
+  --gold: #e0b64a;
+  --bg: #0e1526;
+  --card-bg: #18213a;
+  --text: #e8ecf6;
+  --muted: #a3adc7;
+  --success: #35c07a;
+  --error: #f0715f;
+  --surface: #18213a;
+  --border: #2b3550;
+  --track: #2b3550;
+  --pattern-color: #33456f;
+  --pattern-opacity: 0.5;
+
+  --vocab-tint: #16233c;
+  --grammar-tint: #221a33;
+  --reading-tint: #12281f;
+  --dictation-tint: #2a2413;
+}
+
+/* Surfaces principales (fonds blancs codés en dur → surface sombre) */
+[data-theme="dark"] .auth-card,
+[data-theme="dark"] .today-card,
+[data-theme="dark"] .grammar-card,
+[data-theme="dark"] .reading-card,
+[data-theme="dark"] .dictation-card,
+[data-theme="dark"] .quiz-option,
+[data-theme="dark"] .explore-card,
+[data-theme="dark"] .activity-row,
+[data-theme="dark"] .secondary-btn,
+[data-theme="dark"] .speed-btn,
+[data-theme="dark"] .translation-toggle-btn,
+[data-theme="dark"] .sound-toggle-btn,
+[data-theme="dark"] .theme-toggle-btn,
+[data-theme="dark"] .dictation-input,
+[data-theme="dark"] .plan-badge,
+[data-theme="dark"] .mode-card,
+[data-theme="dark"] .xp-bar-wrap,
+[data-theme="dark"] .daily-goal,
+[data-theme="dark"] .streak-calendar,
+[data-theme="dark"] .mascot-bubble,
+[data-theme="dark"] .celebration-card,
+[data-theme="dark"] .conjugation-table,
+[data-theme="dark"] .activity-row-badge {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* Bordures / séparateurs clairs → bordure sombre */
+[data-theme="dark"] .auth-form input,
+[data-theme="dark"] .auth-tab,
+[data-theme="dark"] .grammar-block,
+[data-theme="dark"] .week-block,
+[data-theme="dark"] .flashcard,
+[data-theme="dark"] .mission-banner,
+[data-theme="dark"] .daily-goal-reached {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+/* Rails de progression / cases du calendrier */
+[data-theme="dark"] .progress-bar-track,
+[data-theme="dark"] .xp-bar-track,
+[data-theme="dark"] .daily-goal-track,
+[data-theme="dark"] .cal-cell {
+  background: var(--track);
+}
+
+/* Barre de navigation interne + puces */
+[data-theme="dark"] .nav-btn,
+[data-theme="dark"] .badge-chip,
+[data-theme="dark"] .auth-tabs {
+  background: #212c49;
+  color: var(--text);
+}
+
+[data-theme="dark"] .mascot-bubble::after { border-right-color: var(--surface); }
+[data-theme="dark"] .mascot-bubble::before { border-right-color: var(--border); }
+
+/* Bandeau de feedback — teinte sombre chaude */
+[data-theme="dark"] .feedback-banner {
+  background: #2e2410;
+  border-bottom-color: #4a3a15;
+  color: #f0d9a6;
+}
+
+/* Cartes de célébration sur fond sombre : garder du contraste */
+[data-theme="dark"] .celebration-overlay { background: rgba(0, 0, 0, 0.66); }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
@@ -35,6 +137,25 @@ body {
   line-height: 1.7;
   font-size: 16.5px;
   font-weight: 450;
+}
+
+/* Fond culturel franco-japonais — filigrane discret (tour Eiffel, mont
+   Fuji, torii, sakura, fleur de lis, vagues seigaiha), teinté selon le
+   thème et placé derrière tout le contenu pour ne pas gêner la lecture. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--pattern-color);
+  opacity: var(--pattern-opacity);
+  -webkit-mask-image: url("icons/culture-pattern.svg");
+  mask-image: url("icons/culture-pattern.svg");
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: 300px 300px;
+  mask-size: 300px 300px;
 }
 
 /* Header */
@@ -442,6 +563,17 @@ input:focus-visible {
   margin-bottom: 10px;
 }
 
+.quiz-cloze {
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--vocab-tint);
+  border-left: 4px solid var(--vocab-accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+
 .quiz-prompt {
   margin: 14px 0;
   color: var(--muted);
@@ -477,18 +609,87 @@ input:focus-visible {
   border-color: var(--success);
   color: var(--success);
   font-weight: 600;
+  animation: answer-pop 0.4s ease;
 }
 
 .quiz-option.option-incorrect {
   background: #fdeceb;
   border-color: var(--error);
   color: var(--error);
+  animation: answer-shake 0.4s ease;
+}
+
+@keyframes answer-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+  70% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+@keyframes answer-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
 }
 
 .quiz-feedback {
   min-height: 22px;
   font-weight: 600;
   margin-top: 10px;
+}
+
+.quiz-feedback.feedback-correct,
+.quiz-feedback.feedback-incorrect {
+  animation: feedback-in 0.3s ease;
+}
+
+@keyframes feedback-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Entrée douce des blocs de contenu principaux à chaque rendu */
+.today-card,
+.grammar-card,
+.reading-card,
+.quiz-question,
+.flashcard-wrap,
+.dictation-list {
+  animation: content-in 0.3s ease both;
+}
+
+@keyframes content-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Impulsion de réussite (dictée correcte) */
+.answer-correct-pulse {
+  animation: correct-pulse 0.5s ease;
+}
+
+@keyframes correct-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 122, 65, 0.4); }
+  50% { transform: scale(1.02); box-shadow: 0 0 0 8px rgba(20, 122, 65, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 122, 65, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-option.option-correct,
+  .quiz-option.option-incorrect,
+  .quiz-feedback.feedback-correct,
+  .quiz-feedback.feedback-incorrect,
+  .today-card,
+  .grammar-card,
+  .reading-card,
+  .quiz-question,
+  .flashcard-wrap,
+  .dictation-list,
+  .answer-correct-pulse {
+    animation: none;
+  }
 }
 
 .feedback-correct {
@@ -690,6 +891,19 @@ input:focus-visible {
   font-size: 14px;
 }
 
+.dictation-reveal {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--dictation-tint);
+  border-left: 4px solid var(--dictation-accent);
+  border-radius: 8px;
+}
+
+.dictation-answer {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
 .diff-correct {
   color: var(--success);
   font-weight: 600;
@@ -721,6 +935,12 @@ input:focus-visible {
 .pager-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* Bouton "jour suivant" verrouillé : occupe la place mais reste
+   invisible tant que le jour courant n'est pas terminé. */
+.pager-btn.pager-hidden {
+  visibility: hidden;
 }
 
 .pager-btn:hover:not(:disabled) {
@@ -2240,6 +2460,44 @@ input:focus-visible {
   display: inline-block;
 }
 
+.dashboard-settings {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.dashboard-settings .mode-switch-link {
+  margin-top: 0;
+}
+
+.sound-toggle-btn,
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 2px solid #e5e9f5;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.sound-toggle-btn:hover,
+.theme-toggle-btn:hover {
+  border-color: var(--blue);
+}
+
+.sound-toggle-btn.active {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
 .week-context-line {
   color: var(--gold);
   font-weight: 700;
@@ -2487,6 +2745,354 @@ input:focus-visible {
 .external-link-row {
   text-decoration: none;
   color: var(--text);
+}
+
+/* Gamification — barre d'XP + niveau */
+.xp-bar-wrap {
+  margin: 16px 0;
+  background: #fff;
+  border: 2px solid #e5e9f5;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.xp-bar-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.xp-level-badge {
+  background: linear-gradient(135deg, var(--blue), var(--blue-light));
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.xp-level-title {
+  font-weight: 600;
+  color: var(--blue);
+  font-size: 14px;
+}
+
+.xp-total {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.xp-bar-track {
+  height: 12px;
+  background: #e5e9f5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--gold), #e0a92e);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mascotte « Pico » + bulle d'encouragement */
+.mascot-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.mascot-figure {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  animation: mascot-bob 3s ease-in-out infinite;
+}
+
+.mascot-figure svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.mascot-bubble {
+  position: relative;
+  background: #fff;
+  border: 2px solid #e5e9f5;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.mascot-bubble::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 20px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 8px solid #e5e9f5;
+}
+
+.mascot-bubble::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 20px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 8px solid #fff;
+}
+
+.celebration-mascot {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 4px;
+}
+
+.celebration-mascot svg { width: 100%; height: 100%; display: block; }
+
+.celebration-card .celebration-badge { margin-bottom: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-figure { animation: none; }
+}
+
+/* Objectif quotidien */
+.daily-goal {
+  margin: 12px 0;
+  background: #fff;
+  border: 2px solid #e5e9f5;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.daily-goal-reached {
+  border-color: var(--success);
+  background: #f2fbf5;
+}
+
+.daily-goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.daily-goal-label {
+  font-weight: 700;
+  color: var(--blue);
+  font-size: 14px;
+}
+
+.daily-goal-reached .daily-goal-label {
+  color: var(--success);
+}
+
+.daily-goal-count {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.daily-goal-track {
+  height: 10px;
+  background: #e5e9f5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.daily-goal-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--blue), var(--blue-light));
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.daily-goal-reached .daily-goal-fill {
+  background: linear-gradient(90deg, var(--success), #1fa159);
+}
+
+.daily-goal-msg {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--success);
+}
+
+/* Calendrier de régularité (heatmap) */
+.streak-calendar {
+  margin: 12px 0;
+  background: #fff;
+  border: 2px solid #e5e9f5;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: inline-block;
+}
+
+.streak-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.streak-calendar-title {
+  font-weight: 700;
+  color: var(--blue);
+  font-size: 14px;
+}
+
+.streak-calendar-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.streak-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 16px);
+  gap: 4px;
+  justify-content: start;
+}
+
+.cal-cell {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #e5e9f5;
+}
+
+.streak-calendar-legend .cal-cell {
+  width: 12px;
+  height: 12px;
+  aspect-ratio: auto;
+}
+
+.cal-l1 { background: #cdd8f2; }
+.cal-l2 { background: #6f8fd6; }
+.cal-l3 { background: var(--blue); }
+
+.cal-today {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* Gamification — superposition de célébration + confettis */
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 31, 77, 0.55);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  overflow: hidden;
+}
+
+.celebration-overlay.visible {
+  opacity: 1;
+}
+
+.celebration-card {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px 28px;
+  max-width: 340px;
+  width: calc(100% - 48px);
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  transform: scale(0.85);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.celebration-overlay.visible .celebration-card {
+  transform: scale(1);
+}
+
+.celebration-badge {
+  font-size: 44px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.celebration-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+
+.celebration-subtitle {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.celebration-xp {
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.celebration-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -16px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0.9;
+  animation-name: confetti-fall;
+  animation-timing-function: ease-in;
+  animation-iteration-count: 1;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(102vh) rotate(540deg); opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece { display: none; }
+  .celebration-card { transition: none; transform: none; }
 }
 
 /* Streak & badges */

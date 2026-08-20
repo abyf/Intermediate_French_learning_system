@@ -125,6 +125,12 @@ function loadProgress() {
   if (!data.listening) data.listening = {}; // { [weekId]: { score: {correct,total} } }
   if (!data.activityDates) data.activityDates = {}; // { 'YYYY-MM-DD': true }
   if (data.skipToDay === undefined) data.skipToDay = 0;
+  if (typeof data.xp !== 'number') data.xp = 0; // points d'expérience cumulés
+  if (!data.xpLog) data.xpLog = {}; // { [clé d'activité]: true } — évite de recompter l'XP déjà attribué
+  if (!data.celebrated) data.celebrated = {}; // { [clé de jalon]: true } — évite de rejouer une célébration
+  if (data.gamificationInit === undefined) data.gamificationInit = false; // baseline posée au 1er calcul
+  if (typeof data.maxStreak !== 'number') data.maxStreak = 0; // plus longue série atteinte (conservée)
+  if (!data.dailyXp) data.dailyXp = {}; // { 'YYYY-MM-DD': XP gagné ce jour-là } — pour l'objectif quotidien
   return data;
 }
 
@@ -139,10 +145,425 @@ function recordActivityToday() {
 
 function saveProgress() {
   recordActivityToday();
+  syncGamification();
   localStorage.setItem(progressStorageKey(), JSON.stringify(progress));
+  processCelebrationQueue();
 }
 
 let progress = null;
+
+// ============================================================
+// Effets sonores — générés à la volée avec l'API Web Audio (aucun
+// fichier audio à télécharger, fonctionne hors-ligne). Discrets et
+// coupables via le réglage isSoundEnabled().
+// ============================================================
+let audioCtx = null;
+
+function getAudioContext() {
+  if (audioCtx) return audioCtx;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  audioCtx = new AC();
+  return audioCtx;
+}
+
+// Joue une courte séquence de notes. `notes` = [{ freq, start, dur }].
+function playTones(notes, type) {
+  if (!isSoundEnabled()) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  const now = ctx.currentTime;
+  notes.forEach(n => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type === 'incorrect' ? 'sawtooth' : 'sine';
+    osc.frequency.value = n.freq;
+    const t0 = now + n.start;
+    const t1 = t0 + n.dur;
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(0.06, t0 + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t1 + 0.02);
+  });
+}
+
+function playSound(kind) {
+  switch (kind) {
+    case 'correct': return playTones([{ freq: 660, start: 0, dur: 0.12 }, { freq: 880, start: 0.1, dur: 0.16 }], 'correct');
+    case 'incorrect': return playTones([{ freq: 220, start: 0, dur: 0.18 }, { freq: 160, start: 0.12, dur: 0.2 }], 'incorrect');
+    case 'complete': return playTones([{ freq: 660, start: 0, dur: 0.12 }, { freq: 990, start: 0.12, dur: 0.2 }], 'correct');
+    case 'levelup': return playTones([{ freq: 523, start: 0, dur: 0.12 }, { freq: 659, start: 0.11, dur: 0.12 }, { freq: 784, start: 0.22, dur: 0.12 }, { freq: 1047, start: 0.33, dur: 0.26 }], 'correct');
+  }
+}
+
+function soundToggleHtml() {
+  const on = isSoundEnabled();
+  return `<button type="button" class="sound-toggle-btn ${on ? 'active' : ''}" data-toggle-sound aria-pressed="${on}">${on ? '🔊' : '🔇'} ${t(on ? 'soundOn' : 'soundOff')}</button>`;
+}
+
+function bindSoundToggle() {
+  document.querySelectorAll('[data-toggle-sound]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setSoundEnabled(!isSoundEnabled());
+      if (isSoundEnabled()) playSound('correct'); // aperçu au réactivage
+      render();
+    });
+  });
+}
+
+// --------------------------------------------------------
+// Thème clair / sombre — appliqué sur <html> via data-theme, pour
+// que toutes les surfaces (y compris l'écran de connexion) suivent.
+// --------------------------------------------------------
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', getTheme());
+}
+
+function themeToggleHtml() {
+  const dark = getTheme() === 'dark';
+  return `<button type="button" class="theme-toggle-btn" data-toggle-theme aria-pressed="${dark}">${dark ? '☀' : '☾'} ${t(dark ? 'themeLight' : 'themeDark')}</button>`;
+}
+
+function bindThemeToggle() {
+  document.querySelectorAll('[data-toggle-theme]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+      applyTheme();
+      render();
+    });
+  });
+}
+
+// ============================================================
+// Gamification — XP, niveaux et célébrations.
+// Tout passe par l'objet `progress` (donc par la même couche de
+// stockage que le reste), afin qu'une future synchronisation serveur
+// (comptes payants) ne demande qu'un seul point de branchement.
+// ============================================================
+
+// Points attribués par type d'activité terminée (attribués une seule
+// fois chacun, grâce à progress.xpLog).
+const XP_VALUES = {
+  vocabKnown: 10, vocabQuiz: 15, vocabTest: 25,
+  grammar: 10, reading: 15, dictation: 8,
+  listening: 12, writing: 20, delf: 30
+};
+
+// Bonus de jalons (jour/semaine/mois terminés en mode guidé).
+const XP_MILESTONE = { day: 20, week: 60, month: 120 };
+
+// Coût pour passer du niveau L au niveau L+1 : croît régulièrement.
+function xpToReachLevel(level) {
+  let total = 0;
+  for (let i = 1; i < level; i++) total += 80 + (i - 1) * 40;
+  return total;
+}
+
+function levelInfo(xp) {
+  let level = 1;
+  while (xp >= xpToReachLevel(level + 1)) level++;
+  const base = xpToReachLevel(level);
+  const next = xpToReachLevel(level + 1);
+  const into = xp - base;
+  const span = next - base;
+  return { level, into, span, pct: Math.max(0, Math.min(100, Math.round((into / span) * 100))), title: levelTitle(level) };
+}
+
+function levelTitle(level) {
+  if (level >= 9) return { fr: 'Expert', ja: 'エキスパート' };
+  if (level >= 7) return { fr: 'Avancé', ja: '上級' };
+  if (level >= 5) return { fr: 'Intermédiaire avancé', ja: '中上級' };
+  if (level >= 3) return { fr: 'Intermédiaire confirmé', ja: '中級' };
+  return { fr: 'En route', ja: 'スタート' };
+}
+
+// File d'attente des célébrations à afficher (une à la fois).
+let pendingCelebrations = [];
+let celebrationShowing = false;
+
+// Attribue de l'XP pour chaque activité terminée non encore comptée,
+// détecte les montées de niveau et les jalons, et met en file les
+// célébrations correspondantes. Idempotent : rien n'est compté deux fois.
+function syncGamification() {
+  if (!progress) return;
+  const firstRun = !progress.gamificationInit;
+  const levelBefore = levelInfo(progress.xp).level;
+
+  const today = todayIso();
+  const addDailyXp = (amount) => {
+    if (firstRun) return; // ne pas attribuer le rattrapage historique à aujourd'hui
+    progress.dailyXp[today] = (progress.dailyXp[today] || 0) + amount;
+  };
+  const grant = (key, amount) => {
+    if (progress.xpLog[key]) return;
+    progress.xpLog[key] = true;
+    progress.xp += amount;
+    addDailyXp(amount);
+  };
+
+  // --- XP des activités du cœur de programme ---
+  Object.keys(VOCAB_SETS).forEach(id => {
+    if (isVocabSetAllKnown(id)) grant('vk:' + id, XP_VALUES.vocabKnown);
+    if (isVocabQuizDone(id)) grant('vq:' + id, XP_VALUES.vocabQuiz);
+  });
+  Object.keys(progress.vocabTests).forEach(k => { if (progress.vocabTests[k]) grant('vt:' + k, XP_VALUES.vocabTest); });
+  Object.keys(GRAMMAR_POINTS).forEach(id => { if (isGrammarViewed(id)) grant('g:' + id, XP_VALUES.grammar); });
+  Object.keys(READING_PASSAGES).forEach(id => { if (readingScoreOf(id)) grant('r:' + id, XP_VALUES.reading); });
+  Object.keys(DICTATION_ITEMS).forEach(id => { if (isDictationDone(id)) grant('d:' + id, XP_VALUES.dictation); });
+
+  // --- XP des ressources complémentaires ---
+  if (typeof LISTENING_ITEMS !== 'undefined') Object.keys(LISTENING_ITEMS).forEach(w => { if (progress.listening[w] && progress.listening[w].score) grant('l:' + w, XP_VALUES.listening); });
+  Object.keys(progress.writing).forEach(k => { if (progress.writing[k]) grant('w:' + k, XP_VALUES.writing); });
+  Object.keys(progress.delf).forEach(k => { if (progress.delf[k]) grant('df:' + k, XP_VALUES.delf); });
+
+  // --- Jalons jour / semaine / mois (mode guidé) ---
+  const dayMilestones = [];
+  if (typeof WEEKLY_PLAN !== 'undefined') {
+    WEEKLY_PLAN.forEach(entry => {
+      if (isDayComplete(entry)) {
+        const key = 'day:' + entry.day;
+        if (!progress.celebrated[key]) {
+          progress.celebrated[key] = true;
+          progress.xp += XP_MILESTONE.day;
+          addDailyXp(XP_MILESTONE.day);
+          dayMilestones.push(entry);
+        }
+      }
+    });
+  }
+  const weekMilestones = [];
+  const monthMilestones = [];
+  if (typeof WEEKS !== 'undefined') {
+    WEEKS.forEach(w => {
+      const days = WEEKLY_PLAN.filter(d => d.weekId === w.id);
+      const weekDone = days.length > 0 && days.every(isDayComplete);
+      if (weekDone) {
+        const wk = 'week:' + w.id;
+        if (!progress.celebrated[wk]) { progress.celebrated[wk] = true; progress.xp += XP_MILESTONE.week; addDailyXp(XP_MILESTONE.week); weekMilestones.push(w); }
+      }
+    });
+    // Mois terminé = les 4 semaines du mois terminées (repéré via la semaine de bilan mensuel)
+    WEEKS.filter(w => w.isMonthTest && w.monthWeeks).forEach(w => {
+      const monthDone = w.monthWeeks.every(id => {
+        const days = WEEKLY_PLAN.filter(d => d.weekId === id);
+        return days.length > 0 && days.every(isDayComplete);
+      });
+      if (monthDone) {
+        const mk = 'month:' + w.month;
+        if (!progress.celebrated[mk]) { progress.celebrated[mk] = true; progress.xp += XP_MILESTONE.month; addDailyXp(XP_MILESTONE.month); monthMilestones.push(w); }
+      }
+    });
+  }
+
+  // Met à jour la plus longue série atteinte (conservée même si la
+  // série en cours se casse), utile pour les succès de régularité.
+  const currentStreak = computeStreak();
+  if (currentStreak > progress.maxStreak) progress.maxStreak = currentStreak;
+
+  // Succès nouvellement débloqués
+  const newAchievements = [];
+  achievementBadges().forEach(b => {
+    const key = 'ach:' + b.id;
+    if (!progress.celebrated[key]) {
+      progress.celebrated[key] = true;
+      if (!firstRun) newAchievements.push(b);
+    }
+  });
+
+  const levelAfter = levelInfo(progress.xp).level;
+
+  // Au tout premier calcul (testeurs existants), on pose la baseline
+  // sans rejouer de célébrations pour tout le passé déjà accompli.
+  if (firstRun) {
+    progress.gamificationInit = true;
+    return;
+  }
+
+  // File des célébrations pour les nouveaux événements uniquement.
+  monthMilestones.forEach(w => pendingCelebrations.push({ type: 'month', month: w.month }));
+  weekMilestones.forEach(w => pendingCelebrations.push({ type: 'week', weekFr: w.titleFr, weekJa: w.titleJa, week: w.week }));
+  dayMilestones.forEach(e => pendingCelebrations.push({ type: 'day', day: e.day + 1 }));
+  newAchievements.forEach(b => pendingCelebrations.push({ type: 'badge', labelFr: b.labelFr, labelJa: b.labelJa }));
+  if (levelAfter > levelBefore) pendingCelebrations.push({ type: 'level', level: levelAfter });
+}
+
+// --------------------------------------------------------
+// Superposition de célébration (confettis + message), affichée en
+// dehors de #app pour survivre aux re-rendus. Une à la fois.
+// --------------------------------------------------------
+function processCelebrationQueue() {
+  if (celebrationShowing || pendingCelebrations.length === 0) return;
+  const cel = pendingCelebrations.shift();
+  showCelebration(cel);
+}
+
+function celebrationContent(cel) {
+  if (cel.type === 'level') {
+    const info = levelInfo(progress.xp);
+    return {
+      badge: '★',
+      title: `${t('levelUpTitle')} ${cel.level}`,
+      subtitle: loc(info.title.fr, info.title.ja)
+    };
+  }
+  if (cel.type === 'month') {
+    return { badge: '🏆', title: t('monthCompleteTitle'), subtitle: `${t('monthLabel')} ${cel.month}` };
+  }
+  if (cel.type === 'week') {
+    return { badge: '🎉', title: t('weekCompleteTitle'), subtitle: `${t('weekLabel')} ${cel.week} — ${loc(cel.weekFr, cel.weekJa)}` };
+  }
+  if (cel.type === 'badge') {
+    return { badge: '★', title: t('badgeUnlockedTitle'), subtitle: loc(cel.labelFr, cel.labelJa) };
+  }
+  return { badge: '✓', title: t('dayCompleteTitle'), subtitle: `${t('dayLabel')} ${cel.day}` };
+}
+
+function showCelebration(cel) {
+  celebrationShowing = true;
+  playSound(cel.type === 'level' ? 'levelup' : 'complete');
+  const { badge, title, subtitle } = celebrationContent(cel);
+
+  const overlay = document.createElement('div');
+  overlay.className = 'celebration-overlay';
+
+  const confetti = Array.from({ length: 28 }, () => {
+    const left = Math.floor(Math.random() * 100);
+    const delay = (Math.random() * 0.6).toFixed(2);
+    const dur = (1.4 + Math.random() * 1.2).toFixed(2);
+    const colors = ['#0b1f4d', '#2f4a8c', '#b8860b', '#9b1c3f', '#147a41'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    return `<span class="confetti-piece" style="left:${left}%;background:${color};animation-delay:${delay}s;animation-duration:${dur}s;"></span>`;
+  }).join('');
+
+  const mascotSvg = (typeof MASCOT !== 'undefined') ? `<div class="celebration-mascot">${MASCOT.cheer}</div>` : '';
+
+  overlay.innerHTML = `
+    <div class="celebration-confetti">${confetti}</div>
+    <div class="celebration-card">
+      ${mascotSvg}
+      <div class="celebration-badge">${badge}</div>
+      <h2 class="celebration-title">${title}</h2>
+      <p class="celebration-subtitle">${subtitle}</p>
+      <p class="celebration-xp">${t('xpLabel')}: ${progress.xp}</p>
+      <button class="primary-btn celebration-continue">${t('celebrationContinue')}</button>
+    </div>`;
+
+  document.body.appendChild(overlay);
+  requestAnimationFrame(() => overlay.classList.add('visible'));
+
+  const close = () => {
+    overlay.classList.remove('visible');
+    setTimeout(() => {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      celebrationShowing = false;
+      processCelebrationQueue(); // enchaîne la célébration suivante s'il y en a
+    }, 250);
+  };
+  overlay.querySelector('.celebration-continue').addEventListener('click', close);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+}
+
+// Barre d'XP + niveau, affichée dans l'en-tête du tableau de bord.
+function renderXpBar() {
+  if (!progress) return '';
+  const info = levelInfo(progress.xp);
+  return `
+    <div class="xp-bar-wrap">
+      <div class="xp-bar-top">
+        <span class="xp-level-badge">${t('levelLabel')} ${info.level}</span>
+        <span class="xp-level-title">${loc(info.title.fr, info.title.ja)}</span>
+        <span class="xp-total">${progress.xp} ${t('xpShort')}</span>
+      </div>
+      <div class="xp-bar-track"><div class="xp-bar-fill" style="width:${info.pct}%"></div></div>
+    </div>`;
+}
+
+// --------------------------------------------------------
+// Mascotte « Pico » — bulle d'encouragement contextuelle sur le
+// tableau de bord. Le message s'adapte à la situation (objectif du
+// jour atteint, série en cours, ou accueil par défaut).
+// --------------------------------------------------------
+function mascotMessage() {
+  const streak = computeStreak();
+  const todayXp = progress ? (progress.dailyXp[todayIso()] || 0) : 0;
+  if (todayXp >= DAILY_GOAL_XP) return { pose: 'cheer', key: 'mascotGoalDone' };
+  if (streak >= 3) return { pose: 'wave', key: 'mascotStreak' };
+  if (todayXp > 0) return { pose: 'think', key: 'mascotKeepGoing' };
+  return { pose: 'wave', key: 'mascotWelcome' };
+}
+
+function renderMascot() {
+  if (typeof MASCOT === 'undefined') return '';
+  const m = mascotMessage();
+  const streak = computeStreak();
+  const msg = t(m.key).replace('{n}', streak);
+  return `
+    <div class="mascot-row">
+      <div class="mascot-figure">${MASCOT[m.pose] || MASCOT.wave}</div>
+      <div class="mascot-bubble">${msg}</div>
+    </div>`;
+}
+
+// Objectif quotidien : ~60 XP par jour (quelques activités, ≈ 15 min).
+const DAILY_GOAL_XP = 60;
+
+function renderDailyGoal() {
+  if (!progress) return '';
+  const todayXp = progress.dailyXp[todayIso()] || 0;
+  const pct = Math.max(0, Math.min(100, Math.round((todayXp / DAILY_GOAL_XP) * 100)));
+  const reached = todayXp >= DAILY_GOAL_XP;
+  return `
+    <div class="daily-goal ${reached ? 'daily-goal-reached' : ''}">
+      <div class="daily-goal-top">
+        <span class="daily-goal-label">${reached ? '✓ ' : ''}${t('dailyGoalTitle')}</span>
+        <span class="daily-goal-count">${Math.min(todayXp, DAILY_GOAL_XP)} / ${DAILY_GOAL_XP} ${t('xpShort')}</span>
+      </div>
+      <div class="daily-goal-track"><div class="daily-goal-fill" style="width:${pct}%"></div></div>
+      ${reached ? `<p class="daily-goal-msg">${t('dailyGoalReached')}</p>` : ''}
+    </div>`;
+}
+
+// Calendrier de régularité — 5 dernières semaines (35 jours), avec
+// une intensité selon l'XP gagné chaque jour.
+function renderStreakCalendar() {
+  if (!progress) return '';
+  const DAYS = 35;
+  const cells = [];
+  const cursor = new Date();
+  cursor.setDate(cursor.getDate() - (DAYS - 1));
+  for (let i = 0; i < DAYS; i++) {
+    const iso = cursor.toISOString().slice(0, 10);
+    const xp = progress.dailyXp[iso] || 0;
+    const active = !!progress.activityDates[iso];
+    let level = 0;
+    if (active || xp > 0) level = xp >= DAILY_GOAL_XP ? 3 : (xp > 0 ? 2 : 1);
+    const isToday = iso === todayIso();
+    cells.push(`<span class="cal-cell cal-l${level} ${isToday ? 'cal-today' : ''}" title="${iso}${xp ? ' · ' + xp + ' XP' : ''}"></span>`);
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return `
+    <div class="streak-calendar">
+      <div class="streak-calendar-head">
+        <span class="streak-calendar-title">${t('streakCalendarTitle')}</span>
+        <span class="streak-calendar-legend">${t('calendarLess')} <span class="cal-cell cal-l1"></span><span class="cal-cell cal-l2"></span><span class="cal-cell cal-l3"></span> ${t('calendarMore')}</span>
+      </div>
+      <div class="streak-calendar-grid">${cells.join('')}</div>
+    </div>`;
+}
+
+// Établit la baseline de gamification à la connexion (calcule l'XP à
+// partir de l'état existant) sans afficher de célébration ni marquer
+// une activité du jour pour une simple connexion.
+function initGamificationBaseline() {
+  if (!progress) return;
+  syncGamification();
+  localStorage.setItem(progressStorageKey(), JSON.stringify(progress));
+  pendingCelebrations = [];
+}
 
 function vocabProgress(setId) {
   if (!progress.vocab[setId]) progress.vocab[setId] = { known: [], quizDone: false };
@@ -283,8 +704,54 @@ function computeStreak() {
   return streak;
 }
 
+// Compte les lectures (et écoutes) réussies sans aucune faute.
+function perfectScoreCount() {
+  let n = 0;
+  Object.keys(progress.reading).forEach(id => {
+    const s = progress.reading[id].score;
+    if (s && s.total > 0 && s.correct === s.total) n++;
+  });
+  Object.keys(progress.listening).forEach(w => {
+    const s = progress.listening[w].score;
+    if (s && s.total > 0 && s.correct === s.total) n++;
+  });
+  return n;
+}
+
+// Vrai si toutes les entrées « cœur de programme » d'une section sont terminées.
+function isSectionMastered(kind) {
+  if (kind === 'vocab') return Object.keys(VOCAB_SETS).filter(id => !id.startsWith('bv')).every(id => isVocabSetAllKnown(id));
+  if (kind === 'grammar') return Object.keys(GRAMMAR_POINTS).filter(id => !id.startsWith('bg')).every(id => isGrammarViewed(id));
+  if (kind === 'reading') return Object.keys(READING_PASSAGES).every(id => !!readingScoreOf(id));
+  return Object.keys(DICTATION_ITEMS).filter(id => !id.startsWith('bd')).every(id => isDictationDone(id));
+}
+
+// Succès (achievements) actuellement débloqués — dérivés de l'état,
+// donc toujours cohérents. Chaque succès a un identifiant stable.
+function achievementBadges() {
+  const list = [];
+  const done = (progress.xp > 0) || Object.keys(progress.xpLog).length > 0;
+  if (done) list.push({ id: 'firstSteps', labelFr: t('badgeFirstSteps'), labelJa: t('badgeFirstSteps') });
+
+  const ms = progress.maxStreak || 0;
+  if (ms >= 7) list.push({ id: 'streak7', labelFr: t('badgeStreak7'), labelJa: t('badgeStreak7') });
+  if (ms >= 30) list.push({ id: 'streak30', labelFr: t('badgeStreak30'), labelJa: t('badgeStreak30') });
+  if (ms >= 100) list.push({ id: 'streak100', labelFr: t('badgeStreak100'), labelJa: t('badgeStreak100') });
+
+  const perfect = perfectScoreCount();
+  if (perfect >= 1) list.push({ id: 'perfect1', labelFr: t('badgePerfectReading'), labelJa: t('badgePerfectReading') });
+  if (perfect >= 10) list.push({ id: 'perfect10', labelFr: t('badgePerfect10'), labelJa: t('badgePerfect10') });
+
+  if (isSectionMastered('vocab')) list.push({ id: 'masteryVocab', labelFr: t('badgeMasteryVocab'), labelJa: t('badgeMasteryVocab') });
+  if (isSectionMastered('grammar')) list.push({ id: 'masteryGrammar', labelFr: t('badgeMasteryGrammar'), labelJa: t('badgeMasteryGrammar') });
+  if (isSectionMastered('reading')) list.push({ id: 'masteryReading', labelFr: t('badgeMasteryReading'), labelJa: t('badgeMasteryReading') });
+  if (isSectionMastered('dictation')) list.push({ id: 'masteryDictation', labelFr: t('badgeMasteryDictation'), labelJa: t('badgeMasteryDictation') });
+
+  return list;
+}
+
 function getEarnedBadges() {
-  const badges = [];
+  const badges = achievementBadges().map(b => ({ labelFr: '★ ' + b.labelFr, labelJa: '★ ' + b.labelJa }));
   WEEKS.forEach(w => {
     const day7 = WEEKLY_PLAN.find(d => d.weekId === w.id && d.dayInWeek === 7);
     if (day7 && isDayComplete(day7)) {
@@ -301,6 +768,49 @@ function isVocabSetAllKnown(setId) {
   const set = VOCAB_SETS[setId];
   const known = vocabProgress(setId).known;
   return set.words.every((_, i) => known.includes(i));
+}
+
+// --------------------------------------------------------
+// Cloze (texte à trous) — masque le mot cible dans son exemple
+// français, pour un quiz de vocabulaire 100 % en français. Gère les
+// articles/particules en tête et les formes conjuguées (par radical).
+// Renvoie { text, found } ; si le mot est introuvable, l'exemple est
+// renvoyé tel quel (repli, l'exercice reste en français).
+// --------------------------------------------------------
+function blankExampleFr(word) {
+  const ex = word.exampleFr || '';
+  if (!ex) return { text: '', found: false };
+  // Retire les accents en préservant la longueur (index alignés avec ex).
+  const deacc = s => s.toLowerCase()
+    .replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i')
+    .replace(/[ôö]/g, 'o').replace(/[ùûü]/g, 'u').replace(/ç/g, 'c');
+  const exD = deacc(ex);
+
+  const stripLead = s => s.replace(/^(un |une |le |la |les |l'|des |du |de la |de l'|d'|à |au |aux |se |s'|ne |n')/i, '').trim();
+  const clean = s => s.replace(/\([^)]*\)/g, ' ').replace(/[.?!:…]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+  const cands = (word.fr || '').split('/')
+    .map(p => stripLead(clean(p)))
+    .filter(c => c.length >= 2);
+  cands.sort((a, b) => b.length - a.length);
+
+  // 1) Correspondance exacte (insensible aux accents ; longueurs alignées)
+  for (const c of cands) {
+    const idx = exD.indexOf(deacc(c));
+    if (idx >= 0) return { text: ex.slice(0, idx) + '_____' + ex.slice(idx + c.length), found: true };
+  }
+  // 2) Correspondance par radical, sur le mot de contenu le plus long
+  // (gère les conjugaisons et les locutions : faire preuve → preuve).
+  for (const c of cands) {
+    const toks = c.split(/[\s']/).filter(tok => tok.length >= 5).sort((a, b) => b.length - a.length);
+    for (const tok of toks) {
+      const stem = deacc(tok).slice(0, Math.max(4, tok.length - 2));
+      const re = new RegExp('\\b' + stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]*', 'i');
+      const m = exD.match(re);
+      if (m) { const idx = m.index; return { text: ex.slice(0, idx) + '_____' + ex.slice(idx + m[0].length), found: true }; }
+    }
+  }
+  return { text: ex, found: false };
 }
 
 function isVocabQuizDone(setId) {
@@ -338,7 +848,10 @@ function sectionDone(kind, entry) {
   // learn/extended (nouveau ou approfondissement) vs review/extendedReview
   // (révision) : basé sur l'identifiant unique de la section
   const isReviewLike = section.mode === 'review' || section.mode === 'extendedReview';
-  if (kind === 'vocab') return isReviewLike ? isVocabQuizDone(section.id) : isVocabSetAllKnown(section.id);
+  // Vocabulaire terminé si l'apprenant a marqué toutes les cartes comme
+  // connues OU s'il a réussi le quiz (la vraie preuve de connaissance) —
+  // évite tout blocage si le quiz est fait sans cocher chaque carte.
+  if (kind === 'vocab') return isReviewLike ? isVocabQuizDone(section.id) : (isVocabSetAllKnown(section.id) || isVocabQuizDone(section.id));
   if (kind === 'grammar') return isGrammarViewed(section.id);
   if (kind === 'reading') return !!readingScoreOf(section.id);
   if (kind === 'dictation') return isDictationDone(section.id);
@@ -452,6 +965,7 @@ function completeLogin(user) {
   currentUser = { firstname: user.firstname, email: user.email, alias: user.alias };
   saveSession(user.alias);
   progress = loadProgress();
+  initGamificationBaseline();
   renderUserBar();
   window.location.hash = progress.mode ? '/dashboard' : '/mode-select';
   render();
@@ -884,14 +1398,25 @@ function updateSessionFooter() {
   });
 }
 
+// Le jour suivant n'est accessible, en mode guidé, qu'une fois le jour
+// courant entièrement terminé (sinon il resterait verrouillé). En mode
+// exploration, la navigation entre jours reste libre.
+function isNextDayUnlocked(dayIndex) {
+  const next = dayIndex < WEEKLY_PLAN.length - 1 ? WEEKLY_PLAN[dayIndex + 1] : null;
+  if (!next) return false;
+  if (progress.mode !== 'guided') return true;
+  return isDayComplete(WEEKLY_PLAN[dayIndex]);
+}
+
 function dayPager(dayIndex) {
   const prev = dayIndex > 0 ? WEEKLY_PLAN[dayIndex - 1] : null;
   const next = dayIndex < WEEKLY_PLAN.length - 1 ? WEEKLY_PLAN[dayIndex + 1] : null;
+  const nextUnlocked = isNextDayUnlocked(dayIndex);
   return `
     <div class="stage-pager">
       <button class="pager-btn" id="prev-day" ${prev ? '' : 'disabled'}>&larr; ${t('dayLabel')} ${prev ? prev.day + 1 : ''}</button>
       <button class="pager-btn back-btn" id="back-dashboard">${t('backToDashboard')}</button>
-      <button class="pager-btn" id="next-day" ${next ? '' : 'disabled'}>${t('dayLabel')} ${next ? next.day + 1 : ''} &rarr;</button>
+      <button class="pager-btn ${next && !nextUnlocked ? 'pager-hidden' : ''}" id="next-day" ${nextUnlocked ? '' : 'disabled'}>${t('dayLabel')} ${next ? next.day + 1 : ''} &rarr;</button>
     </div>`;
 }
 
@@ -902,7 +1427,7 @@ function bindDayPager(dayIndex, currentKind) {
   const nextBtn = document.getElementById('next-day');
   const backBtn = document.getElementById('back-dashboard');
   if (prevBtn && prev) prevBtn.addEventListener('click', () => { exitSession(); navigate(taskGoRoute(currentKind, prev)); });
-  if (nextBtn && next) nextBtn.addEventListener('click', () => { exitSession(); navigate(taskGoRoute(currentKind, next)); });
+  if (nextBtn && next && isNextDayUnlocked(dayIndex)) nextBtn.addEventListener('click', () => { exitSession(); navigate(taskGoRoute(currentKind, next)); });
   if (backBtn) backBtn.addEventListener('click', () => { exitSession(); navigate('/dashboard'); });
 }
 
@@ -1258,12 +1783,16 @@ function renderDashboard() {
       <header class="dashboard-header">
         <h1>${t('dashboardWelcome')} <span class="mode-pill">${t('guidedBadge')}</span></h1>
         <p>${t('dashboardIntro')}</p>
+        ${renderMascot()}
+        ${renderXpBar()}
+        ${renderDailyGoal()}
         <div class="overall-progress">
           <span>${t('overallProgress')}: ${pct}%</span>
           <div class="progress-bar-track large"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
         </div>
         ${streakBadgesHtml}
-        ${modeSwitchHtml}
+        ${renderStreakCalendar()}
+        <div class="dashboard-settings">${soundToggleHtml()}${themeToggleHtml()}${modeSwitchHtml}</div>
       </header>
       ${allDone ? `<p class="feedback-correct all-caught-up-banner">${t('allCaughtUp')}</p>` : ''}
       ${translationToggleButtonHtml()}
@@ -1274,8 +1803,12 @@ function renderDashboard() {
       <header class="dashboard-header">
         <h1>${t('dashboardWelcome')} <span class="mode-pill mode-pill-explore">${t('exploreBadge')}</span></h1>
         <p>${t('dashboardIntro')}</p>
+        ${renderMascot()}
+        ${renderXpBar()}
+        ${renderDailyGoal()}
         ${streakBadgesHtml}
-        ${modeSwitchHtml}
+        ${renderStreakCalendar()}
+        <div class="dashboard-settings">${soundToggleHtml()}${themeToggleHtml()}${modeSwitchHtml}</div>
       </header>
       ${renderExploreCards()}
     `;
@@ -1285,6 +1818,8 @@ function renderDashboard() {
 
   bindTopNav();
   bindTranslationToggleButtons();
+  bindSoundToggle();
+  bindThemeToggle();
   if (progress.mode === 'guided') bindTodayCard(WEEKLY_PLAN[getCurrentDayIndex()]);
   bindExploreCards();
   const switchBtn = document.getElementById('switch-mode-btn');
@@ -1475,8 +2010,9 @@ function renderVocabQuiz(setId, day, qIndex, scoreCount) {
   }
 
   const correctWord = words[qIndex];
-  const distractors = words.filter((_, i) => i !== qIndex).sort(() => Math.random() - 0.5).slice(0, 3).map(w => w.ja);
-  const options = [correctWord.ja, ...distractors].sort(() => Math.random() - 0.5);
+  const cloze = blankExampleFr(correctWord);
+  const distractors = words.filter((_, i) => i !== qIndex).sort(() => Math.random() - 0.5).slice(0, 3).map(w => w.fr);
+  const options = [correctWord.fr, ...distractors].sort(() => Math.random() - 0.5);
 
   app.innerHTML = `
     ${topNav(day, 'vocab')}
@@ -1484,9 +2020,10 @@ function renderVocabQuiz(setId, day, qIndex, scoreCount) {
     ${activityBreadcrumb('vocab', entry, false, `${t('quizTitle')} · ${qIndex + 1} / ${words.length}`)}
     ${speedSwitcherHtml()}
     <div class="quiz-question">
-      <p class="quiz-word-fr">${correctWord.fr}</p>
+      <p class="quiz-prompt">${t('vocabClozePrompt')}</p>
+      <p class="quiz-cloze">${cloze.text}</p>
+      ${isTranslationVisible() ? `<p class="inline-translation">${correctWord.ja}</p>` : ''}
       <button class="secondary-btn" id="quiz-listen">🔊 ${t('listenButton')}</button>
-      <p class="quiz-prompt">${t('quizQuestionFr')}</p>
       <div class="quiz-options">
         ${options.map(opt => `<button class="quiz-option" data-value="${encodeURIComponent(opt)}">${opt}</button>`).join('')}
       </div>
@@ -1497,7 +2034,7 @@ function renderVocabQuiz(setId, day, qIndex, scoreCount) {
   bindTopNav();
   bindSessionBar();
   bindSpeedSwitcherButtons();
-  document.getElementById('quiz-listen').addEventListener('click', () => speakFrench(correctWord.fr));
+  document.getElementById('quiz-listen').addEventListener('click', () => speakFrench(correctWord.exampleFr));
 
   let answered = false;
   document.querySelectorAll('.quiz-option').forEach(btn => {
@@ -1505,15 +2042,16 @@ function renderVocabQuiz(setId, day, qIndex, scoreCount) {
       if (answered) return;
       answered = true;
       const chosen = decodeURIComponent(btn.dataset.value);
-      const isCorrect = chosen === correctWord.ja;
+      const isCorrect = chosen === correctWord.fr;
       document.querySelectorAll('.quiz-option').forEach(b => {
         const val = decodeURIComponent(b.dataset.value);
-        if (val === correctWord.ja) b.classList.add('option-correct');
+        if (val === correctWord.fr) b.classList.add('option-correct');
         else if (b === btn) b.classList.add('option-incorrect');
       });
       const feedback = document.getElementById('quiz-feedback');
-      feedback.textContent = isCorrect ? t('correct') : `${t('incorrect')} — ${t('correctAnswerWas')} ${correctWord.ja}`;
+      feedback.textContent = isCorrect ? t('correct') : `${t('incorrect')} — ${t('correctAnswerWas')} ${correctWord.fr}`;
       feedback.className = 'quiz-feedback ' + (isCorrect ? 'feedback-correct' : 'feedback-incorrect');
+      playSound(isCorrect ? 'correct' : 'incorrect');
       if (!isCorrect) recordWeakVocab(setId, qIndex);
       document.getElementById('quiz-next').style.display = 'inline-block';
       document.getElementById('quiz-next').addEventListener('click', () => renderVocabQuiz(setId, day, qIndex + 1, scoreCount + (isCorrect ? 1 : 0)));
@@ -1551,8 +2089,9 @@ function renderVocabTest(day, qIndex, scoreCount) {
   }
 
   const correctWord = allWords[qIndex];
-  const distractors = allWords.filter((_, i) => i !== qIndex).sort(() => Math.random() - 0.5).slice(0, 3).map(w => w.ja);
-  const options = [correctWord.ja, ...distractors].sort(() => Math.random() - 0.5);
+  const cloze = blankExampleFr(correctWord);
+  const distractors = allWords.filter((_, i) => i !== qIndex).sort(() => Math.random() - 0.5).slice(0, 3).map(w => w.fr);
+  const options = [correctWord.fr, ...distractors].sort(() => Math.random() - 0.5);
 
   app.innerHTML = `
     ${topNav(day, 'vocab')}
@@ -1560,9 +2099,10 @@ function renderVocabTest(day, qIndex, scoreCount) {
     ${activityBreadcrumb('vocab', entry, false, `${isMonth ? t('monthTestQuizTitle') : t('testQuizTitle')} · ${qIndex + 1} / ${allWords.length}`)}
     ${speedSwitcherHtml()}
     <div class="quiz-question">
-      <p class="quiz-word-fr">${correctWord.fr}</p>
+      <p class="quiz-prompt">${t('vocabClozePrompt')}</p>
+      <p class="quiz-cloze">${cloze.text}</p>
+      ${isTranslationVisible() ? `<p class="inline-translation">${correctWord.ja}</p>` : ''}
       <button class="secondary-btn" id="quiz-listen">🔊 ${t('listenButton')}</button>
-      <p class="quiz-prompt">${t('quizQuestionFr')}</p>
       <div class="quiz-options">
         ${options.map(opt => `<button class="quiz-option" data-value="${encodeURIComponent(opt)}">${opt}</button>`).join('')}
       </div>
@@ -1573,7 +2113,7 @@ function renderVocabTest(day, qIndex, scoreCount) {
   bindTopNav();
   bindSessionBar();
   bindSpeedSwitcherButtons();
-  document.getElementById('quiz-listen').addEventListener('click', () => speakFrench(correctWord.fr));
+  document.getElementById('quiz-listen').addEventListener('click', () => speakFrench(correctWord.exampleFr));
 
   let answered = false;
   document.querySelectorAll('.quiz-option').forEach(btn => {
@@ -1581,15 +2121,16 @@ function renderVocabTest(day, qIndex, scoreCount) {
       if (answered) return;
       answered = true;
       const chosen = decodeURIComponent(btn.dataset.value);
-      const isCorrect = chosen === correctWord.ja;
+      const isCorrect = chosen === correctWord.fr;
       document.querySelectorAll('.quiz-option').forEach(b => {
         const val = decodeURIComponent(b.dataset.value);
-        if (val === correctWord.ja) b.classList.add('option-correct');
+        if (val === correctWord.fr) b.classList.add('option-correct');
         else if (b === btn) b.classList.add('option-incorrect');
       });
       const feedback = document.getElementById('quiz-feedback');
-      feedback.textContent = isCorrect ? t('correct') : `${t('incorrect')} — ${t('correctAnswerWas')} ${correctWord.ja}`;
+      feedback.textContent = isCorrect ? t('correct') : `${t('incorrect')} — ${t('correctAnswerWas')} ${correctWord.fr}`;
       feedback.className = 'quiz-feedback ' + (isCorrect ? 'feedback-correct' : 'feedback-incorrect');
+      playSound(isCorrect ? 'correct' : 'incorrect');
       if (!isCorrect) recordWeakVocab(correctWord.setId, correctWord.wordIndex);
       document.getElementById('quiz-next').style.display = 'inline-block';
       document.getElementById('quiz-next').addEventListener('click', () => renderVocabTest(day, qIndex + 1, scoreCount + (isCorrect ? 1 : 0)));
@@ -1807,6 +2348,7 @@ function renderReading(id, day) {
       });
     });
     readingProgress(id).score = { correct: correctCount, total: passage.questions.length };
+    playSound(correctCount === passage.questions.length ? 'correct' : 'complete');
     saveProgress();
     const result = document.getElementById('reading-result');
     result.textContent = `${t('score')}: ${correctCount} / ${passage.questions.length}`;
@@ -1958,15 +2500,35 @@ function renderDictation(ids, day) {
         feedback.innerHTML = `<span class="feedback-correct">${t('perfect')}</span>`;
         dictationProgress(item.id).done = true;
         saveProgress();
+        playSound('correct');
         card.classList.add('dictation-done');
+        card.classList.add('answer-correct-pulse');
+        card.addEventListener('animationend', () => card.classList.remove('answer-correct-pulse'), { once: true });
         const hint = card.querySelector('.hint-label');
         if (!hint.querySelector('.done-check')) {
           hint.innerHTML = `<span class="done-check">✓ ${t('statusDone')}</span> — ${bilingualBlock(item.hintFr, item.hintJa, { tag: 'span', prefix: `${t('hintLabel')}: ` })}`;
         }
         refreshSessionBar();
       } else {
-        feedback.innerHTML = `<span class="feedback-incorrect">${t('almostCorrect')}</span><br>${wordDiff(item.textFr, typed)}`;
+        feedback.innerHTML = `<span class="feedback-incorrect">${t('almostCorrect')}</span><br>${wordDiff(item.textFr, typed)}`
+          + `<div class="dictation-reveal"><p class="dictation-answer">${t('dictationCorrectLabel')} <strong>${item.textFr}</strong></p>`
+          + `<button class="secondary-btn" data-accept="${item.id}">${t('dictationValidateButton')}</button></div>`;
+        playSound('incorrect');
         recordWeakDictation(item.id);
+        // Anti-blocage : après avoir vu la bonne réponse, l'apprenant
+        // peut valider pour ne jamais rester coincé sur une dictée.
+        const acceptBtn = feedback.querySelector(`[data-accept="${item.id}"]`);
+        if (acceptBtn) acceptBtn.addEventListener('click', () => {
+          dictationProgress(item.id).done = true;
+          saveProgress();
+          card.classList.add('dictation-done');
+          feedback.innerHTML = `<span class="feedback-correct">${t('dictationValidatedMsg')}</span>`;
+          const hint = card.querySelector('.hint-label');
+          if (!hint.querySelector('.done-check')) {
+            hint.innerHTML = `<span class="done-check">✓ ${t('statusDone')}</span> — ${bilingualBlock(item.hintFr, item.hintJa, { tag: 'span', prefix: `${t('hintLabel')}: ` })}`;
+          }
+          refreshSessionBar();
+        });
       }
     });
   });
@@ -2027,11 +2589,11 @@ function renderDiscrimination(qIndex, scoreCount, roundOrder) {
       <div class="quiz-options discrimination-options">
         <button class="quiz-option discrimination-option" data-choice="A">
           <span class="discrimination-word">${pair.wordA.fr}</span>
-          <span class="discrimination-meaning">${pair.wordA.ja}</span>
+          ${isTranslationVisible() ? `<span class="discrimination-meaning">${pair.wordA.ja}</span>` : ''}
         </button>
         <button class="quiz-option discrimination-option" data-choice="B">
           <span class="discrimination-word">${pair.wordB.fr}</span>
-          <span class="discrimination-meaning">${pair.wordB.ja}</span>
+          ${isTranslationVisible() ? `<span class="discrimination-meaning">${pair.wordB.ja}</span>` : ''}
         </button>
       </div>
       <p id="discrimination-feedback" class="quiz-feedback"></p>
@@ -2060,6 +2622,7 @@ function renderDiscrimination(qIndex, scoreCount, roundOrder) {
       const feedback = document.getElementById('discrimination-feedback');
       feedback.textContent = isCorrect ? t('correct') : `${t('incorrect')} — ${t('correctAnswerWas')} ${spokenWord.fr}`;
       feedback.className = 'quiz-feedback ' + (isCorrect ? 'feedback-correct' : 'feedback-incorrect');
+      playSound(isCorrect ? 'correct' : 'incorrect');
       document.getElementById('discrimination-next').style.display = 'inline-block';
       document.getElementById('discrimination-next').addEventListener('click', () => renderDiscrimination(qIndex + 1, scoreCount + (isCorrect ? 1 : 0), roundOrder));
     });
@@ -2115,9 +2678,8 @@ function renderSrsReview(idx, correctCount) {
         <p class="flashcard-fr">${current.word.fr}</p>
         <hr class="flashcard-divider">
         <div class="flashcard-meaning meaning-hidden" id="srs-meaning">
-          <p class="flashcard-ja">${current.word.ja}</p>
           <p class="flashcard-example-fr">${current.word.exampleFr}</p>
-          <p class="flashcard-example-ja">${current.word.exampleJa}</p>
+          ${isTranslationVisible() ? `<p class="flashcard-ja inline-translation">${current.word.ja}</p><p class="flashcard-example-ja inline-translation">${current.word.exampleJa}</p>` : ''}
         </div>
       </div>
       <div class="flashcard-controls">
@@ -2376,6 +2938,7 @@ function renderListening(weekId, day) {
       });
     });
     listeningProgress(weekId).score = { correct: correctCount, total: item.questions.length };
+    playSound(correctCount === item.questions.length ? 'correct' : 'complete');
     saveProgress();
     const result = document.getElementById('listening-result');
     result.textContent = `${t('score')}: ${correctCount} / ${item.questions.length}`;
@@ -2601,6 +3164,7 @@ function initFeedbackBanner() {
 }
 
 function init() {
+  applyTheme();
   initUiLanguage();
   initFeedbackBanner();
   document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -2616,6 +3180,7 @@ function init() {
     if (user) {
       currentUser = { firstname: user.firstname, email: user.email, alias: user.alias };
       progress = loadProgress();
+      initGamificationBaseline();
     } else {
       clearSession();
     }

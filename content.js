@@ -4619,6 +4619,206 @@ const LISTENING_ITEMS = {
       { questionFr: "Combien de temps ont les entreprises pour se mettre en conformité ?", questionJa: "企業が対応するための期間は?", options: ["un mois", "six mois", "un jour", "deux ans"], correctAnswer: "six mois" },
       { questionFr: "Que dit-on des avis des experts ?", questionJa: "専門家の意見について言われていることは?", options: ["ils sont unanimes", "ils restent partagés", "ils n'existent pas", "ils sont tous négatifs"], correctAnswer: "ils restent partagés" }
     ]
+  },
+  w9: {
+    titleFr: "Un bulletin d'information", titleJa: "ニュース速報",
+    textFr: "Voici les titres de ce midi. Adoption hier soir d'une nouvelle loi sur le télétravail : les entreprises devront proposer au moins deux jours à distance par semaine. Forte hausse de la fréquentation des transports en commun depuis la rentrée. Enfin, ouverture ce week-end du festival du film documentaire, avec une centaine d'œuvres présentées. Nous revenons dans un instant sur ces informations en détail.",
+    textJa: "こんにちは、正午のニュースの見出しです。昨晩、テレワークに関する新しい法律が採択されました:企業は週に少なくとも2日の在宅勤務を提案しなければなりません。新学期以降、公共交通機関の利用が大幅に増加しています。最後に、今週末にドキュメンタリー映画祭が開幕し、約100作品が上映されます。詳細については、間もなくお伝えします。",
+    questions: [
+      { questionFr: "Combien de jours de télétravail les entreprises devront-elles proposer ?", questionJa: "企業が提案すべきテレワークの日数は?", options: ["au moins deux par semaine", "aucun", "cinq par semaine", "un par mois"], correctAnswer: "au moins deux par semaine" },
+      { questionFr: "Qu'observe-t-on dans les transports en commun ?", questionJa: "公共交通機関で見られることは?", options: ["une forte hausse de la fréquentation", "une baisse", "une grève", "rien"], correctAnswer: "une forte hausse de la fréquentation" },
+      { questionFr: "Quel festival ouvre ce week-end ?", questionJa: "今週末に開幕する映画祭は?", options: ["le festival du film documentaire", "un festival de musique", "un salon du livre", "une foire"], correctAnswer: "le festival du film documentaire" }
+    ]
+  },
+  w10: {
+    titleFr: "Un débat à la radio", titleJa: "ラジオの討論",
+    textFr: "Bien que je comprenne votre point de vue, je ne le partage pas entièrement. Certes, la voiture individuelle pose de vrais problèmes en ville ; néanmoins, il serait injuste de pénaliser ceux qui n'ont pas d'alternative. Mon interlocuteur affirme qu'il faut tout interdire, mais je pense au contraire qu'il faut d'abord développer les transports. Nous sommes donc d'accord sur l'objectif, quoique en désaccord sur les moyens.",
+    textJa: "あなたの視点は理解できますが、完全に賛同するわけではありません。確かに、都市部で自家用車は本当の問題を引き起こします。それでも、代替手段のない人々を罰するのは不公平でしょう。対談相手はすべてを禁止すべきだと断言しますが、私はむしろ、まず交通機関を発展させるべきだと考えます。ですから、目標については同意していますが、手段については意見が分かれています。",
+    questions: [
+      { questionFr: "Que reconnaît l'orateur au sujet de la voiture en ville ?", questionJa: "話者が都市の車について認めていることは?", options: ["elle pose de vrais problèmes", "elle est parfaite", "elle n'existe pas", "elle est gratuite"], correctAnswer: "elle pose de vrais problèmes" },
+      { questionFr: "Que faut-il développer d'abord selon lui ?", questionJa: "彼によればまず発展させるべきものは?", options: ["les transports", "les parkings", "les autoroutes", "rien"], correctAnswer: "les transports" },
+      { questionFr: "Sur quoi les deux interlocuteurs sont-ils d'accord ?", questionJa: "2人の対談相手が同意していることは?", options: ["sur l'objectif", "sur les moyens", "sur rien", "sur tout"], correctAnswer: "sur l'objectif" }
+    ]
+  },
+  w11: {
+    titleFr: "Un discours persuasif", titleJa: "説得力のある演説",
+    textFr: "Mesdames, messieurs, jamais notre ville n'a connu un tel défi. Un défi, oui ; mais aussi une chance, une chance historique de nous réinventer. Que voulons-nous laisser à nos enfants ? Un héritage de courage ou un souvenir d'inaction ? Ensemble, nous pouvons agir. Ensemble, nous devons agir. Car l'avenir, mes amis, ne s'attend pas : il se construit.",
+    textJa: "皆様、私たちの街はかつてこのような挑戦を経験したことがありません。挑戦、そうです。しかし同時にチャンス、私たち自身を再創造する歴史的なチャンスでもあります。私たちは子どもたちに何を残したいのでしょうか?勇気の遺産か、無為の記憶か?共に、私たちは行動できます。共に、私たちは行動しなければなりません。なぜなら、皆さん、未来は待つものではなく、築くものだからです。",
+    questions: [
+      { questionFr: "Comment l'orateur présente-t-il le défi ?", questionJa: "話者は挑戦をどう提示しているか?", options: ["aussi comme une chance historique", "comme une catastrophe", "comme une routine", "comme une blague"], correctAnswer: "aussi comme une chance historique" },
+      { questionFr: "Quelle question pose-t-il au public ?", questionJa: "彼が聴衆に投げかける問いは?", options: ["ce que l'on veut laisser à nos enfants", "quel temps il fait", "combien ça coûte", "où déjeuner"], correctAnswer: "ce que l'on veut laisser à nos enfants" },
+      { questionFr: "Selon lui, l'avenir...", questionJa: "彼によれば、未来は…", options: ["se construit", "s'attend", "n'existe pas", "est écrit"], correctAnswer: "se construit" }
+    ]
+  },
+  w12: {
+    titleFr: "Une chronique de synthèse", titleJa: "総括のコラム",
+    textFr: "Dans notre chronique du mois, revenons sur trois tendances marquantes. D'abord, la presse a multiplié les titres condensés, si bien que l'information circule plus vite mais parfois moins précisément. Ensuite, les débats publics se sont durcis, bien que le fond reste souvent partagé. Enfin, l'art de convaincre revient au premier plan, non pour manipuler, mais pour éclairer. Trois signes, en somme, d'une société qui cherche encore son équilibre.",
+    textJa: "今月のコラムでは、3つの顕著な傾向を振り返りましょう。まず、報道は簡潔な見出しを増やし、その結果、情報はより速く、しかし時にはより不正確に流れています。次に、公的な議論は激しくなりましたが、本質はしばしば共有されたままです。最後に、説得の技術が再び前面に出ています。操作するためではなく、明らかにするためです。要するに、まだ均衡を探している社会の3つの兆候です。",
+    questions: [
+      { questionFr: "Quel effet ont les titres condensés ?", questionJa: "簡潔な見出しの効果は?", options: ["l'information circule plus vite mais moins précisément", "elle disparaît", "elle devient parfaite", "rien ne change"], correctAnswer: "l'information circule plus vite mais moins précisément" },
+      { questionFr: "Comment sont devenus les débats publics ?", questionJa: "公的な議論はどうなったか?", options: ["plus durs", "plus doux", "inexistants", "silencieux"], correctAnswer: "plus durs" },
+      { questionFr: "Dans quel but l'art de convaincre revient-il ?", questionJa: "説得の技術は何のために戻ってきたか?", options: ["pour éclairer, non pour manipuler", "pour manipuler", "pour amuser", "pour vendre"], correctAnswer: "pour éclairer, non pour manipuler" }
+    ]
+  },
+  w13: {
+    titleFr: "Deux messages vocaux", titleJa: "2つの音声メッセージ",
+    textFr: "Premier message : « Salut, c'est moi ! Bon, j'ai un petit souci, je vais avoir un peu de retard, tu me gardes une place ? Merci, à tout à l'heure ! » Deuxième message : « Bonjour, je me permets de vous contacter au sujet de notre rendez-vous. En raison d'un imprévu, je serais susceptible d'arriver avec quelques minutes de retard. Je vous prie de bien vouloir m'en excuser. » Deux messages, deux registres, pour une même situation.",
+    textJa: "1つ目のメッセージ:「やあ、私だよ!ちょっと困ったことがあって、少し遅れそうなんだ、席を取っておいてくれる?ありがとう、後でね!」2つ目のメッセージ:「こんにちは、お約束の件でご連絡いたします。不測の事態により、数分遅れて到着する可能性がございます。何卒ご容赦くださいますようお願い申し上げます。」同じ状況に対する、2つのメッセージ、2つのレジスターです。",
+    questions: [
+      { questionFr: "Quel registre utilise le premier message ?", questionJa: "1つ目のメッセージのレジスターは?", options: ["familier", "soutenu", "administratif", "juridique"], correctAnswer: "familier" },
+      { questionFr: "Que exprime le second message ?", questionJa: "2つ目のメッセージが表すことは?", options: ["une excuse en registre soutenu", "une blague", "une menace", "une commande"], correctAnswer: "une excuse en registre soutenu" },
+      { questionFr: "Les deux messages concernent...", questionJa: "2つのメッセージが関係するのは…", options: ["une même situation", "deux personnes différentes", "deux villes", "deux langues"], correctAnswer: "une même situation" }
+    ]
+  },
+  w14: {
+    titleFr: "Une émission scientifique", titleJa: "科学番組",
+    textFr: "Bonjour et bienvenue dans notre émission. Aujourd'hui, nous parlons du sommeil. Selon une étude récente, dormir moins de six heures par nuit augmenterait, à long terme, les risques de fatigue chronique. Étant donné que nos rythmes de vie s'accélèrent, de plus en plus de personnes sont concernées. Les chercheurs restent prudents : il semblerait que la qualité du sommeil compte autant que sa durée. Nous en discuterons avec notre invitée dans quelques minutes.",
+    textJa: "こんにちは、番組へようこそ。今日は睡眠について話します。最近の研究によれば、一晩に6時間未満の睡眠は、長期的には慢性的な疲労のリスクを高める可能性があります。私たちの生活リズムが加速していることを考えると、ますます多くの人が関係しています。研究者たちは慎重です:睡眠の質は、その長さと同じくらい重要であるようです。数分後にゲストと共に議論します。",
+    questions: [
+      { questionFr: "Que dit l'étude sur le fait de dormir moins de six heures ?", questionJa: "6時間未満の睡眠について研究が言っていることは?", options: ["cela augmenterait les risques de fatigue chronique", "cela n'a aucun effet", "cela améliore la santé", "cela fait grandir"], correctAnswer: "cela augmenterait les risques de fatigue chronique" },
+      { questionFr: "Pourquoi de plus en plus de personnes sont-elles concernées ?", questionJa: "ますます多くの人が関係している理由は?", options: ["nos rythmes de vie s'accélèrent", "il fait plus chaud", "les nuits raccourcissent", "on dort trop"], correctAnswer: "nos rythmes de vie s'accélèrent" },
+      { questionFr: "Qu'est-ce qui compterait autant que la durée du sommeil ?", questionJa: "睡眠の長さと同じくらい重要なものは?", options: ["sa qualité", "son prix", "sa couleur", "son bruit"], correctAnswer: "sa qualité" }
+    ]
+  },
+  w15: {
+    titleFr: "Une chronique économique", titleJa: "経済コラム",
+    textFr: "Un mot d'économie ce matin. Les prix de l'énergie ont légèrement baissé le mois dernier, ce qui a soulagé de nombreux ménages. Cependant, les experts préviennent que cette baisse pourrait n'être que temporaire. Si les tensions internationales s'aggravaient, les prix repartiraient sans doute à la hausse. Il est donc conseillé, dans une certaine mesure, de rester prudent dans ses dépenses. Nous suivrons l'évolution de cette situation la semaine prochaine.",
+    textJa: "今朝は経済の話題を一言。エネルギー価格は先月わずかに下がり、多くの家庭を安心させました。しかし、専門家たちは、この下落は一時的なものにすぎないかもしれないと警告しています。国際的な緊張が悪化すれば、価格はおそらく再び上昇するでしょう。したがって、ある程度は、支出に慎重であることが勧められます。来週、この状況の推移を追います。",
+    questions: [
+      { questionFr: "Qu'ont fait les prix de l'énergie le mois dernier ?", questionJa: "先月エネルギー価格はどうなったか?", options: ["ils ont légèrement baissé", "ils ont doublé", "ils ont disparu", "ils n'ont pas bougé"], correctAnswer: "ils ont légèrement baissé" },
+      { questionFr: "Que pourrait-il se passer si les tensions s'aggravaient ?", questionJa: "緊張が悪化したら何が起こりうるか?", options: ["les prix repartiraient à la hausse", "tout deviendrait gratuit", "rien", "les prix disparaîtraient"], correctAnswer: "les prix repartiraient à la hausse" },
+      { questionFr: "Que conseille-t-on aux ménages ?", questionJa: "家庭に勧められていることは?", options: ["rester prudents dans leurs dépenses", "dépenser sans compter", "ne rien acheter", "emprunter beaucoup"], correctAnswer: "rester prudents dans leurs dépenses" }
+    ]
+  },
+  w16: {
+    titleFr: "Un bilan du trimestre", titleJa: "四半期の総括",
+    textFr: "Pour clore ce trimestre, résumons l'essentiel. Sur le plan du langage, nous avons vu combien le registre choisi change la portée d'un message. Étant donné que la communication devient plus rapide, savoir adapter son ton est devenu essentiel. Si nous avions négligé ces nuances, bien des malentendus auraient pu survenir. En économie comme en sciences, une même règle s'impose : la clarté sans la simplification excessive. Voilà, en somme, le fil conducteur de ces dernières semaines.",
+    textJa: "この四半期を締めくくるため、要点をまとめましょう。言語の面では、選ばれたレジスターがメッセージの影響力をどれほど変えるかを見ました。コミュニケーションがより速くなっていることを考えると、口調を調整する術を知ることが不可欠になりました。これらのニュアンスを軽視していたら、多くの誤解が生じ得たでしょう。経済でも科学でも、同じ規則が課されます:過度の単純化のない明確さです。要するに、これがここ数週間の共通の筋道です。",
+    questions: [
+      { questionFr: "Qu'est-ce qui change la portée d'un message ?", questionJa: "メッセージの影響力を変えるものは?", options: ["le registre choisi", "la couleur du papier", "l'heure", "le lieu"], correctAnswer: "le registre choisi" },
+      { questionFr: "Pourquoi savoir adapter son ton est-il essentiel ?", questionJa: "口調を調整する術が不可欠な理由は?", options: ["la communication devient plus rapide", "il fait froid", "personne n'écoute", "c'est amusant"], correctAnswer: "la communication devient plus rapide" },
+      { questionFr: "Quelle règle s'impose en économie comme en sciences ?", questionJa: "経済でも科学でも課される規則は?", options: ["la clarté sans simplification excessive", "toujours simplifier", "ne jamais expliquer", "compliquer"], correctAnswer: "la clarté sans simplification excessive" }
+    ]
+  },
+  w17: {
+    titleFr: "Une annonce environnementale", titleJa: "環境に関するお知らせ",
+    textFr: "Chers habitants, à partir du mois prochain, la collecte des déchets évoluera dans notre commune. Bien que ce changement demande un effort d'adaptation, il permettra de recycler davantage. Tout en conservant le ramassage habituel, nous ajouterons un bac dédié au compost. Malgré tout, la réussite dépendra de la participation de chacun. Nous comptons sur vous pour faire de ce geste une nouvelle habitude collective.",
+    textJa: "住民の皆様、来月から、私たちの自治体でゴミ収集が変わります。この変更は適応の努力を必要としますが、より多くをリサイクルすることを可能にします。通常の収集を維持しながら、堆肥専用の容器を追加します。それでも、成功は各人の参加にかかっています。この行動を新しい集団的な習慣にするため、皆様を頼りにしています。",
+    questions: [
+      { questionFr: "Qu'est-ce qui évoluera le mois prochain ?", questionJa: "来月変わるものは?", options: ["la collecte des déchets", "les impôts", "les horaires des bus", "le nom de la ville"], correctAnswer: "la collecte des déchets" },
+      { questionFr: "Quel bac sera ajouté ?", questionJa: "追加される容器は?", options: ["un bac dédié au compost", "un bac à jouets", "un bac à eau", "aucun"], correctAnswer: "un bac dédié au compost" },
+      { questionFr: "De quoi dépendra la réussite ?", questionJa: "成功は何にかかっているか?", options: ["la participation de chacun", "la météo", "le budget de l'État", "la chance"], correctAnswer: "la participation de chacun" }
+    ]
+  },
+  w18: {
+    titleFr: "Un point sur l'actualité politique", titleJa: "政治ニュースのまとめ",
+    textFr: "Voici le point politique de la semaine. Le gouvernement a annoncé qu'il présenterait sa réforme au Parlement avant l'été. Le porte-parole a précisé que le texte serait d'abord examiné par l'Assemblée nationale. De son côté, l'opposition a déclaré qu'elle demanderait un débat approfondi. Selon plusieurs sources, les discussions s'annoncent longues. Nous suivrons, bien entendu, chaque étape de ce processus.",
+    textJa: "今週の政治のまとめです。政府は、夏前に改革を議会に提出すると発表しました。広報担当者は、その法文がまず国民議会で審議されると明言しました。一方、反対派は、掘り下げた議論を要求すると宣言しました。複数の情報源によれば、議論は長くなる見込みです。もちろん、この過程の各段階を追っていきます。",
+    questions: [
+      { questionFr: "Quand le gouvernement présentera-t-il sa réforme ?", questionJa: "政府が改革を提出するのは?", options: ["avant l'été", "dans dix ans", "jamais", "hier"], correctAnswer: "avant l'été" },
+      { questionFr: "Qui examinera le texte en premier ?", questionJa: "最初に法文を審議するのは?", options: ["l'Assemblée nationale", "le maire", "les citoyens", "personne"], correctAnswer: "l'Assemblée nationale" },
+      { questionFr: "Qu'a déclaré l'opposition ?", questionJa: "反対派が宣言したことは?", options: ["qu'elle demanderait un débat approfondi", "qu'elle approuvait tout", "qu'elle partait", "rien"], correctAnswer: "qu'elle demanderait un débat approfondi" }
+    ]
+  },
+  w19: {
+    titleFr: "Une visite guidée au musée", titleJa: "美術館のガイドツアー",
+    textFr: "Bienvenue au musée. La toile devant laquelle nous nous trouvons date de la fin du dix-neuvième siècle. Ce à quoi l'artiste tenait, c'était de saisir la lumière plutôt que le détail. Observez la manière dont les couleurs se répondent. Ce dont peu de visiteurs se rendent compte, c'est que cette œuvre a été peinte en plein air, en quelques heures seulement. Nous poursuivrons la visite dans la salle suivante.",
+    textJa: "美術館へようこそ。私たちの目の前にある絵画は19世紀末のものです。この芸術家が大切にしていたのは、細部よりも光を捉えることでした。色彩がどのように響き合っているかを観察してください。ほとんどの訪問者が気づかないのは、この作品が屋外で、わずか数時間で描かれたということです。次の部屋でツアーを続けます。",
+    questions: [
+      { questionFr: "De quand date la toile ?", questionJa: "その絵画はいつのものか?", options: ["de la fin du dix-neuvième siècle", "d'hier", "du Moyen Âge", "de l'an 2000"], correctAnswer: "de la fin du dix-neuvième siècle" },
+      { questionFr: "À quoi l'artiste tenait-il ?", questionJa: "芸術家が大切にしていたことは?", options: ["saisir la lumière", "peindre chaque détail", "utiliser du noir", "aller vite"], correctAnswer: "saisir la lumière" },
+      { questionFr: "Qu'ignorent la plupart des visiteurs ?", questionJa: "ほとんどの訪問者が知らないことは?", options: ["l'œuvre a été peinte en plein air en quelques heures", "le prix", "le nom du musée", "l'heure"], correctAnswer: "l'œuvre a été peinte en plein air en quelques heures" }
+    ]
+  },
+  w20: {
+    titleFr: "Un compte rendu de réunion", titleJa: "会議の報告",
+    textFr: "Merci à tous pour votre présence. Je vous rappelle les décisions prises. Bien que les avis aient divergé, un projet mixte a été retenu. Le responsable a annoncé que les travaux commenceraient au printemps. Tout en tenant compte des remarques des habitants, la mairie a confirmé qu'un espace vert serait préservé. Ce sur quoi tout le monde s'accorde, c'est la nécessité d'informer régulièrement le public. La prochaine réunion aura lieu dans un mois.",
+    textJa: "ご出席ありがとうございます。決定事項を改めてお伝えします。意見は分かれましたが、混合的な計画が採用されました。担当者は、工事が春に始まると発表しました。住民の意見を考慮しつつ、市役所は緑地が保存されると確認しました。皆が同意していることは、公衆に定期的に情報を伝える必要性です。次回の会議は1ヶ月後に行われます。",
+    questions: [
+      { questionFr: "Quel projet a été retenu ?", questionJa: "採用された計画は?", options: ["un projet mixte", "aucun projet", "une usine", "un parking seul"], correctAnswer: "un projet mixte" },
+      { questionFr: "Que sera-t-il préservé ?", questionJa: "保存されるものは?", options: ["un espace vert", "un parking", "une usine", "rien"], correctAnswer: "un espace vert" },
+      { questionFr: "Sur quoi tout le monde s'accorde-t-il ?", questionJa: "皆が同意していることは?", options: ["informer régulièrement le public", "tout arrêter", "ne rien dire", "déménager"], correctAnswer: "informer régulièrement le public" }
+    ]
+  },
+  w21: {
+    titleFr: "Une capsule de philosophie", titleJa: "哲学の小話",
+    textFr: "Question du jour : sommes-nous vraiment libres de nos choix ? Il n'est pas certain que la liberté totale existe. Je doute, en effet, que nos décisions échappent entièrement à notre éducation et à notre environnement. Pourtant, il serait excessif d'affirmer que nous ne décidons de rien. La vérité se trouve sans doute entre les deux. Penser par soi-même, c'est déjà exercer une part de liberté.",
+    textJa: "今日の問い:私たちは自分の選択において本当に自由でしょうか?完全な自由が存在するかどうかは確かではありません。実際、私たちの決定が教育や環境から完全に逃れているとは思えません。しかし、私たちが何も決めていないと断言するのは行き過ぎでしょう。真実はおそらく両者の間にあります。自分で考えることは、すでに自由の一部を行使することなのです。",
+    questions: [
+      { questionFr: "De quoi doute l'orateur ?", questionJa: "話者が疑っていることは?", options: ["que nos décisions échappent à notre éducation", "que le jour existe", "que la philosophie soit utile", "que l'on parle"], correctAnswer: "que nos décisions échappent à notre éducation" },
+      { questionFr: "Que serait-il excessif d'affirmer ?", questionJa: "断言するのは行き過ぎなことは?", options: ["que nous ne décidons de rien", "que nous existons", "qu'il fait jour", "que la liberté compte"], correctAnswer: "que nous ne décidons de rien" },
+      { questionFr: "Qu'est-ce qu'exercer une part de liberté ?", questionJa: "自由の一部を行使することとは?", options: ["penser par soi-même", "suivre les autres", "ne rien faire", "obéir"], correctAnswer: "penser par soi-même" }
+    ]
+  },
+  w22: {
+    titleFr: "Un récit historique raconté", titleJa: "語られる歴史の物語",
+    textFr: "Écoutez cette page d'histoire. Au début du siècle, la ville avait déjà connu une longue période de prospérité. Puis la grande usine ferma, et beaucoup d'habitants durent partir. Ceux qui restèrent avaient tout misé sur cette industrie unique. Avec le recul, les historiens expliquent que cette dépendance avait fragilisé toute la région. Ce passé, aujourd'hui encore, éclaire les choix économiques du présent.",
+    textJa: "この歴史の一ページを聞いてください。世紀の初め、その町はすでに長い繁栄の時期を経験していました。その後、大きな工場が閉鎖し、多くの住民が去らなければなりませんでした。残った人々は、この唯一の産業にすべてを賭けていました。後から振り返って、歴史家たちは、この依存が地域全体を脆弱にしていたと説明します。この過去は、今日でも、現在の経済的な選択を照らしています。",
+    questions: [
+      { questionFr: "Qu'avait connu la ville au début du siècle ?", questionJa: "世紀の初めに町が経験していたことは?", options: ["une longue période de prospérité", "une guerre", "rien", "un festival"], correctAnswer: "une longue période de prospérité" },
+      { questionFr: "Qu'avait fragilisé la région selon les historiens ?", questionJa: "歴史家によれば地域を脆弱にしたものは?", options: ["la dépendance à une industrie unique", "le climat", "le tourisme", "les fêtes"], correctAnswer: "la dépendance à une industrie unique" },
+      { questionFr: "Que fait ce passé aujourd'hui encore ?", questionJa: "この過去が今日でもすることは?", options: ["il éclaire les choix économiques du présent", "il fait pleuvoir", "il n'a aucun effet", "il divise les familles"], correctAnswer: "il éclaire les choix économiques du présent" }
+    ]
+  },
+  w23: {
+    titleFr: "Un conseil de santé", titleJa: "健康アドバイス",
+    textFr: "Chers auditeurs, un conseil santé aujourd'hui. Sauf avis contraire de votre médecin, une activité physique régulière reste l'un des meilleurs réflexes. Il ne s'agit que de bouger un peu chaque jour : marcher, monter les escaliers, jardiner. À moins d'une contre-indication précise, ces gestes simples améliorent nettement le bien-être. Bien entendu, chaque cas est particulier, et il vaut toujours mieux demander conseil à un professionnel.",
+    textJa: "リスナーの皆様、今日は健康アドバイスです。医師の反対の意見がない限り、定期的な運動は最良の習慣の一つであり続けます。それは毎日少し体を動かすだけのことです:歩く、階段を上る、庭仕事をする。特定の禁忌がない限り、これらの簡単な行動は明らかに健康を改善します。もちろん、それぞれの場合は特別であり、専門家に助言を求める方が常に良いのです。",
+    questions: [
+      { questionFr: "Quel réflexe est recommandé ?", questionJa: "勧められている習慣は?", options: ["une activité physique régulière", "dormir toute la journée", "ne rien faire", "manger plus"], correctAnswer: "une activité physique régulière" },
+      { questionFr: "En quoi consiste ce conseil ?", questionJa: "このアドバイスの内容は?", options: ["bouger un peu chaque jour", "courir un marathon", "rester assis", "arrêter le sport"], correctAnswer: "bouger un peu chaque jour" },
+      { questionFr: "Que vaut-il toujours mieux faire ?", questionJa: "常にした方が良いことは?", options: ["demander conseil à un professionnel", "ignorer les médecins", "décider seul", "attendre"], correctAnswer: "demander conseil à un professionnel" }
+    ]
+  },
+  w24: {
+    titleFr: "Une table ronde", titleJa: "円卓討論",
+    textFr: "Merci de nous rejoindre pour cette table ronde. Notre question : faut-il fixer des limites au progrès ? Une intervenante rappelle qu'il n'est pas certain que toute avancée soit un bien. Un autre nuance : le progrès ne devrait rencontrer de limites que lorsque la dignité humaine est en jeu. À moins qu'un cadre clair ne soit posé, disent-ils, certaines dérives deviennent possibles. Tous s'accordent pourtant sur un point : l'éthique n'est pas un frein, mais une boussole.",
+    textJa: "この円卓討論にご参加いただきありがとうございます。私たちの問い:進歩に限界を設けるべきか?ある登壇者は、すべての進歩が善であるかどうかは確かではないと改めて述べます。別の人はニュアンスをつけます:進歩は、人間の尊厳が問われるときにのみ限界に出会うべきだと。明確な枠組みが設けられない限り、彼らは、ある種の逸脱が可能になると言います。しかし、全員が一点で一致します:倫理は歯止めではなく、羅針盤である、と。",
+    questions: [
+      { questionFr: "Quelle est la question de la table ronde ?", questionJa: "円卓討論の問いは?", options: ["faut-il fixer des limites au progrès", "quel temps fera-t-il", "où déjeuner", "quel prix"], correctAnswer: "faut-il fixer des limites au progrès" },
+      { questionFr: "Quand le progrès devrait-il rencontrer des limites ?", questionJa: "進歩が限界に出会うべきときは?", options: ["quand la dignité humaine est en jeu", "jamais", "toujours", "au hasard"], correctAnswer: "quand la dignité humaine est en jeu" },
+      { questionFr: "À quoi comparent-ils l'éthique ?", questionJa: "彼らは倫理を何にたとえているか?", options: ["à une boussole", "à un frein", "à un mur", "à une horloge"], correctAnswer: "à une boussole" }
+    ]
+  },
+  w25: {
+    titleFr: "Un carnet de voyage", titleJa: "旅日記",
+    textFr: "Jour douze de mon voyage. À travers ce séjour, j'ai appris bien plus que la langue. Au sein d'une famille qui m'a accueilli, j'ai découvert des habitudes très différentes des miennes. En dépit de quelques malentendus, nous avons fini par nous comprendre. Mon regard à l'égard de ce pays a complètement changé. Je repars avec le sentiment d'avoir, un peu, élargi mes horizons.",
+    textJa: "旅の12日目。この滞在を通して、私は言語以上のものを学びました。私を迎え入れてくれた家族の中で、自分とは非常に異なる習慣を発見しました。いくつかの誤解にもかかわらず、私たちは結局理解し合えるようになりました。この国に対する私の見方は完全に変わりました。少しばかり視野を広げたという感覚とともに、私は帰ります。",
+    questions: [
+      { questionFr: "Qu'a appris le voyageur à travers ce séjour ?", questionJa: "旅行者がこの滞在を通して学んだことは?", options: ["bien plus que la langue", "seulement la langue", "rien", "à cuisiner"], correctAnswer: "bien plus que la langue" },
+      { questionFr: "Qu'a-t-il découvert au sein de la famille ?", questionJa: "家族の中で彼が発見したことは?", options: ["des habitudes très différentes", "sa propre langue", "un travail", "un musée"], correctAnswer: "des habitudes très différentes" },
+      { questionFr: "Comment repart-il ?", questionJa: "彼はどんな気持ちで帰るか?", options: ["avec le sentiment d'avoir élargi ses horizons", "déçu", "en colère", "sans rien apprendre"], correctAnswer: "avec le sentiment d'avoir élargi ses horizons" }
+    ]
+  },
+  w26: {
+    titleFr: "Une chronique sur les médias", titleJa: "メディアについてのコラム",
+    textFr: "Attention à l'information que vous partagez. La publication rapide d'une nouvelle ne garantit pas son exactitude. Il semblerait que certaines rumeurs se répandent plus vite que les faits vérifiés. Avant de relayer une information, prenez le temps d'en identifier la source. Sous prétexte d'informer, certains sites diffusent en réalité de fausses nouvelles. L'esprit critique, exercé avec rigueur, reste votre meilleure protection.",
+    textJa: "共有する情報に注意してください。ニュースの迅速な掲載は、その正確さを保証しません。一部の噂は、確認された事実よりも速く広まるようです。情報を広める前に、その情報源を特定する時間を取ってください。情報を伝えるという口実で、一部のサイトは実際には偽ニュースを流しています。厳密に行使される批判的思考が、あなたの最良の保護であり続けます。",
+    questions: [
+      { questionFr: "Que ne garantit pas la publication rapide ?", questionJa: "迅速な掲載が保証しないものは?", options: ["l'exactitude de la nouvelle", "sa longueur", "son titre", "sa langue"], correctAnswer: "l'exactitude de la nouvelle" },
+      { questionFr: "Que faut-il faire avant de relayer une information ?", questionJa: "情報を広める前にすべきことは?", options: ["identifier la source", "la partager vite", "l'ignorer", "la modifier"], correctAnswer: "identifier la source" },
+      { questionFr: "Quelle est la meilleure protection ?", questionJa: "最良の保護は?", options: ["l'esprit critique exercé avec rigueur", "la vitesse", "le silence", "la colère"], correctAnswer: "l'esprit critique exercé avec rigueur" }
+    ]
+  },
+  w27: {
+    titleFr: "Une lecture commentée", titleJa: "注釈付きの朗読",
+    textFr: "Écoutons ce court extrait, puis commentons-le. « La ville dormait, indifférente, sous un ciel de cendre. » Remarquez la métaphore du ciel de cendre, qui installe d'emblée une atmosphère pesante. Le mot « indifférente » personnifie la ville, comme si elle nous tournait le dos. Ce choix stylistique, loin d'être décoratif, prépare le ton mélancolique du récit. Toute la force du texte tient dans ces quelques mots.",
+    textJa: "この短い一節を聞いて、それから注釈をつけましょう。「街は無関心に、灰色の空の下で眠っていた。」灰色の空という隠喩に注目してください。それは最初から重苦しい雰囲気を作り出します。「無関心な」という言葉は街を擬人化し、まるで私たちに背を向けているかのようです。この文体上の選択は、装飾的どころか、物語の憂鬱な調子を準備しています。文章のすべての力が、このわずかな言葉に宿っています。",
+    questions: [
+      { questionFr: "Quelle figure installe une atmosphère pesante ?", questionJa: "重苦しい雰囲気を作り出す技法は?", options: ["la métaphore du ciel de cendre", "une liste", "un chiffre", "une date"], correctAnswer: "la métaphore du ciel de cendre" },
+      { questionFr: "Que fait le mot « indifférente » ?", questionJa: "「無関心な」という言葉がすることは?", options: ["il personnifie la ville", "il compte les habitants", "il donne l'heure", "il décrit la météo exacte"], correctAnswer: "il personnifie la ville" },
+      { questionFr: "Que prépare ce choix stylistique ?", questionJa: "この文体上の選択が準備するものは?", options: ["le ton mélancolique du récit", "une recette", "une publicité", "un débat"], correctAnswer: "le ton mélancolique du récit" }
+    ]
+  },
+  w28: {
+    titleFr: "Un mot de la fin", titleJa: "締めくくりの言葉",
+    textFr: "Nous voici au terme de ce parcours. À travers ces semaines, vous avez exploré des sujets variés, du travail à la philosophie, en dépit parfois de la difficulté. Bien que le chemin ait été long, chaque étape a consolidé vos acquis. Ce dont vous pouvez être fiers, c'est d'avoir persévéré. Apprendre une langue, au fond, c'est apprendre à voir le monde autrement. Continuez, à votre rythme : l'essentiel est de ne jamais cesser d'écouter et de lire.",
+    textJa: "私たちはこの道のりの終わりに来ました。これらの週を通して、皆さんは仕事から哲学まで、時には困難にもかかわらず、様々なテーマを探求しました。道のりは長かったにもかかわらず、それぞれの段階が皆さんの習得を定着させました。皆さんが誇りに思えるのは、粘り強く続けたことです。言語を学ぶことは、結局、世界を別の形で見ることを学ぶことです。ご自分のペースで続けてください:大切なのは、聞くことと読むことを決してやめないことです。",
+    questions: [
+      { questionFr: "Qu'avez-vous exploré à travers ces semaines ?", questionJa: "これらの週を通して探求したものは?", options: ["des sujets variés, du travail à la philosophie", "un seul sujet", "rien", "la cuisine"], correctAnswer: "des sujets variés, du travail à la philosophie" },
+      { questionFr: "De quoi peut-on être fiers ?", questionJa: "誇りに思えることは?", options: ["d'avoir persévéré", "d'avoir abandonné", "d'être allé vite", "de rien"], correctAnswer: "d'avoir persévéré" },
+      { questionFr: "Quel est l'essentiel selon ce mot de la fin ?", questionJa: "この締めくくりの言葉によれば大切なことは?", options: ["ne jamais cesser d'écouter et de lire", "tout arrêter", "oublier", "recommencer à zéro"], correctAnswer: "ne jamais cesser d'écouter et de lire" }
+    ]
   }
 };
 
@@ -4707,6 +4907,186 @@ const WRITING_PROMPTS = {
     guidanceJa: "構成:謝罪、簡単な説明、具体的な解決策、最後の丁寧な言葉。",
     modelAnswerFr: "Madame, Monsieur,\n\nNous vous prions de nous excuser pour le retard de votre commande. Celui-ci est dû à un problème logistique exceptionnel. Nous voudrions vous proposer un remboursement des frais de livraison, ainsi qu'une réduction de 10 % sur votre prochaine commande. Il serait également possible de suivre votre colis en temps réel via ce lien.\n\nNous restons à votre disposition pour toute question.\n\nCordialement",
     modelAnswerJa: "お客様、\n\nご注文の遅延についてお詫び申し上げます。これは例外的な物流上の問題によるものです。配送料の返金と、次回のご注文における10%の割引をご提案させていただきたいと思います。また、こちらのリンクからリアルタイムで荷物を追跡することも可能です。\n\nご質問がございましたらいつでもご連絡ください。\n\n敬具"
+  },
+  w9: {
+    titleFr: "Réécrire en style journalistique", titleJa: "報道の文体で書き直す",
+    promptFr: "Transformez ces deux phrases en titres de presse concis grâce à la nominalisation : « Le gouvernement a annoncé une réforme » et « Les prix ont augmenté rapidement ». Puis rédigez un court chapeau de 3-4 phrases présentant l'information.",
+    promptJa: "名詞化を使って、次の2文を簡潔な報道の見出しに変えてください:「Le gouvernement a annoncé une réforme」「Les prix ont augmenté rapidement」。次に、その情報を提示する3〜4文の短いリード文を書いてください。",
+    guidanceFr: "Pour le titre, transformez le verbe en nom (annoncer → annonce). Le chapeau répond aux questions : qui, quoi, quand, pourquoi.",
+    guidanceJa: "見出しでは動詞を名詞にします(annoncer → annonce)。リード文は、誰が、何を、いつ、なぜに答えます。",
+    modelAnswerFr: "Titres : « Annonce d'une réforme par le gouvernement » ; « Hausse rapide des prix ».\n\nLe gouvernement a présenté hier une réforme attendue depuis plusieurs mois. Cette annonce intervient dans un contexte de hausse rapide des prix, qui inquiète de nombreux ménages. Selon plusieurs sources, le texte sera examiné au Parlement avant l'été. Les réactions, déjà nombreuses, s'annoncent contrastées.",
+    modelAnswerJa: "見出し:「政府による改革の発表」「価格の急速な上昇」。\n\n政府は昨日、数ヶ月前から待たれていた改革を発表した。この発表は、多くの家庭を不安にさせている価格の急速な上昇という文脈の中で行われた。複数の情報源によれば、その法文は夏前に議会で審議される。すでに多くの反応があり、意見は分かれる見込みである。"
+  },
+  w10: {
+    titleFr: "Argumenter avec concession", titleJa: "譲歩を使って論じる",
+    promptFr: "Rédigez un paragraphe (5-6 phrases) répondant à la question : « Faut-il limiter la voiture en ville ? » Utilisez au moins une concession (bien que / quoique + subjonctif) et un connecteur d'opposition (néanmoins, en revanche).",
+    promptJa: "「都市部で車を制限すべきか?」という問いに答える段落(5〜6文)を書いてください。譲歩(bien que / quoique + 接続法)を少なくとも1つ、そして対立の接続語(néanmoins, en revanche)を使いましょう。",
+    guidanceFr: "Reconnaissez d'abord l'argument adverse (concession), puis introduisez votre position avec un connecteur d'opposition.",
+    guidanceJa: "まず反対の論拠を認め(譲歩)、次に対立の接続語で自分の立場を導入しましょう。",
+    modelAnswerFr: "Bien que la voiture individuelle offre une réelle liberté de déplacement, son usage massif pose de graves problèmes en ville. La pollution et les embouteillages nuisent à la qualité de vie ; néanmoins, il serait injuste de pénaliser ceux qui n'ont pas d'alternative. Quoique les transports en commun se soient améliorés, ils restent insuffisants dans certaines zones. En revanche, développer les pistes cyclables et les lignes de bus me paraît une solution plus équitable. Il ne s'agit donc pas d'interdire, mais d'offrir de vraies alternatives.",
+    modelAnswerJa: "自家用車は本当の移動の自由を提供するにもかかわらず、その大量の使用は都市部で深刻な問題を引き起こす。汚染と渋滞は生活の質を損なう。それでも、代替手段のない人々を罰するのは不公平だろう。公共交通機関は改善されたとはいえ、一部の地域では依然として不十分である。一方で、自転車道やバス路線を発展させることは、より公平な解決策だと私には思える。したがって、禁止するのではなく、本当の代替手段を提供することが問題なのである。"
+  },
+  w11: {
+    titleFr: "Rédiger un court discours persuasif", titleJa: "短い説得の演説を書く",
+    promptFr: "Rédigez un court discours (5-6 phrases) pour convaincre votre quartier de participer à un projet commun (jardin partagé, nettoyage, fête). Utilisez au moins une mise en relief (c'est... qui / ce que... c'est) et une question rhétorique.",
+    promptJa: "共同プロジェクト(共同菜園、清掃、お祭り)への参加を近所の人に呼びかける短い演説(5〜6文)を書いてください。強調構文(c'est... qui / ce que... c'est)を少なくとも1つ、そして修辞疑問を使いましょう。",
+    guidanceFr: "Interpellez l'auditoire, mettez en valeur l'idée clé par une tournure emphatique, terminez par un appel à l'action.",
+    guidanceJa: "聴衆に呼びかけ、強調構文で核心の考えを際立たせ、行動への呼びかけで締めくくりましょう。",
+    modelAnswerFr: "Chers voisins, qu'attendons-nous pour agir ensemble ? Ce dont notre quartier a besoin, c'est d'un lieu qui nous rassemble. C'est ce jardin partagé qui pourra devenir ce point de rencontre. Imaginez : des légumes cultivés par tous, des moments d'échange, des sourires retrouvés. N'est-ce pas là ce qui donne du sens à la vie de quartier ? Rejoignez-nous : ensemble, nous pouvons faire de cette idée une réalité.",
+    modelAnswerJa: "親愛なる隣人の皆さん、共に行動するのを何を待っているのでしょうか?私たちの地区に必要なのは、私たちを集める場所です。その集いの場になり得るのは、この共同菜園です。想像してください:みんなで育てる野菜、交流の時間、取り戻された笑顔を。それこそが地区の生活に意味を与えるものではないでしょうか?私たちに加わってください:共に、この考えを現実にできるのです。"
+  },
+  w12: {
+    titleFr: "Synthèse du trimestre", titleJa: "四半期の総括",
+    promptFr: "Rédigez une synthèse (6-8 phrases) résumant ce que vous avez appris ce trimestre sur le style journalistique, l'argumentation et la persuasion. Utilisez la nominalisation, une concession et une mise en relief.",
+    promptJa: "報道の文体、論証、説得についてこの四半期に学んだことをまとめる総括(6〜8文)を書いてください。名詞化、譲歩、強調構文を使いましょう。",
+    guidanceFr: "Organisez votre synthèse en trois temps (style, argumentation, persuasion) et concluez par ce que vous en retenez.",
+    guidanceJa: "総括を3つの段階(文体、論証、説得)に構成し、そこから学んだことで締めくくりましょう。",
+    modelAnswerFr: "Ce trimestre m'a permis de mieux comprendre la fabrique de l'information et du discours. La découverte de la nominalisation, par exemple, a éclairé la construction des titres de presse. Bien que ces procédés rendent l'information plus dense, ils exigent un lecteur attentif. Ce que j'ai surtout appris, c'est à argumenter avec nuance, en reconnaissant les objections plutôt qu'en les ignorant. La concession, notamment, s'est révélée un outil précieux. Enfin, l'étude de la persuasion m'a montré que convaincre n'est pas manipuler : c'est éclairer. C'est cette rigueur, au fond, que je retiendrai le plus.",
+    modelAnswerJa: "この四半期は、情報と言説の作られ方をよりよく理解させてくれた。例えば名詞化の発見は、報道の見出しの構成を明らかにした。これらの手法は情報をより濃密にするにもかかわらず、注意深い読者を要求する。私が特に学んだのは、異議を無視するのではなく認めながら、ニュアンスをもって論じることである。とりわけ譲歩は、貴重な道具であることが分かった。最後に、説得の研究は、納得させることは操作することではなく、明らかにすることだと示してくれた。結局、私が最も心に留めるのは、この厳密さである。"
+  },
+  w13: {
+    titleFr: "Reformuler dans trois registres", titleJa: "3つのレジスターで言い換える",
+    promptFr: "Écrivez le même message — annoncer un léger retard à un rendez-vous — dans trois registres différents : familier (à un ami), courant (à un collègue) et soutenu (à un supérieur). Une à deux phrases par registre.",
+    promptJa: "同じメッセージ — 約束に少し遅れることを伝える — を3つの異なるレジスターで書いてください:くだけた(友人へ)、標準的(同僚へ)、格式ある(上司へ)。各レジスター1〜2文で。",
+    guidanceFr: "Faites varier le vocabulaire, la syntaxe et les formules de politesse selon le destinataire.",
+    guidanceJa: "受け手に応じて、語彙、構文、丁寧な決まり文句を変化させましょう。",
+    modelAnswerFr: "Familier : « Salut ! Désolé, je vais avoir un peu de retard, à tout de suite ! »\n\nCourant : « Bonjour, je vous préviens que j'aurai quelques minutes de retard. À tout à l'heure. »\n\nSoutenu : « Bonjour, je me permets de vous informer que je serais susceptible d'arriver avec un léger retard. Je vous prie de bien vouloir m'en excuser. »",
+    modelAnswerJa: "くだけた:「やあ!ごめん、ちょっと遅れる、じゃあまた後で!」\n\n標準的:「こんにちは、数分遅れることをお知らせします。また後ほど。」\n\n格式ある:「こんにちは、少し遅れて到着する可能性があることをお知らせいたします。何卒ご容赦くださいますようお願い申し上げます。」"
+  },
+  w14: {
+    titleFr: "Expliquer un enjeu scientifique", titleJa: "科学的な課題を説明する",
+    promptFr: "Rédigez un paragraphe (5-6 phrases) expliquant un enjeu scientifique de votre choix (sommeil, alimentation, climat...). Utilisez au moins deux expressions de cause/conséquence (étant donné que, si bien que, de sorte que).",
+    promptJa: "選んだ科学的な課題(睡眠、食事、気候など)を説明する段落(5〜6文)を書いてください。原因・結果の表現(étant donné que, si bien que, de sorte que)を少なくとも2つ使いましょう。",
+    guidanceFr: "Présentez le phénomène, expliquez sa cause, puis sa conséquence, en restant nuancé (il semblerait que...).",
+    guidanceJa: "現象を提示し、その原因、次にその結果を説明し、ニュアンスを保ちましょう(il semblerait que...)。",
+    modelAnswerFr: "Le manque de sommeil est devenu un problème de santé publique. Étant donné que nos rythmes de vie s'accélèrent, de nombreuses personnes dorment moins de six heures par nuit. Ce déficit s'accumule, si bien que la fatigue chronique s'installe peu à peu. Il semblerait, par ailleurs, que la qualité du sommeil compte autant que sa durée. Les écrans, utilisés tard le soir, perturbent l'endormissement, de sorte qu'il est conseillé de les éviter avant de se coucher. Mieux dormir est donc autant une question d'habitudes que de temps.",
+    modelAnswerJa: "睡眠不足は公衆衛生の問題となった。私たちの生活リズムが加速していることを考えると、多くの人が一晩に6時間未満しか眠っていない。この不足は蓄積し、その結果、慢性的な疲労が少しずつ定着する。さらに、睡眠の質はその長さと同じくらい重要であるようだ。夜遅くに使われる画面は寝つきを妨げるので、寝る前には避けることが勧められる。したがって、よりよく眠ることは、時間と同じくらい習慣の問題なのである。"
+  },
+  w15: {
+    titleFr: "Imaginer un scénario économique", titleJa: "経済シナリオを想像する",
+    promptFr: "Rédigez un paragraphe (4-5 phrases) évoquant une décision économique passée et ce qui aurait pu se passer autrement. Utilisez au moins deux fois le conditionnel passé (si + plus-que-parfait, conditionnel passé).",
+    promptJa: "過去の経済的な決定と、別の形で起こり得たことを述べる段落(4〜5文)を書いてください。条件法過去(si + 大過去、条件法過去)を少なくとも2回使いましょう。",
+    guidanceFr: "Décrivez la situation réelle, puis l'hypothèse non réalisée avec « si + plus-que-parfait, conditionnel passé ».",
+    guidanceJa: "実際の状況を描写し、次に「si + 大過去、条件法過去」で実現しなかった仮定を述べましょう。",
+    modelAnswerFr: "L'an dernier, l'entreprise a tardé à investir dans de nouveaux équipements. Si elle avait pris cette décision plus tôt, elle aurait sans doute évité une partie de ses difficultés. De même, si les responsables avaient mieux anticipé la hausse des prix, ils auraient pu protéger leurs marges. Avec le recul, chacun reconnaît que ces choix, pourtant prudents sur le moment, se sont révélés coûteux. Cette expérience servira, espérons-le, de leçon pour l'avenir.",
+    modelAnswerJa: "昨年、その会社は新しい設備への投資が遅れた。もっと早くこの決定を下していたら、おそらく困難の一部を避けられただろう。同様に、責任者たちが価格の上昇をよりよく予測していたら、利益率を守れただろう。後から振り返って、その時は慎重だったこれらの選択が、結局は高くついたと誰もが認めている。この経験が、願わくば、将来への教訓となるだろう。"
+  },
+  w16: {
+    titleFr: "Compte rendu du mois", titleJa: "月間レポート",
+    promptFr: "Rédigez un compte rendu (6-8 phrases) synthétisant les thèmes du mois (registres, sciences, économie). Restez objectif et structuré ; utilisez la cause/conséquence et au moins un conditionnel passé.",
+    promptJa: "今月のテーマ(レジスター、科学、経済)をまとめるレポート(6〜8文)を書いてください。客観的で構成されたものにし、原因・結果と少なくとも1つの条件法過去を使いましょう。",
+    guidanceFr: "Introduisez le sujet, développez chaque thème brièvement, puis concluez sur un lien commun.",
+    guidanceJa: "テーマを導入し、各テーマを簡潔に展開し、共通の関連性で締めくくりましょう。",
+    modelAnswerFr: "Ce mois a mis en lumière la manière dont nous communiquons une information complexe. En matière de langue, nous avons vu que le registre choisi modifie profondément la portée d'un message. Étant donné que la communication s'accélère, savoir adapter son ton est devenu essentiel. Les thèmes scientifiques et économiques ont montré, quant à eux, la difficulté de vulgariser sans trahir. Si les acteurs concernés avaient toujours privilégié la clarté, bien des malentendus auraient été évités. En définitive, un fil relie ces sujets : la recherche d'un équilibre entre précision et accessibilité.",
+    modelAnswerJa: "今月は、複雑な情報をどう伝えるかを浮き彫りにした。言語に関しては、選ばれたレジスターがメッセージの影響力を深く変えることを見た。コミュニケーションが加速していることを考えると、口調を調整する術を知ることが不可欠になった。科学的・経済的なテーマは、裏切ることなく分かりやすくすることの難しさを示した。関係者が常に明確さを優先していたら、多くの誤解が避けられただろう。結局、これらのテーマを結ぶ一本の糸がある:精密さと分かりやすさの間の均衡の追求である。"
+  },
+  w17: {
+    titleFr: "Débattre d'une mesure écologique", titleJa: "環境対策について議論する",
+    promptFr: "Rédigez un paragraphe (5-6 phrases) donnant votre avis sur une mesure écologique locale (tri obligatoire, zone sans voiture...). Utilisez au moins une concession (bien que / quoique + subjonctif) et le gérondif de concession (tout en + participe présent).",
+    promptJa: "地域の環境対策(分別義務、車両禁止区域など)についての意見を述べる段落(5〜6文)を書いてください。譲歩(bien que / quoique + 接続法)と譲歩の現在分詞(tout en + 現在分詞)を少なくとも1つずつ使いましょう。",
+    guidanceFr: "Reconnaissez la contrainte, tout en soulignant le bénéfice collectif, puis nuancez avec « malgré tout ».",
+    guidanceJa: "制約を認めつつ、集団的な利益を強調し、次に「malgré tout」でニュアンスをつけましょう。",
+    modelAnswerFr: "Bien que le tri obligatoire des déchets demande un effort d'organisation, il me semble tout à fait justifié. Tout en reconnaissant la contrainte qu'il représente au quotidien, je pense qu'il s'agit d'un geste essentiel pour l'avenir. Quoique certains habitants s'en plaignent, la plupart s'y habituent rapidement. Malgré tout, la mesure ne suffira pas seule : elle devrait s'accompagner d'une vraie politique de réduction des emballages. C'est en combinant ces efforts que la commune obtiendra des résultats durables.",
+    modelAnswerJa: "ゴミの分別義務は組織的な努力を必要とするにもかかわらず、私には完全に正当だと思える。それが日常においてもたらす制約を認めつつも、それは未来のために不可欠な行動だと考える。一部の住民は不満を言うとはいえ、ほとんどはすぐに慣れる。それでも、この対策だけでは十分ではないだろう:包装削減の本当の政策を伴うべきである。これらの努力を組み合わせることによって、自治体は持続的な結果を得るだろう。"
+  },
+  w18: {
+    titleFr: "Rapporter une déclaration", titleJa: "発言を報告する",
+    promptFr: "Un responsable a dit : « Je présenterai la réforme au Parlement et je maintiendrai mes engagements. » Rapportez ces propos au discours indirect passé (Il a déclaré que...), puis ajoutez 2-3 phrases de contexte. Respectez la concordance des temps.",
+    promptJa: "ある責任者が言いました:「私は改革を議会に提出し、約束を守ります。」この発言を過去の間接話法(Il a déclaré que...)で報告し、次に2〜3文の文脈を加えてください。時制の一致を守りましょう。",
+    guidanceFr: "Au passé, le futur « je présenterai » devient « il présenterait ». Adaptez aussi les pronoms.",
+    guidanceJa: "過去では、未来「je présenterai」は「il présenterait」になります。代名詞も調整しましょう。",
+    modelAnswerFr: "Lors de la conférence de presse, le responsable a déclaré qu'il présenterait la réforme au Parlement et qu'il maintiendrait ses engagements. Il a ajouté que le texte serait examiné avant l'été. Selon plusieurs journalistes, cette annonce visait à rassurer une partie de l'opinion. L'opposition, quant à elle, a répondu qu'elle demanderait un débat approfondi.",
+    modelAnswerJa: "記者会見の際、責任者は、改革を議会に提出し、約束を守ると宣言した。彼は、その法文が夏前に審議されると付け加えた。複数の記者によれば、この発表は世論の一部を安心させることを狙っていた。反対派はというと、掘り下げた議論を要求すると答えた。"
+  },
+  w19: {
+    titleFr: "Commenter une œuvre d'art", titleJa: "芸術作品について論評する",
+    promptFr: "Décrivez une œuvre d'art (réelle ou imaginée) en 5-6 phrases. Utilisez au moins un pronom relatif composé (ce à quoi, ce dont, ce sur quoi) et un « préposition + lequel/laquelle ».",
+    promptJa: "芸術作品(実際または想像)を5〜6文で描写してください。複合関係代名詞(ce à quoi, ce dont, ce sur quoi)と「前置詞 + lequel/laquelle」を少なくとも1つずつ使いましょう。",
+    guidanceFr: "Présentez l'œuvre, ce qu'elle exprime, et l'émotion sur laquelle repose son impact.",
+    guidanceJa: "作品、それが表すもの、そしてその影響力が基づく感情を提示しましょう。",
+    modelAnswerFr: "Cette toile, devant laquelle je me suis longtemps arrêté, représente une ville sous la pluie. Ce à quoi l'artiste tient, c'est manifestement la lumière plutôt que le détail. Ce dont il est question, au fond, c'est de la solitude urbaine. Les reflets sur lesquels le regard glisse créent une atmosphère mélancolique. L'émotion sur laquelle repose toute l'œuvre naît de ce contraste entre la foule et l'isolement. C'est une image simple, mais dont la portée me semble universelle.",
+    modelAnswerJa: "私が長く足を止めたこの絵画は、雨の中の街を表している。芸術家が大切にしているのは、明らかに細部よりも光である。結局、話題になっているのは都会の孤独である。視線が滑る反射は、憂鬱な雰囲気を作り出す。作品全体が基づく感情は、群衆と孤立との対比から生まれる。それは単純な絵だが、その意義は普遍的だと私には思える。"
+  },
+  w20: {
+    titleFr: "Synthèse du mois 5", titleJa: "5ヶ月目の総括",
+    promptFr: "Rédigez une synthèse (6-8 phrases) sur les thèmes du mois (environnement, politique, arts). Combinez concession, discours rapporté et un pronom relatif composé.",
+    promptJa: "今月のテーマ(環境、政治、芸術)についての総括(6〜8文)を書いてください。譲歩、間接話法、複合関係代名詞を組み合わせましょう。",
+    guidanceFr: "Reliez les trois thèmes par une idée commune : la recherche du compromis et du dialogue.",
+    guidanceJa: "3つのテーマを共通の考えで結びましょう:妥協と対話の追求。",
+    modelAnswerFr: "Ce mois a exploré des domaines variés, mais reliés par une même exigence : celle du dialogue. Bien que les questions environnementales suscitent des tensions, elles appellent à des compromis équilibrés. En politique, nous avons appris à rapporter fidèlement des propos ; un élu, par exemple, a déclaré qu'il tiendrait compte de l'avis des habitants. Ce à quoi ces débats nous invitent, c'est à écouter avant de trancher. Les arts, enfin, nous ont rappelé que ce dont une œuvre témoigne dépasse souvent son sujet apparent. Tout en gardant un esprit critique, j'ai compris que nuancer n'est pas hésiter, mais penser avec justesse.",
+    modelAnswerJa: "今月は様々な領域を探求したが、それらは同じ要請、すなわち対話の要請によって結ばれていた。環境問題は緊張を引き起こすにもかかわらず、バランスの取れた妥協を求める。政治では、発言を忠実に報告することを学んだ。例えば、ある議員は住民の意見を考慮すると宣言した。これらの議論が私たちに促すのは、決断する前に耳を傾けることである。最後に芸術は、作品が証しするものがしばしばその表面的な主題を超えることを思い起こさせた。批判的な精神を保ちながら、私は、ニュアンスをつけることは躊躇することではなく、的確に考えることだと理解した。"
+  },
+  w21: {
+    titleFr: "Argumenter sur une question philosophique", titleJa: "哲学的な問いについて論じる",
+    promptFr: "Rédigez un paragraphe (5-6 phrases) répondant à : « Sommes-nous vraiment libres de nos choix ? » Utilisez le subjonctif du doute (il n'est pas certain que, je doute que) et au moins un subjonctif passé.",
+    promptJa: "「私たちは自分の選択において本当に自由か?」に答える段落(5〜6文)を書いてください。疑いの接続法(il n'est pas certain que, je doute que)と少なくとも1つの接続法過去を使いましょう。",
+    guidanceFr: "Posez la thèse, nuancez avec le doute, reconnaissez une part de liberté, puis concluez.",
+    guidanceJa: "主張を立て、疑いでニュアンスをつけ、自由の一部を認め、締めくくりましょう。",
+    modelAnswerFr: "La question de la liberté est plus complexe qu'elle n'y paraît. Il n'est pas certain que nos choix échappent entièrement à notre éducation et à notre milieu. Je doute même qu'une liberté totale ait jamais existé pour qui que ce soit. Pourtant, il serait excessif d'affirmer que nous ne décidons de rien. Bien que nos décisions soient influencées, le fait de nous interroger prouve déjà une part d'autonomie. Penser par soi-même, c'est peut-être là que commence la vraie liberté.",
+    modelAnswerJa: "自由の問いは見かけよりも複雑である。私たちの選択が教育や環境から完全に逃れているかどうかは確かではない。誰にとっても完全な自由がかつて存在したことがあるのかさえ疑わしい。しかし、私たちが何も決めていないと断言するのは行き過ぎだろう。私たちの決定が影響を受けているにもかかわらず、自問するという事実こそがすでに自律性の一部を証明している。自分で考えること、そこにこそ本当の自由が始まるのかもしれない。"
+  },
+  w22: {
+    titleFr: "Raconter un événement historique", titleJa: "歴史的な出来事を語る",
+    promptFr: "Racontez un événement historique (réel ou imaginé) en 5-6 phrases, comme dans un récit. Utilisez le plus-que-parfait pour marquer l'antériorité et un présent de vérité générale pour la portée actuelle.",
+    promptJa: "歴史的な出来事(実際または想像)を、物語のように5〜6文で語ってください。先行性を示す大過去と、現在の意義を表す一般的真実の現在を使いましょう。",
+    guidanceFr: "Situez le contexte, rappelez ce qui s'était passé avant (plus-que-parfait), puis reliez au présent.",
+    guidanceJa: "文脈を設定し、その前に起こっていたこと(大過去)を述べ、次に現在と結びつけましょう。",
+    modelAnswerFr: "Au début du siècle dernier, une petite ville industrielle connut un essor remarquable. Les usines avaient attiré des milliers de travailleurs venus de toute la région. Mais quand la crise éclata, beaucoup se retrouvèrent sans emploi, car ils avaient tout misé sur une seule industrie. Ce bouleversement transforma durablement le paysage social. Aujourd'hui encore, cet épisode nous rappelle qu'une économie trop dépendante reste fragile. L'histoire, en somme, éclaire souvent les choix du présent.",
+    modelAnswerJa: "前世紀の初め、ある小さな工業都市が目覚ましい発展を遂げた。工場は地域全体から来た何千人もの労働者を引き寄せていた。しかし危機が勃発したとき、多くの人が職を失った。彼らは唯一の産業にすべてを賭けていたからである。この激変は社会の姿を持続的に変えた。今日でも、この出来事は、あまりに依存した経済が脆弱であり続けることを思い起こさせる。要するに、歴史はしばしば現在の選択を照らすのである。"
+  },
+  w23: {
+    titleFr: "Débattre d'une question de santé", titleJa: "健康の問題について議論する",
+    promptFr: "Rédigez un paragraphe (5-6 phrases) sur une question de santé ou de bioéthique. Utilisez la restriction (ne... que, sauf que) et l'exception (à moins que + subjonctif).",
+    promptJa: "健康または生命倫理の問題についての段落(5〜6文)を書いてください。制限(ne...que, sauf que)と例外(à moins que + 接続法)を使いましょう。",
+    guidanceFr: "Présentez le progrès, posez ses limites, puis nuancez avec une exception encadrée.",
+    guidanceJa: "進歩を提示し、その限界を示し、次に規制された例外でニュアンスをつけましょう。",
+    modelAnswerFr: "Les avancées médicales suscitent de grands espoirs, mais elles n'ont de valeur que si elles respectent la dignité du patient. Un traitement expérimental ne devrait être proposé qu'après l'accord d'un comité d'éthique. Il est prometteur, sauf qu'il reste souvent coûteux et difficile d'accès. À moins qu'un cadre clair ne l'encadre, la recherche pourrait ouvrir des dérives. C'est pourquoi l'éthique ne freine pas le progrès : elle en garantit le sens.",
+    modelAnswerJa: "医学的進歩は大きな希望を引き起こすが、それは患者の尊厳を尊重する場合にしか価値がない。実験的な治療は、倫理委員会の同意の後にしか提案されるべきではない。それは有望だが、しばしば高額でアクセスが難しいという点を除いては。明確な枠組みがそれを規制しない限り、研究は逸脱を開く可能性がある。だからこそ、倫理は進歩を妨げない:それはその意味を保証するのである。"
+  },
+  w24: {
+    titleFr: "Synthèse du mois 6", titleJa: "6ヶ月目の総括",
+    promptFr: "Rédigez une synthèse (6-8 phrases) sur les thèmes du mois (philosophie, histoire, bioéthique). Combinez subjonctif du doute, récit au passé et restriction/exception.",
+    promptJa: "今月のテーマ(哲学、歴史、生命倫理)についての総括(6〜8文)を書いてください。疑いの接続法、過去の語り、制限・例外を組み合わせましょう。",
+    guidanceFr: "Reliez les trois thèmes par l'idée de décider en situation d'incertitude.",
+    guidanceJa: "3つのテーマを、不確実な状況で決定するという考えで結びましょう。",
+    modelAnswerFr: "Ce mois nous a confrontés à une même difficulté : comment décider quand rien n'est certain ? En philosophie, il n'est pas certain que la vérité soit unique, et je doute qu'une seule réponse suffise. L'histoire, quant à elle, montre que bien des crises n'avaient éclaté qu'après de longues hésitations. En bioéthique, le progrès n'a de sens que s'il respecte des limites claires, à moins qu'un cadre strict ne l'encadre. Ces trois domaines rappellent qu'il faut du doute autant que du courage. Décider, au fond, c'est accepter d'avancer sans tout maîtriser.",
+    modelAnswerJa: "今月は私たちを同じ困難に直面させた:何も確実でないとき、どう決定するか?哲学では、真実が唯一であるかどうかは確かではなく、一つの答えで十分かどうかも疑わしい。歴史はというと、多くの危機が長い躊躇の後にしか勃発しなかったことを示す。生命倫理では、進歩は明確な限界を尊重する場合にしか意味がない。厳格な枠組みがそれを規制しない限りは。これら3つの領域は、勇気と同じくらい疑いが必要であることを思い起こさせる。決定するとは、結局、すべてを支配せずに前進することを受け入れることである。"
+  },
+  w25: {
+    titleFr: "Raconter une expérience interculturelle", titleJa: "異文化での経験を語る",
+    promptFr: "Racontez une expérience de voyage ou de rencontre interculturelle (réelle ou imaginée) en 5-6 phrases. Utilisez au moins trois locutions prépositives avancées (au sein de, à l'égard de, en dépit de, à travers).",
+    promptJa: "旅行または異文化での出会いの経験(実際または想像)を5〜6文で語ってください。高度な前置詞的表現(au sein de, à l'égard de, en dépit de, à travers)を少なくとも3つ使いましょう。",
+    guidanceFr: "Décrivez le contexte, un malentendu ou une découverte, puis ce que l'expérience a changé en vous.",
+    guidanceJa: "文脈、誤解や発見、そしてその経験があなたの中で変えたものを描写しましょう。",
+    modelAnswerFr: "L'été dernier, j'ai passé un mois au sein d'une famille dans un pays que je ne connaissais pas. Au début, mon attitude à l'égard de certaines coutumes était faite de surprise, parfois de maladresse. En dépit de la barrière de la langue, nous avons fini par nous comprendre, souvent grâce aux gestes et aux sourires. À travers cette expérience, j'ai appris à observer avant de juger. Mon regard sur ma propre culture, en dépit de moi, a lui aussi changé. Ce séjour, plus que tout voyage touristique, a véritablement élargi mes horizons.",
+    modelAnswerJa: "去年の夏、私は知らない国で1ヶ月を家族の中で過ごした。最初、いくつかの習慣に対する私の態度は驚きで、時には不手際でできていた。言葉の壁にもかかわらず、私たちは結局、しばしば仕草と笑顔のおかげで理解し合えるようになった。この経験を通して、私は判断する前に観察することを学んだ。自分自身の文化に対する私の見方も、思わず変わった。この滞在は、どんな観光旅行よりも、本当に私の視野を広げてくれた。"
+  },
+  w26: {
+    titleFr: "Analyser une source d'information", titleJa: "情報源を分析する",
+    promptFr: "Rédigez un paragraphe (5-6 phrases) expliquant comment vérifier une information avant de la partager. Utilisez la nominalisation et au moins une marque de prudence (il semblerait que, selon toute vraisemblance).",
+    promptJa: "情報を共有する前にどう確認するかを説明する段落(5〜6文)を書いてください。名詞化と、少なくとも1つの慎重さを示す表現(il semblerait que, selon toute vraisemblance)を使いましょう。",
+    guidanceFr: "Insistez sur l'identification de la source, la comparaison des versions, et la distinction fait/rumeur.",
+    guidanceJa: "情報源の特定、複数のバージョンの比較、事実と噂の区別を強調しましょう。",
+    modelAnswerFr: "La vérification d'une information est devenue un réflexe indispensable. La publication rapide d'une nouvelle ne garantit pas son exactitude, et il semblerait que les rumeurs se propagent plus vite que les faits. Avant tout partage, l'identification de la source est essentielle. La comparaison de plusieurs versions permet, selon toute vraisemblance, de distinguer un fait vérifié d'une simple allégation. C'est par cette rigueur, et non par la méfiance systématique, que se construit un véritable esprit critique.",
+    modelAnswerJa: "情報の確認は不可欠な習慣となった。ニュースの迅速な掲載はその正確さを保証せず、噂は事実よりも速く広まるようだ。共有する前に、情報源の特定が不可欠である。複数のバージョンの比較は、おそらく、確認された事実を単なる主張と区別することを可能にする。体系的な不信によってではなく、この厳密さによってこそ、本当の批判的思考が築かれる。"
+  },
+  w27: {
+    titleFr: "Écrire un court texte littéraire", titleJa: "短い文学的な文章を書く",
+    promptFr: "Rédigez un court texte descriptif (5-6 phrases) évoquant un lieu ou un moment. Utilisez au moins deux figures de style (métaphore, personnification, antithèse, litote) et soignez l'atmosphère.",
+    promptJa: "ある場所や瞬間を描く短い描写文(5〜6文)を書いてください。文体技法(隠喩、擬人法、対比法、緩叙法)を少なくとも2つ使い、雰囲気に気を配りましょう。",
+    guidanceFr: "Choisissez une atmosphère (calme, mélancolie, joie), puis servez-la par vos images. La cohérence prime sur la quantité.",
+    guidanceJa: "雰囲気(静けさ、憂鬱、喜び)を選び、それをあなたのイメージで支えましょう。量より一貫性が大切です。",
+    modelAnswerFr: "La gare dormait encore, indifférente aux premiers voyageurs. Sous la verrière, la lumière du matin glissait comme une eau timide. Les quais, ces longues avenues de silence, attendaient patiemment le vacarme du jour. Ce n'était pas un endroit triste ; disons qu'il n'était pas tout à fait joyeux. Puis un train siffla, et la ville entière sembla ouvrir les yeux. En quelques instants, le calme n'était plus qu'un souvenir.",
+    modelAnswerJa: "駅はまだ眠っていた、最初の旅行者たちに無関心に。ガラス屋根の下、朝の光が臆病な水のように滑っていた。ホーム、この長い沈黙の並木道は、辛抱強く昼の喧騒を待っていた。それは悲しい場所ではなかった。まったく陽気ではなかった、と言っておこう。それから列車が汽笛を鳴らし、街全体が目を開けたように見えた。数瞬のうちに、静けさはもはや思い出にすぎなかった。"
+  },
+  w28: {
+    titleFr: "Essai de synthèse final", titleJa: "最終総合エッセイ",
+    promptFr: "Rédigez un essai (8-10 phrases) répondant à : « En quoi apprendre une langue change-t-il notre regard sur le monde ? » Mobilisez les structures avancées du programme : concession, discours rapporté, subjonctif, restriction, locutions prépositives.",
+    promptJa: "「言語を学ぶことは、世界に対する見方をどう変えるか?」に答えるエッセイ(8〜10文)を書いてください。プログラムの高度な構造を動員しましょう:譲歩、間接話法、接続法、制限、前置詞的表現。",
+    guidanceFr: "Introduction, deux ou trois idées développées avec exemples, conclusion ouverte. Variez les structures apprises.",
+    guidanceJa: "序論、具体例を伴う2〜3の展開された考え、開かれた結論。学んだ構造を変化させましょう。",
+    modelAnswerFr: "Apprendre une langue étrangère ne se réduit pas à mémoriser des mots : c'est une ouverture sur le monde. Bien que la grammaire paraisse parfois ardue, chaque nuance révèle une manière différente de penser. À travers l'apprentissage du français, on découvre des subtilités qui, en dépit de leur discrétion, changent notre perception. De nombreux voyageurs ont déclaré qu'au sein d'une culture étrangère, leur regard sur leur propre pays avait évolué. Il n'est pas certain que l'on comprenne vraiment une culture sans en approcher la langue. Apprendre à lire entre les lignes, à saisir l'ironie, développe aussi une pensée plus fine. Une langue ne se maîtrise qu'à condition d'en accepter la complexité. Tout en gardant sa langue maternelle comme repère, on acquiert ainsi un second regard. Ce regard ne remplace pas le nôtre : il l'enrichit. Voir le monde avec plus de profondeur, n'est-ce pas là le véritable but de tout apprentissage ?",
+    modelAnswerJa: "外国語を学ぶことは、単語を暗記することに尽きるものではない:それは世界への開かれである。文法は時に難しく見えるにもかかわらず、それぞれのニュアンスは異なる考え方を明らかにする。フランス語の学習を通して、目立たないにもかかわらず私たちの認識を変える微妙な差異を発見する。多くの旅行者が、異文化の中で、自分の国に対する見方が変わったと述べた。その言語に近づかずに、ある文化を本当に理解できるかどうかは確かではない。行間を読み、皮肉を捉えることを学ぶことは、より繊細な思考をも育てる。言語は、その複雑さを受け入れるという条件でしか習得できない。母語を指標として保ちながら、こうして第二の視点を得る。この視点は私たちのものに取って代わるのではなく、それを豊かにする。より深く世界を見ること、それこそがあらゆる学習の本当の目的ではないだろうか?"
   }
 };
 
@@ -4823,6 +5203,86 @@ const EXTERNAL_LINKS = {
   w8: [
     { labelFr: "France 24 — Actualité internationale", labelJa: "France 24 — 国際ニュース", url: "https://www.france24.com/fr/", noteFr: "Articles et vidéos d'actualité en français standard.", noteJa: "標準フランス語での記事とニュース動画。" },
     { labelFr: "CLEMI — Éducation aux médias", labelJa: "CLEMI — メディア教育", url: "https://www.clemi.fr/", noteFr: "Ressources officielles pour développer son esprit critique face aux médias.", noteJa: "メディアに対する批判的思考力を育てるための公式リソース。" }
+  ],
+  w9: [
+    { labelFr: "Le Monde — Journal de référence", labelJa: "Le Monde — 主要日刊紙", url: "https://www.lemonde.fr/", noteFr: "Articles en français soutenu, style journalistique dense.", noteJa: "格式あるフランス語の記事、濃密な報道の文体。" },
+    { labelFr: "franceinfo — Titres et brèves", labelJa: "franceinfo — 見出しと速報", url: "https://www.francetvinfo.fr/", noteFr: "Titres condensés utiles pour repérer la nominalisation.", noteJa: "名詞化を見つけるのに役立つ簡潔な見出し。" }
+  ],
+  w10: [
+    { labelFr: "France Culture — Le Débat", labelJa: "France Culture — 討論番組", url: "https://www.radiofrance.fr/franceculture", noteFr: "Débats d'idées où concession et opposition abondent.", noteJa: "譲歩と対立が豊富な思想の討論。" },
+    { labelFr: "Public Sénat — Débats parlementaires", labelJa: "Public Sénat — 議会討論", url: "https://www.publicsenat.fr/", noteFr: "Débats publics pour observer l'art du contre-argument.", noteJa: "反論の技術を観察するための公開討論。" }
+  ],
+  w11: [
+    { labelFr: "INA — Grands discours", labelJa: "INA — 名演説", url: "https://www.ina.fr/", noteFr: "Archives de discours célèbres, rhétorique et mise en relief.", noteJa: "有名な演説のアーカイブ、レトリックと強調構文。" },
+    { labelFr: "TV5MONDE — Apprendre le français", labelJa: "TV5MONDE — フランス語学習", url: "https://apprendre.tv5monde.com/fr", noteFr: "Exercices d'écoute et de compréhension par niveaux.", noteJa: "レベル別の聴解と読解の練習。" }
+  ],
+  w12: [
+    { labelFr: "Arte — Reportages et documentaires", labelJa: "Arte — ルポと ドキュメンタリー", url: "https://www.arte.tv/fr/", noteFr: "Documentaires en français soutenu, idéaux pour la synthèse.", noteJa: "格式あるフランス語のドキュメンタリー、総括に最適。" },
+    { labelFr: "Courrier international — Regards croisés", labelJa: "Courrier international — 多角的な視点", url: "https://www.courrierinternational.com/", noteFr: "Articles qui confrontent des points de vue variés.", noteJa: "様々な視点を対比させる記事。" }
+  ],
+  w13: [
+    { labelFr: "Projet Voltaire — Registres et orthographe", labelJa: "Projet Voltaire — レジスターと正書法", url: "https://www.projet-voltaire.fr/", noteFr: "Ressources sur les niveaux de langue et le bon usage.", noteJa: "言葉のレベルと正しい用法に関する情報源。" },
+    { labelFr: "TV5MONDE — Langue française", labelJa: "TV5MONDE — フランス語", url: "https://langue-francaise.tv5monde.com/", noteFr: "Chroniques sur les registres et les expressions.", noteJa: "レジスターと表現に関するコラム。" }
+  ],
+  w14: [
+    { labelFr: "CNRS Le Journal — Actualité scientifique", labelJa: "CNRS Le Journal — 科学ニュース", url: "https://lejournal.cnrs.fr/", noteFr: "Articles de vulgarisation scientifique en français.", noteJa: "フランス語の科学啓蒙記事。" },
+    { labelFr: "The Conversation France — Sciences", labelJa: "The Conversation France — 科学", url: "https://theconversation.com/fr", noteFr: "Analyses d'experts avec cause et conséquence.", noteJa: "原因と結果を伴う専門家の分析。" }
+  ],
+  w15: [
+    { labelFr: "La finance pour tous — Économie", labelJa: "La finance pour tous — 経済", url: "https://www.lafinancepourtous.com/", noteFr: "Pédagogie économique en français clair.", noteJa: "分かりやすいフランス語での経済教育。" },
+    { labelFr: "INSEE — Chiffres et analyses", labelJa: "INSEE — 統計と分析", url: "https://www.insee.fr/fr/accueil", noteFr: "Données officielles pour appuyer une argumentation.", noteJa: "論証を支えるための公式データ。" }
+  ],
+  w16: [
+    { labelFr: "Arte — Le dessous des cartes", labelJa: "Arte — 地図の裏側", url: "https://www.arte.tv/fr/", noteFr: "Analyses géopolitiques synthétiques et nuancées.", noteJa: "簡潔でニュアンスのある地政学分析。" },
+    { labelFr: "France Culture — Entendez-vous l'éco ?", labelJa: "France Culture — 経済を聞く", url: "https://www.radiofrance.fr/franceculture", noteFr: "Émissions d'économie pour réviser le mois.", noteJa: "月の復習のための経済番組。" }
+  ],
+  w17: [
+    { labelFr: "Ministère de la Transition écologique", labelJa: "生態系移行省", url: "https://www.ecologie.gouv.fr/", noteFr: "Vocabulaire officiel de l'environnement et de l'écologie.", noteJa: "環境と生態学の公式語彙。" },
+    { labelFr: "ADEME — Transition écologique", labelJa: "ADEME — 環境への移行", url: "https://www.ademe.fr/", noteFr: "Ressources concrètes sur les gestes écoresponsables.", noteJa: "環境配慮行動に関する具体的な情報源。" }
+  ],
+  w18: [
+    { labelFr: "Assemblée nationale — Fonctionnement", labelJa: "国民議会 — 仕組み", url: "https://www.assemblee-nationale.fr/", noteFr: "Site officiel pour comprendre les institutions françaises.", noteJa: "フランスの制度を理解するための公式サイト。" },
+    { labelFr: "Vie publique — Décryptage", labelJa: "Vie publique — 解説", url: "https://www.vie-publique.fr/", noteFr: "Explications claires des politiques publiques.", noteJa: "公共政策の分かりやすい説明。" }
+  ],
+  w19: [
+    { labelFr: "Centre Pompidou — Art moderne", labelJa: "ポンピドゥーセンター — 近現代美術", url: "https://www.centrepompidou.fr/fr/", noteFr: "Ressources sur l'art moderne et contemporain.", noteJa: "近代・現代美術に関する情報源。" },
+    { labelFr: "France Culture — Les arts", labelJa: "France Culture — 芸術", url: "https://www.radiofrance.fr/franceculture", noteFr: "Émissions et podcasts sur les arts et la culture.", noteJa: "芸術と文化に関する番組とポッドキャスト。" }
+  ],
+  w20: [
+    { labelFr: "TV5MONDE — Culture", labelJa: "TV5MONDE — 文化", url: "https://information.tv5monde.com/culture", noteFr: "Actualité culturelle pour réviser le mois.", noteJa: "月の復習のための文化ニュース。" },
+    { labelFr: "Arte — Spectacles et arts", labelJa: "Arte — 舞台と芸術", url: "https://www.arte.tv/fr/", noteFr: "Captations et documentaires artistiques.", noteJa: "舞台収録と芸術ドキュメンタリー。" }
+  ],
+  w21: [
+    { labelFr: "Philosophie Magazine", labelJa: "Philosophie Magazine（哲学雑誌）", url: "https://www.philomag.com/", noteFr: "Articles de philosophie accessibles, raisonnement nuancé.", noteJa: "分かりやすい哲学記事、ニュアンスのある論理。" },
+    { labelFr: "France Culture — Philosophie", labelJa: "France Culture — 哲学", url: "https://www.radiofrance.fr/franceculture", noteFr: "Émissions de philosophie pour approfondir la réflexion.", noteJa: "考察を深めるための哲学番組。" }
+  ],
+  w22: [
+    { labelFr: "INA — Histoire et archives", labelJa: "INA — 歴史とアーカイブ", url: "https://www.ina.fr/", noteFr: "Archives audiovisuelles pour explorer le passé.", noteJa: "過去を探るための視聴覚アーカイブ。" },
+    { labelFr: "Retronews — Presse ancienne (BnF)", labelJa: "Retronews — 古い新聞（BnF）", url: "https://www.retronews.fr/", noteFr: "Journaux d'époque, mémoire et récit historique.", noteJa: "当時の新聞、記憶と歴史的な語り。" }
+  ],
+  w23: [
+    { labelFr: "Institut Pasteur — Santé et recherche", labelJa: "パスツール研究所 — 健康と研究", url: "https://www.pasteur.fr/fr", noteFr: "Vocabulaire de la recherche médicale et de la santé.", noteJa: "医学研究と健康の語彙。" },
+    { labelFr: "Comité d'éthique (CCNE)", labelJa: "国家倫理諮問委員会（CCNE）", url: "https://www.ccne-ethique.fr/", noteFr: "Avis officiels sur les grandes questions bioéthiques.", noteJa: "主要な生命倫理の問題に関する公式見解。" }
+  ],
+  w24: [
+    { labelFr: "The Conversation France — Santé", labelJa: "The Conversation France — 健康", url: "https://theconversation.com/fr", noteFr: "Analyses d'experts pour réviser le mois.", noteJa: "月の復習のための専門家の分析。" },
+    { labelFr: "France Culture — Sciences et éthique", labelJa: "France Culture — 科学と倫理", url: "https://www.radiofrance.fr/franceculture", noteFr: "Débats mêlant science, histoire et morale.", noteJa: "科学、歴史、道徳が交わる討論。" }
+  ],
+  w25: [
+    { labelFr: "TV5MONDE — Voyage et découverte", labelJa: "TV5MONDE — 旅と発見", url: "https://www.tv5monde.com/", noteFr: "Reportages sur les cultures francophones du monde.", noteJa: "世界のフランス語圏文化に関するルポ。" },
+    { labelFr: "Géo — Voyages et cultures", labelJa: "Géo — 旅行と文化", url: "https://www.geo.fr/", noteFr: "Articles sur les pays, les peuples et l'interculturalité.", noteJa: "国、人々、異文化理解に関する記事。" }
+  ],
+  w26: [
+    { labelFr: "AFP Factuel — Vérification des faits", labelJa: "AFP Factuel — ファクトチェック", url: "https://factuel.afp.com/", noteFr: "Cellule de fact-checking, exemples de désinformation.", noteJa: "ファクトチェック部門、偽情報の事例。" },
+    { labelFr: "Les Décodeurs (Le Monde)", labelJa: "Les Décodeurs（Le Monde）", url: "https://www.lemonde.fr/les-decodeurs/", noteFr: "Décryptage et vérification de l'information.", noteJa: "情報の解読と検証。" }
+  ],
+  w27: [
+    { labelFr: "Gallica — Bibliothèque numérique (BnF)", labelJa: "Gallica — 電子図書館（BnF）", url: "https://gallica.bnf.fr/", noteFr: "Textes littéraires du patrimoine français en accès libre.", noteJa: "自由にアクセスできるフランスの文学遺産テキスト。" },
+    { labelFr: "France Culture — Littérature", labelJa: "France Culture — 文学", url: "https://www.radiofrance.fr/franceculture", noteFr: "Lectures, analyses de style et d'ironie littéraire.", noteJa: "朗読、文体と文学的皮肉の分析。" }
+  ],
+  w28: [
+    { labelFr: "TV5MONDE — Apprendre le français", labelJa: "TV5MONDE — フランス語学習", url: "https://apprendre.tv5monde.com/fr", noteFr: "Pour poursuivre l'apprentissage après le programme.", noteJa: "プログラム後も学習を続けるために。" },
+    { labelFr: "France Éducation international — DELF/DALF", labelJa: "France Éducation international — DELF/DALF", url: "https://www.france-education-international.fr/", noteFr: "Informations officielles sur les diplômes DELF et DALF.", noteJa: "DELF・DALF資格に関する公式情報。" }
   ]
 };
 
